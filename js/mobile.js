@@ -1,0 +1,385 @@
+/* Promover ENEM · camada mobile (v2.6)
+   Carregar DEPOIS de painel.js e simulados.js e ANTES de app.js.
+   1. A tela não volta mais para o topo a cada toque
+   2. Barra de navegação embaixo + menu "Mais" + atalho de backup no topo
+   3. Modais viram painéis que sobem de baixo (arraste para baixo para fechar)
+   4. Biblioteca redesenhada para o polegar */
+(function () {
+  'use strict';
+  var M = window.MAPA, E = window.MOTOR, A = window.APP;
+  if (!A || !E || !M) return;
+  var celular = window.matchMedia('(max-width: 760px)');
+  var ACENTOS = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
+  function norm(t) { return String(t || '').normalize('NFD').replace(ACENTOS, '').toLowerCase(); }
+  function rota() { return location.hash.replace(/^#\/?/, '').split('/'); }
+
+  /* ---------- 1. rolagem ---------- */
+  var MANTER = { '': 1, ciclo: 1, biblioteca: 1, redacao: 1, enviar: 1 };
+  var ultimaRota = null;
+  A.topo = function () {
+    var r = rota(), chave = r.slice(0, 2).join('/'), mesma = chave === ultimaRota;
+    ultimaRota = chave;
+    if (mesma && MANTER.hasOwnProperty(r[0]) && A.S && A.S.perfil) return;
+    window.scrollTo(0, 0);
+  };
+
+  /* ---------- 2. barra inferior ---------- */
+  var ICO = {
+    inicio: '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',
+    ciclo: '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>',
+    biblioteca: '<path d="M4 4h5v16H4zM10 4h5v16h-5z"/><path d="m16 5 4 1-3 14-4-1z"/>',
+    erros: '<path d="M5 3h11l3 3v15H5z"/><path d="m9 11 6 6m0-6-6 6"/>',
+    mais: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+    backup: '<path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M4 17v3h16v-3"/>'
+  };
+  function svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[n] + '</svg>'; }
+  var NO_MAIS = { simulados: 1, redacao: 1, enviar: 1, perfil: 1, teste: 1 };
+
+  function op(x, ic, titulo, desc) {
+    return '<button type="button" class="m2-op" data-x="' + x + '"><i aria-hidden="true">' + ic + '</i><span><b>' + titulo + '</b><small>' + desc + '</small></span></button>';
+  }
+  function opLink(href, ic, titulo, desc, pri) {
+    return '<a class="m2-op' + (pri ? ' pri' : '') + '" href="' + href + '"><i aria-hidden="true">' + ic + '</i><span><b>' + titulo + '</b><small>' + desc + '</small></span></a>';
+  }
+
+  function montarBarra() {
+    var app = A.app();
+    if (!app || !A.S || !A.S.perfil) return;
+    var v = rota()[0] || '';
+    var devidos = 0, backup = false;
+    try { devidos = E.stats(A.S).devidos || 0; } catch (e) {}
+    try { backup = !!E.precisaBackup(A.S); } catch (e) {}
+    function item(r, nome, ico, extra) {
+      var on = v === r;
+      return '<a href="#/' + r + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '><span class="ico">' + svg(ico) + '</span>' + nome + (extra || '') + '</a>';
+    }
+    var nav = document.createElement('nav');
+    nav.className = 'tabbar';
+    nav.setAttribute('aria-label', 'Navegação principal');
+    nav.innerHTML = item('', 'Início', 'inicio') + item('ciclo', 'Meu ciclo', 'ciclo') + item('biblioteca', 'Biblioteca', 'biblioteca') +
+      item('erros', 'Erros', 'erros', devidos ? '<em>' + (devidos > 99 ? '99+' : devidos) + '</em>' : '') +
+      '<button type="button" data-tab="mais" class="' + (NO_MAIS[v] ? 'on' : '') + '"><span class="ico">' + svg('mais') + '</span>Mais</button>';
+    nav.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (e.target.closest('[data-tab=mais]')) { e.preventDefault(); return abrirMais(); }
+      if (e.target.closest('a.on')) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
+    app.appendChild(nav);
+
+    var wrap = app.querySelector('.topo .wrap');
+    if (wrap) {
+      var bk = document.createElement('a');
+      bk.className = 'topo-acao';
+      bk.href = '#/enviar';
+      bk.setAttribute('aria-label', backup ? 'Faz tempo que você não faz backup. Abrir backup e envio' : 'Backup e envio ao professor');
+      bk.innerHTML = svg('backup') + (backup ? '<i></i>' : '');
+      wrap.appendChild(bk);
+    }
+  }
+
+  function abrirMais() {
+    var amb = A.ambiente ? A.ambiente() : {};
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var box = A.modal('<div class="olho">Mais opções</div><h2>Outras seções</h2>' +
+      opLink('#/simulados', '📊', 'Simulados', 'Registrar notas TRI e treinar retenção') +
+      opLink('#/redacao', '📝', 'Redação', 'Metas, notas C1 a C5 e checklist') +
+      opLink('#/enviar', '💬', 'Enviar ao professor', 'Progresso, plano e backup do seu progresso') +
+      '<div class="m2-grupo">Ajustes</div>' +
+      op('tema', dark ? '☀️' : '🌙', dark ? 'Tema claro' : 'Tema escuro', 'Muda as cores do site neste aparelho') +
+      (amb.standalone ? '' : op('instalar', '📲', 'Instalar no celular', 'Abre como aplicativo e protege seu progresso')) +
+      opLink('#/perfil', '⚙️', 'Refazer questionário', 'Muda dias, blocos por dia e meta') +
+      '<div class="acoes"><button type="button" class="btn sec2 full" data-x="fechar">Fechar</button></div>');
+    box.addEventListener('click', function (e) {
+      var l = e.target.closest('a[href^="#/"]');
+      if (l && l.getAttribute('href') === location.hash) { e.preventDefault(); return A.fecharModal(); }
+      var b = e.target.closest('[data-x]'); if (!b) return;
+      var x = b.getAttribute('data-x');
+      if (x === 'fechar') return A.fecharModal();
+      if (x === 'tema') { A.alternarTema(); return A.fecharModal(); }
+      if (x === 'instalar') { A.fecharModal(); return A.guiaInstalar(); }
+    });
+  }
+
+  var shellOriginal = A.shell;
+  A.shell = function (html, ativo) {
+    shellOriginal(html, ativo);
+    montarBarra();
+  };
+
+  /* ---------- 3. painel que sobe de baixo ---------- */
+  var modalOriginal = A.modal;
+  A.modal = function (html) {
+    var box = modalOriginal(html);
+    if (celular.matches && box) arrastavel(box);
+    return box;
+  };
+  function arrastavel(box) {
+    var y0 = null, dy = 0;
+    box.addEventListener('touchstart', function (e) {
+      y0 = box.scrollTop > 0 ? null : e.touches[0].clientY; dy = 0;
+    }, { passive: true });
+    box.addEventListener('touchmove', function (e) {
+      if (y0 === null) return;
+      dy = e.touches[0].clientY - y0;
+      if (dy <= 0) { box.style.transform = ''; return; }
+      box.style.transition = 'none';
+      box.style.transform = 'translateY(' + dy + 'px)';
+    }, { passive: true });
+    box.addEventListener('touchend', function () {
+      if (y0 === null) return;
+      box.style.transition = 'transform .2s';
+      if (dy > 110) A.fecharModal(); else box.style.transform = '';
+      y0 = null; dy = 0;
+    });
+  }
+
+  /* ---------- 4. Biblioteca ---------- */
+  var F = { chips: {}, busca: '', abertas: {}, flash: null };
+  var CHIPS = [['pendentes', 'A estudar'], ['volta', 'Nesta volta'], ['base', 'Base TRI'], ['top', '🔥 9–10'], ['liberados', 'Com questões']];
+
+  function nivel(a) { return a.nivel || a.trilha || 1; }
+  function nomeNivel(n) { return (M.niveis && M.niveis[n]) || (n === 1 ? 'Base TRI' : n === 2 ? 'Núcleo' : 'Alavancador 780+'); }
+  function clsNivel(n) { return n === 1 ? 'base' : n === 2 ? 'nucleo' : 'elite'; }
+  function estado(s, a) {
+    var v = s.ciclo.volta;
+    return {
+      pul: s.ciclo.pulados.indexOf(a.id) >= 0,
+      re: s.ciclo.reestudar.indexOf(a.id) >= 0,
+      feita: E.feita(s, a.id),
+      volta: !!(v && v.itens.indexOf(a.id) >= 0)
+    };
+  }
+  function testa(k, s, a) {
+    if (k === 'pendentes') return E.pendente(s, a.id);
+    if (k === 'volta') { var st = estado(s, a); return st.volta && !st.feita; }
+    if (k === 'base') return nivel(a) === 1;
+    if (k === 'top') return (a.notaInc || 0) >= 9;
+    if (k === 'liberados') return !!a.pub;
+    return true;
+  }
+  function temFiltro() { return !!F.busca || Object.keys(F.chips).some(function (k) { return F.chips[k]; }); }
+  function passa(s, m, a, ignorar) {
+    if (F.busca && norm(a.nome + ' ' + m.nome + ' ' + a.id).indexOf(norm(F.busca)) < 0) return false;
+    for (var k in F.chips) { if (F.chips[k] && k !== ignorar && !testa(k, s, a)) return false; }
+    return true;
+  }
+  function cadaAssunto(s, fn) { E.materiasAtivas(s).forEach(function (m) { m.assuntos.forEach(function (a) { fn(m, a); }); }); }
+  function barras(n) { var b = ''; for (var i = 1; i <= 10; i++) b += '<i class="' + (i <= n ? 'on' : '') + '"></i>'; return b; }
+
+  function selos(s, a, st) {
+    var out = '';
+    if (a.notaInc) out += '<span class="m2-inc' + (a.notaInc >= 9 ? ' hot' : '') + '" title="Incidência ' + a.notaInc + ' de 10">' + barras(a.notaInc) + a.notaInc + '</span>';
+    var n = nivel(a);
+    out += '<span class="tag ' + clsNivel(n) + '">' + A.esc(nomeNivel(n)) + '</span>';
+    if (st.pul) out += '<span class="tag pulo">pulado</span>';
+    else if (st.re) out += '<span class="tag re">reestudar</span>';
+    else if (st.feita) out += '<span class="tag ok">✓ ' + E.marcaFeita(s.missoes[a.id]) + '</span>';
+    else if (st.volta) out += '<span class="tag re">nesta volta</span>';
+    if (!a.pub) out += '<span class="tag breve">questões em breve</span>';
+    return out;
+  }
+
+  function htmlItem(s, a) {
+    var st = estado(s, a), id = a.id;
+    var cls = st.feita ? 'feita' : st.pul ? 'pulado' : st.volta ? 'volta' : '';
+    return '<div class="m2-it' + (st.feita ? ' feita' : '') + (F.flash === id ? ' m2-flash' : '') + '" data-id="' + id + '">' +
+      '<a class="m2-corpo" href="#/missao/' + id + '"><span class="m2-st ' + cls + '" aria-hidden="true">' + (st.feita ? '✓' : st.pul ? '»' : '') + '</span>' +
+      '<span class="m2-t"><b>' + A.esc(a.nome) + '</b><span class="m2-meta">' + selos(s, a, st) + '</span></span></a>' +
+      '<button type="button" class="m2-mais" data-op="' + id + '" aria-label="Mais opções: ' + A.esc(a.nome) + '">⋯</button></div>';
+  }
+
+  function htmlLista(s) {
+    var filtrando = temFiltro(), out = '';
+    M.areas.forEach(function (ar) {
+      var cards = '';
+      E.materiasAtivas(s).filter(function (m) { return m.area === ar.id; }).forEach(function (m) {
+        var its = m.assuntos.filter(function (a) { return passa(s, m, a); });
+        if (!its.length) return;
+        var tot = m.assuntos.length;
+        var feitas = m.assuntos.filter(function (a) { return E.feita(s, a.id); }).length;
+        var naVolta = m.assuntos.filter(function (a) { var st = estado(s, a); return st.volta && !st.feita; }).length;
+        var aberta = filtrando ? true : (F.abertas.hasOwnProperty(m.id) ? F.abertas[m.id] : (!celular.matches || naVolta > 0));
+        var temPub = m.assuntos.some(function (a) { return a.pub; });
+        var exatas = m.id === 'mat' || m.id === 'fis' || m.id === 'qui';
+        var sub = filtrando ? its.length + ' de ' + tot + ' assuntos' : (naVolta ? naVolta + ' nesta volta · ' : '') + feitas + ' de ' + tot + ' concluídos';
+        cards += '<details class="card m2-mat" data-mat="' + m.id + '" style="--c:' + ar.cor + '"' + (aberta ? ' open' : '') + '>' +
+          '<summary><span class="m2-anel" style="--p:' + Math.round(100 * feitas / tot) + '"><span>' + feitas + '/' + tot + '</span></span>' +
+          '<h3>' + A.esc(m.nome) + '<small>' + sub + '</small></h3><span class="m2-seta" aria-hidden="true">▾</span></summary>' +
+          (temPub ? '<button type="button" class="m2-res" data-res="' + m.id + '">' + (exatas ? '📐 Fórmulas de ' : '📌 Quadros-resumo de ') + A.esc(m.nome) + '<span>›</span></button>' : '') +
+          '<div class="m2-lista">' + its.map(function (a) { return htmlItem(s, a); }).join('') + '</div></details>';
+      });
+      if (cards) out += '<section class="sec area-sec m2-area" id="m2-' + ar.id + '" style="--c:' + ar.cor + '"><h2><i></i>' + A.esc(ar.nome) + '</h2><div class="grid g2">' + cards + '</div></section>';
+    });
+    return out || '<div class="card vazio"><p class="mute">Nenhum assunto com esses filtros.</p><button type="button" class="btn sec2" data-limpar="1">Limpar filtros</button></div>';
+  }
+
+  function htmlChips(s) {
+    var h = CHIPS.map(function (c) {
+      var n = 0;
+      cadaAssunto(s, function (m, a) { if (passa(s, m, a, c[0]) && testa(c[0], s, a)) n++; });
+      return '<button type="button" class="m2-chip" data-chip="' + c[0] + '" aria-pressed="' + !! F.chips[c[0]] + '">' + c[1] + ' <small>' + n + '</small></button>';
+    }).join('');
+    if (temFiltro()) h += '<button type="button" class="m2-chip leg" data-limpar="1">✕ Limpar</button>';
+    return h + '<button type="button" class="m2-chip leg" data-leg="1">O que são os selos?</button>';
+  }
+
+  function pintar(s) {
+    var ch = document.getElementById('m2Chips'), sl = ch ? ch.scrollLeft : 0;
+    ch.innerHTML = htmlChips(s);
+    ch.scrollLeft = sl;
+    document.getElementById('bibLista').innerHTML = htmlLista(s);
+    var areas = M.areas.filter(function (ar) { return document.getElementById('m2-' + ar.id); });
+    document.getElementById('m2Areas').innerHTML = areas.length > 1 ? areas.map(function (ar) {
+      return '<button type="button" data-area="' + ar.id + '" style="--c:' + ar.cor + '">' + A.esc(ar.curto || ar.nome) + '</button>';
+    }).join('') : '';
+  }
+
+  function irArea(id) {
+    var el = document.getElementById('m2-' + id); if (!el) return;
+    var topo = document.querySelector('.topo'), ferr = document.getElementById('m2Ferr');
+    var off = (topo ? topo.offsetHeight : 0) + (celular.matches && ferr ? ferr.offsetHeight : 0) + 8;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - off, behavior: 'smooth' });
+  }
+
+  function redesenhar(id) { F.flash = id || null; A.views.biblioteca(); }
+
+  A.views.biblioteca = function () {
+    var s = A.S;
+    A.shell('<div class="sec m2-cab" style="margin-bottom:8px"><div class="olho">Biblioteca</div><h1>Mapa completo do ENEM</h1>' +
+      '<p class="mute">Toque num assunto para estudar. No <b>⋯</b> você marca o que estudou por fora, prova que já sabe ou traz o assunto para esta volta.</p></div>' +
+      '<div class="m2-ferr" id="m2Ferr"><label class="m2-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+      '<input class="campo" id="buscaBib" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar assunto ou matéria" aria-label="Buscar assunto ou matéria" value="' + A.esc(F.busca) + '"></label>' +
+      '<div class="m2-chips" id="m2Chips"></div><div class="m2-areas" id="m2Areas"></div></div>' +
+      '<div id="bibLista"></div>', 'biblioteca');
+    pintar(s);
+    F.flash = null;
+
+    var inp = document.getElementById('buscaBib');
+    inp.addEventListener('input', function () { F.busca = inp.value.trim(); pintar(A.S); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') inp.blur(); });
+
+    var app = A.app();
+    if (!app._m2toggle) {
+      app._m2toggle = true;
+      app.addEventListener('toggle', function (e) {
+        var d = e.target;
+        if (d && d.classList && d.classList.contains('m2-mat') && !temFiltro()) F.abertas[d.getAttribute('data-mat')] = d.open;
+      }, true);
+    }
+    app.onclick = function (e) {
+      var t;
+      if ((t = e.target.closest('[data-chip]'))) { var k = t.getAttribute('data-chip'); F.chips[k] = !F.chips[k]; return pintar(A.S); }
+      if (e.target.closest('[data-limpar]')) { F.chips = {}; F.busca = ''; inp.value = ''; return pintar(A.S); }
+      if (e.target.closest('[data-leg]')) return legenda();
+      if ((t = e.target.closest('[data-area]'))) return irArea(t.getAttribute('data-area'));
+      if ((t = e.target.closest('[data-op]'))) { e.preventDefault(); return opcoes(t.getAttribute('data-op')); }
+      if ((t = e.target.closest('[data-res]'))) { e.preventDefault(); return abrirFormulas(t.getAttribute('data-res')); }
+    };
+  };
+
+  function opcoes(id) {
+    var s = A.S, x = E.assunto(id); if (!x) return;
+    var a = x.a, st = estado(s, a);
+    var podeFora = E.pendente(s, id) && !st.pul, podePular = a.pub && !st.feita && !st.pul;
+    var h = '<div class="olho">' + A.esc(x.m.nome) + '</div><h2 style="margin-bottom:6px">' + A.esc(a.nome) + '</h2>' +
+      '<div class="m2-meta" style="margin-bottom:4px">' + selos(s, a, st) + '</div>' +
+      opLink('#/missao/' + id, '▶', st.feita ? 'Revisar a missão' : 'Estudar agora',
+        a.pub ? 'Teoria, questões e dicas do professor.' : 'A teoria já abre. As questões entram na etapa ' + (a.etapa || x.m.etapa) + '.', true);
+    if (podePular || podeFora) h += '<div class="m2-grupo">Já sei este assunto</div>';
+    if (podePular) h += op('pular', '✓✓', 'Provar com 2 questões', 'Acertou as duas, o assunto sai do seu ciclo. Errou, nada muda.');
+    if (podeFora) h += op('externo', '📖', 'Estudei por fora', 'Livro, apostila, videoaula ou cursinho. O ciclo segue em frente.');
+    var plano = '';
+    if (!st.feita && !st.pul && !st.volta) plano += op('adiantar', '⇡', 'Trazer para esta volta', 'Entra no ciclo desta semana. Avisamos se faltar pré-requisito.');
+    if (st.pul) plano += op('despular', '↩', 'Voltar à fila', 'Desfaz o pulo: o assunto volta para o seu ciclo.');
+    if (st.feita && !st.re) plano += op('reestudar', '↻', 'Reestudar', 'Marca o assunto para estudar de novo.');
+    if (plano) h += '<div class="m2-grupo">Planejamento</div>' + plano;
+    h += '<div class="acoes"><button type="button" class="btn sec2 full" data-x="fechar">Fechar</button></div>';
+    var box = A.modal(h);
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-x]'); if (!b) return;
+      var k = b.getAttribute('data-x'), s2 = A.S;
+      if (k === 'fechar') return A.fecharModal();
+      if (k === 'pular') return testePulo(id);
+      if (k === 'externo') return A.estudeiFora(id, function () { redesenhar(id); });
+      if (k === 'adiantar') { A.fecharModal(); return adiantarComAviso(s2, id, function () { redesenhar(id); }); }
+      if (k === 'despular') { E.desfazerPulo(s2, id); A.salvar(); A.fecharModal(); redesenhar(id); return A.toast('Assunto de volta à fila'); }
+      if (k === 'reestudar') { E.reestudar(s2, id); A.salvar(); A.fecharModal(); redesenhar(id); return A.toast('Assunto marcado para reestudar'); }
+    });
+  }
+
+  function legenda() {
+    var box = A.modal('<div class="olho">Como ler cada assunto</div><h2>O que são os selos</h2><div class="m2-leg">' +
+      '<div><span class="m2-inc hot">' + barras(10) + '10</span><span><b>Incidência de 1 a 10:</b> quanto o assunto cai no ENEM, segundo o Dossiê ENEM 2025. Fica vermelha a partir de 9.</span></div>' +
+      '<div><span><span class="tag base">' + A.esc(nomeNivel(1)) + '</span></span><span>Questões mais fáceis. Na TRI, errar o fácil pesa muito, então estes vêm primeiro.</span></div>' +
+      '<div><span><span class="tag nucleo">' + A.esc(nomeNivel(2)) + '</span></span><span>Dificuldade média. É onde a maior parte dos pontos se decide.</span></div>' +
+      '<div><span><span class="tag elite">' + A.esc(nomeNivel(3)) + '</span></span><span>Questões difíceis, para quem já domina a base e mira 780 pontos ou mais.</span></div>' +
+      '<div><span><span class="tag re">nesta volta</span></span><span>Já está no seu ciclo desta semana.</span></div>' +
+      '<div><span><span class="tag breve">questões em breve</span></span><span>A teoria já abre. As questões entram numa próxima etapa.</span></div>' +
+      '</div><div class="acoes"><button type="button" class="btn full" id="m2LegOk">Entendi</button></div>');
+    box.querySelector('#m2LegOk').onclick = A.fecharModal;
+  }
+
+  /* mesmas regras do painel.js, com rótulos mais claros */
+  function adiantarComAviso(s, id, depois) {
+    var pends = E.prereqsPendentes(s, id);
+    if (!pends.length) { E.adiantar(s, id); A.salvar(); A.toast('Trazido para esta volta'); return depois && depois(); }
+    var r = E.rotulo(id), prim = pends[0], rp0 = E.rotulo(prim);
+    var lista = pends.map(function (pid) { var rp = E.rotulo(pid); return '<li><b>' + A.esc(rp.titulo) + '</b> (' + A.esc(rp.materia) + ')</li>'; }).join('');
+    var box = A.modal('<div class="olho">Pré-requisito recomendado</div><h2>Antes de "' + A.esc(r.titulo) + '"</h2>' +
+      '<p class="mute">Este assunto rende muito mais depois de dominar:</p><ul style="padding-left:20px;margin:8px 0 14px">' + lista + '</ul>' +
+      '<div class="acoes"><button class="btn" id="adPre">Trazer "' + A.esc(rp0.titulo) + '" primeiro</button><button class="btn sec2" id="adMesmo">Trazer mesmo assim</button></div>' +
+      '<div class="acoes"><button class="linkbtn" id="adCanc">Cancelar</button></div>');
+    box.querySelector('#adCanc').onclick = A.fecharModal;
+    box.querySelector('#adPre').onclick = function () { E.adiantar(s, prim); A.salvar(); A.fecharModal(); A.toast('Pré-requisito trazido para esta volta'); if (depois) depois(); };
+    box.querySelector('#adMesmo').onclick = function () { E.adiantar(s, id); A.salvar(); A.fecharModal(); A.toast('Trazido para esta volta'); if (depois) depois(); };
+  }
+
+  function abrirFormulas(mid) {
+    var m = E.materia(mid); if (!m) return;
+    var pubs = m.assuntos.filter(function (a) { return a.pub; });
+    if (!pubs.length) return A.toast('As missões desta matéria ainda serão publicadas.');
+    var box = A.modal('<div class="olho">' + A.esc(m.nome) + '</div><h2>Carregando…</h2><p class="mute">Reunindo os quadros das ' + pubs.length + ' missões publicadas.</p>');
+    Promise.all(pubs.map(function (a) { return A.carregarMissao(a.id).catch(function () { return null; }); })).then(function (missoes) {
+      if (!box.isConnected) return;
+      var blocos = missoes.filter(function (mis) { return mis && mis.abertura && mis.abertura.formulas && mis.abertura.formulas.length; }).map(function (mis) {
+        return '<div style="margin-top:16px"><h3 style="margin-bottom:6px">' + A.esc(mis.titulo) + '</h3><div class="formulas">' +
+          mis.abertura.formulas.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div></div>';
+      }).join('');
+      box.innerHTML = '<div class="olho">' + A.esc(m.nome) + '</div><h2>Fórmulas e chaves rápidas</h2>' +
+        (blocos || '<p class="mute" style="margin-top:12px">Nenhuma fórmula cadastrada nas missões desta matéria.</p>') +
+        '<div class="acoes"><button class="btn sec2 full" id="fFechar">Fechar</button></div>';
+      box.querySelector('#fFechar').onclick = A.fecharModal;
+    });
+  }
+
+  function testePulo(id) {
+    A.carregarMissao(id).then(function (mis) {
+      var n = Math.min(2, (mis.praticar || []).length);
+      if (!n) return A.toast('Este assunto ainda não tem questões para o teste.');
+      var qs = mis.praticar.slice().sort(function () { return Math.random() - 0.5; }).slice(0, n), i = 0, acertos = 0;
+      var box = A.modal('<div class="olho">Provar que já sabe · ' + A.esc(mis.titulo) + '</div><h2>Mostre que você já sabe</h2>' +
+        '<p class="mute">Acerte as ' + n + ' questões e o assunto sai do seu ciclo. Se errar, nada muda.</p><div id="pq"></div><div id="pn"></div>' +
+        '<div class="acoes"><button class="linkbtn" id="pc">Cancelar</button></div>');
+      box.querySelector('#pc').onclick = A.fecharModal;
+      function tela() {
+        A.questao(box.querySelector('#pq'), qs[i], { rotulo: (i + 1) + ' de ' + n, semComentario: false }, function (ok) {
+          if (ok) acertos++;
+          box.querySelector('#pn').innerHTML = '<div class="acoes"><button class="btn full" id="pnx">' + (i + 1 < n ? 'Próxima →' : 'Ver resultado') + '</button></div>';
+          box.querySelector('#pnx').onclick = function () { i++; box.querySelector('#pn').innerHTML = ''; box.scrollTop = 0; if (i < n) tela(); else fim(); };
+        });
+      }
+      function fim() {
+        if (acertos === n) {
+          E.pular(A.S, id); A.salvar();
+          box.innerHTML = '<div class="resultado"><div class="grande">' + n + '/' + n + ' ✓</div><h2>Assunto dispensado</h2><p class="mute">Ele saiu do seu ciclo. Se mudar de ideia, toque no ⋯ dele e escolha "Voltar à fila".</p><div class="acoes"><button class="btn full" id="ok">Fechar</button></div></div>';
+          A.confete();
+        } else {
+          box.innerHTML = '<div class="resultado"><div class="grande">' + acertos + '/' + n + '</div><h2>Melhor estudar este assunto</h2><p class="mute">Ele continua no seu ciclo. Quer trazer para esta volta?</p><div class="acoes"><button class="btn" id="adi">Trazer para esta volta</button><button class="btn sec2" id="ok">Fechar</button></div></div>';
+          box.querySelector('#adi').onclick = function () { E.adiantar(A.S, id); A.salvar(); A.fecharModal(); redesenhar(id); A.toast('Trazido para esta volta'); };
+        }
+        box.querySelector('#ok').onclick = function () { A.fecharModal(); redesenhar(id); };
+      }
+      tela();
+    }).catch(function () { A.toast('Não foi possível abrir este assunto agora.'); });
+  }
+})();
