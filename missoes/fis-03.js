@@ -61,6 +61,11 @@ window.MISSOES['fis-03'] = {
         '<tr><td>Como se forma</td><td>os raios se cruzam de fato</td><td>só os prolongamentos se cruzam</td></tr>' +
         '<tr><td>Projeta em anteparo?</td><td>sim</td><td>não</td></tr></table>' +
         '<p><b>Refração:</b> meio com índice maior deixa a luz mais lenta e desvia mais. Explica a colher "quebrada" no copo, o arco-íris e a lente do olho.</p>',
+      imagem: {
+        src: 'img/missoes/fis-03/espectro-eletromagnetico.webp',
+        alt: 'Faixa do espectro eletromagnético de rádio até raios gama com o visível ampliado de vermelho a violeta',
+        legenda: 'Espectro eletromagnético: frequência cresce da esquerda para a direita.'
+      },
       guarde: 'Imagem real se projeta num anteparo; imagem virtual, jamais. Esse teste resolve qualquer alternativa sobre a natureza da imagem.'
     }
   ],
@@ -153,6 +158,11 @@ window.MISSOES['fis-03'] = {
     {
       ano: 'ENEM 2024',
       enunciado: '<p><b>Mirascópio 3D: produtor de ilusão instantânea</b></p><p>O equipamento é composto por dois espelhos côncavos E₁ e E₂, apoiados um sobre o outro por suas bordas, de tal forma que o vértice de E₁ coincide com o foco de E₂ e vice-versa. Na abertura circular de E₂, é formada uma imagem tridimensional de um objeto posicionado sobre o vértice de E₁. Essa imagem é formada a partir dos raios procedentes do objeto, refletidos por E₂ e E₁, respectivamente. Os observadores julgam visualizar o objeto quando estão, de fato, visualizando sua imagem. O efeito só é possível porque as superfícies de ambos os espelhos são de extrema qualidade.</p><p>Em suas especificações técnicas, cada espelho côncavo tem 3,8 cm de profundidade, a abertura circular de E₂ tem 5 cm de diâmetro e o equipamento possui 23 cm de largura.</p><p>A natureza da imagem formada e a distância vertical entre cada ponto objeto e seu correspondente ponto imagem são</p>',
+      imagem: {
+        src: 'img/missoes/fis-03/mirascopio.webp',
+        alt: 'Esquema em corte do mirascópio com dois espelhos côncavos E1 e E2 de 3,8 cm de profundidade cada, abertura de 5 cm e largura de 23 cm',
+        legenda: 'Mirascópio 3D: esquema em corte.'
+      },
       alternativas: { A: 'real e 5 cm.', B: 'real e 3,8 cm.', C: 'real e 7,6 cm.', D: 'virtual e 7,6 cm.', E: 'virtual e 3,8 cm.' },
       correta: 'C',
       comentario: 'O objeto está no foco de E₂: os raios refletem paralelos, chegam a E₁ e convergem no foco dele, que é o vértice de E₂ (a abertura). Os raios se cruzam de verdade: imagem real. A distância vertical é a soma das duas profundidades: 3,8 + 3,8 = 7,6 cm.'

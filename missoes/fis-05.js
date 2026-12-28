@@ -141,6 +141,11 @@ window.MISSOES['fis-05'] = {
     {
       ano: 'ENEM 2020',
       enunciado: '<p>Um mergulhador fica preso ao explorar uma caverna no oceano. Dentro da caverna formou-se um bolsão de ar, onde o mergulhador se abrigou, localizado a <b>50 m de profundidade</b> em relação à superfície do mar e a <b>30 m de distância horizontal</b> da entrada da caverna. A pressão atmosférica na superfície é 1,0 × 10⁵ Pa.</p><p>Durante o resgate, para evitar danos a seu organismo, foi necessário que o mergulhador passasse por um processo de descompressão antes de retornar à superfície para que seu corpo ficasse novamente sob pressão atmosférica. O gráfico relaciona o tempo de descompressão recomendado em função da variação de pressão a que o mergulhador é submetido.</p><p>Considere que a aceleração da gravidade seja igual a 10 m s⁻² e que a densidade da água seja de ρ = 1 000 kg m⁻³.</p><p>Em minutos, qual é o tempo de descompressão a que o mergulhador deverá ser submetido?</p>',
+      imagem: {
+        src: 'img/missoes/fis-05/mergulhador.webp',
+        alt: 'Esquema da caverna submersa mostrando o bolsão de ar a 50 m de profundidade vertical e 30 m de distância horizontal da entrada',
+        legenda: 'Bolsão de ar na caverna: só a profundidade vertical (50 m) define a pressão.'
+      },
       grafico: {
         tipo: 'line',
         titulo: 'Tempo de descompressão × variação de pressão',

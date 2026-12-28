@@ -143,6 +143,11 @@ window.MISSOES['fis-02'] = {
     {
       ano: 'ENEM 2024',
       enunciado: '<p>O diagrama P-V do ciclo de Otto representa um motor de combustão interna, como os motores a gasolina ou a etanol, utilizados nos automóveis. As etapas estão descritas no quadro.</p><table class="q-tab"><tr><th>Etapa</th><th>Processo</th><th>Descrição</th></tr><tr><td>I</td><td>0 a 1</td><td>Admissão isobárica da mistura ar-combustível no cilindro do motor.</td></tr><tr><td>II</td><td>1 a 2</td><td>Compressão adiabática da mistura.</td></tr><tr><td>III</td><td>2 a 3</td><td>Introdução de energia na forma de calor da combustão.</td></tr><tr><td>IV</td><td>3 a 4</td><td>Expansão adiabática.</td></tr><tr><td>V</td><td>4 a 1</td><td>Liberação de energia na forma de calor.</td></tr><tr><td>VI</td><td>1 a 0</td><td>Liberação dos gases resultantes da combustão.</td></tr></table><p>A transformação da energia térmica em energia útil ocorre na etapa</p>',
+      imagem: {
+        src: 'img/missoes/fis-02/ciclo-otto.webp',
+        alt: 'Diagrama P-V do ciclo de Otto mostrando as etapas 0 a 1, 1 a 2, 2 a 3, 3 a 4, 4 a 1 e o trabalho útil W',
+        legenda: 'Diagrama P-V do ciclo de Otto.'
+      },
       alternativas: { A: 'II.', B: 'III.', C: 'IV.', D: 'V.', E: 'VI.' },
       correta: 'C',
       comentario: 'A energia útil sai como trabalho do gás empurrando o pistão, o que acontece na expansão (etapa IV). A etapa III só introduz calor, e a V descarta calor para a fonte fria.'

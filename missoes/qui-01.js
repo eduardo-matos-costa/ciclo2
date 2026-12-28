@@ -48,6 +48,11 @@ window.MISSOES['qui-01'] = {
         '<p class="q-eq">1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p</p>' +
         '<p class="mute">Diagrama de Pauling (ordem crescente de energia). Capacidade: s = 2, p = 6, d = 10, f = 14.</p>' +
         '<div class="exemplo"><b>Ferro (Z = 26) e seu cátion Fe²⁺:</b> átomo neutro = 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶. Maior nível = 4 (4º período); bloco d; grupo = 2 (do 4s) + 6 (do 3d) = <b>grupo 8</b>. Para formar <b>Fe²⁺</b>, os 2 elétrons saem da camada mais externa (<b>4s</b>), e não do 3d: fica <b>1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶</b>.</div>',
+      imagem: {
+        src: 'img/missoes/qui-01/tabela-periodica.webp',
+        alt: 'Tabela Periódica completa dos elementos químicos com legenda de famílias, número atômico e massa atômica',
+        legenda: 'Tabela Periódica completa (toque para ampliar e consultar os valores).'
+      },
       guarde: 'Período é o maior nível ocupado, e na formação de cátions os elétrons saem primeiro desse maior nível.'
     },
     {
