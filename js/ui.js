@@ -99,13 +99,14 @@
     d.className = 'modal-fundo'; d.id = 'modal';
     d.innerHTML = '<div class="modal card" role="dialog" aria-modal="true">' + html + '</div>';
     d.addEventListener('click', function (e) { if (e.target === d) A.fecharModal(); });
-    escModalFn = function (e) { if (e.key === 'Escape' && !document.getElementById('qZoom')) A.fecharModal(); };
+    escModalFn = function (e) { if (e.key === 'Escape' && !document.getElementById('qZoom') && !document.getElementById('propModal')) A.fecharModal(); };
     window.addEventListener('keydown', escModalFn);
     document.body.appendChild(d);
     return d.firstChild;
   };
   A.fecharModal = function () {
     if (A.fecharZoom) A.fecharZoom();
+    if (A.fecharProposta) A.fecharProposta();
     var m = document.getElementById('modal'); if (m) m.remove();
     if (escModalFn) { window.removeEventListener('keydown', escModalFn); escModalFn = null; }
   };

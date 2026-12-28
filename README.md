@@ -75,10 +75,11 @@ Recursos integrados ao player:
 - Os últimos **3 simulados** recalibram automaticamente as prioridades do ciclo.
 - **Mini-Simulado de Retenção**: **10 questões em 30 min** focadas em validar assuntos já concluídos (especialmente os marcados como *"Estudei por fora"*), enviando erros direto para o caderno.
 
-### 7. Redação C1–C5 e Banco de 26 temas oficiais (`js/app.js`, `js/temas-redacao.js`)
+### 7. Redação C1–C5 e 13 propostas oficiais em folha original (`js/app.js`, `js/temas-redacao.js`, `img/redacao/`)
 - 5 missões por competência (iniciando pela **C2**, pois fuga ao tema zera a redação).
-- **26 temas oficiais do ENEM (2014–2026)** entre provas **Regular**, **PPL / Reaplicação**, **2ª Aplicação** e **Digital**, com busca, filtros por edição e eixo, sorteio de tema pendente, peças obrigatórias da C2, repertórios produtivos e alerta contra tangenciamento.
-- Marcação automática ou manual dos temas praticados, escolha do próximo tema e preenchimento rápido no envio pelo WhatsApp ou no registro de notas.
+- **13 propostas oficiais completas do ENEM (2020–2026)** — 1ª Aplicação, 2ª Aplicação e Aplicação Belém (PA) — exibidas exatamente como as páginas originais em imagem WebP (200 DPI) com miniaturas leves.
+- Leitor dedicado em tela ampla (tela cheia no celular) com zoom suave (`100%` a `210%`), clique na folha para ampliar/reduzir, navegação `←`/`→` entre as 13 provas, atalhos de teclado e link para abrir a imagem em aba separada.
+- Busca por título/ano/aplicação, filtros por status/aplicação/ano, sorteio aleatório que abre diretamente a folha oficial, marcação automática ou manual das propostas feitas e preenchimento rápido no envio pelo WhatsApp ou no registro de notas.
 - **Rotina semanal de redação**: escolha dos dia(s) da semana e horário para escrever, com lembretes e exportação `.ics`.
 - Registro de correções em degraus de **40 pontos** (`0` a `200` por competência), com meta semanal e meta de nota.
 - Destaque automático da **competência mais fraca** e gráfico de evolução frente à meta.
@@ -141,20 +142,21 @@ Recursos integrados ao player:
 │   ├── vendor/
 │   │   └── chart.umd.min.js      # Chart.js 4.4.7 local (funcionamento offline)
 │   ├── ui.js                     # Shell, modal, zoom de imagem, Chart.js, questão e atalhos
-│   ├── temas-redacao.js          # Banco de 26 temas oficiais do ENEM (2014–2026)
+│   ├── temas-redacao.js          # 13 propostas oficiais do ENEM (2020–2026) do PDF
 │   ├── lembretes.js              # Horários, notificações Web/PWA e exportação .ics
 │   ├── onboarding.js             # Questionário inicial (8 perguntas) e teste diagnóstico
 │   ├── painel.js                 # Início, Meu ciclo, Biblioteca, busca/filtros e formulários
 │   ├── missao.js                 # Player de 6 etapas e Caderno de erros
 │   ├── simulados.js              # Registro de simulados, curvas TRI e Mini-Simulado
 │   ├── mobile.js                 # Camada mobile (tabbar, bottom sheet, rolagem)
-│   ├── app.js                    # Redação C1–C5, envio WhatsApp, backup JSON e roteador
+│   ├── app.js                    # Redação C1–C5, leitor de folhas oficiais, WhatsApp e roteador
 │   └── professor.js              # Decodificador v3, carteira local, alertas e exportação CSV
 ├── img/
 │   ├── icon.svg                  # Ícone vetorial do app
 │   ├── icon-192.png              # Ícone PWA 192×192
 │   ├── icon-512.png              # Ícone PWA 512×512
 │   ├── apple-touch-icon.png      # Ícone iOS 180×180
+│   ├── redacao/                  # 13 folhas oficiais ENEM 2020–2026 (.webp + thumb/)
 │   └── missoes/                  # 44 ilustrações organizadas por missão (<id>/*.webp|svg)
 ├── missoes/                      # 90 módulos JS de missão (window.MISSOES['<id>'])
 └── scripts/
@@ -285,7 +287,7 @@ O script verifica automaticamente:
 3. **Mídia e gráficos** — consistência de `x`/`y`/`series` em todos os `q.grafico` e existência em disco de todas as imagens (`q.imagem`, `t.imagem`, `t.imagens`).
 4. **Payload v3** — roundtrip completo de codificação/decodificação com carga cheia (**87 missões ativas**).
 5. **PWA e cache-bust** — igualdade do parâmetro `?v=` entre `index.html`, `professor.html` e `sw.js`, existência física de todos os arquivos listados em `CORE` e presença obrigatória de `css/mobile.css`, `js/mobile.js`, `js/vendor/chart.umd.min.js`, `js/temas-redacao.js` e `js/lembretes.js`.
-6. **Banco de temas oficiais de redação (`js/temas-redacao.js`)** — ao menos 20 temas, IDs únicos, campos obrigatórios, `tipo` válido (`regular`, `ppl` ou `digital`), peças temáticas e repertórios sugeridos.
+6. **Propostas oficiais de redação (`js/temas-redacao.js`, `img/redacao/`)** — exatamente 13 propostas do PDF (ENEM 2020–2026), IDs únicos, campos obrigatórios (`id`, `ano`, `edicao`, `tipo`, `titulo`, `imagem`, `thumb`), `tipo` válido (`regular`, `segunda` ou `especial`), ausência de campos opinativos residuais e existência em disco de todas as 13 folhas e 13 miniaturas.
 
 Saída esperada na versão atual:
 
@@ -297,8 +299,8 @@ Saída esperada na versão atual:
   "totalPrat": 465,
   "totalGraf": 34,
   "totalImg": 44,
-  "totalTemasRedacao": 26,
-  "versaoAssets": "20261228rotina",
+  "totalTemasRedacao": 13,
+  "versaoAssets": "20261228prop",
   "payloadV3_87Missoes_chars": 2284,
   "diasParaEnem": 314
 }

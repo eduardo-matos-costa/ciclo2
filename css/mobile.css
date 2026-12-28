@@ -150,5 +150,13 @@ html[data-theme="dark"] .m2-flash{animation-name:m2flashD}
   .m2-ferr{position:sticky;top:calc(var(--topo-h) + var(--seg-t) + 2px);z-index:12;background:var(--papel);margin:0 -14px;padding:10px 14px 2px;border-bottom:2px solid var(--tinta)}
   .m2-area{margin-top:18px}
   .m2-area h2{font-size:1.15rem}
+
+  /* Leitor de proposta oficial em tela cheia no celular */
+  .prop-fundo{padding:0}
+  .prop-modal{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0;padding-top:var(--seg-t);padding-bottom:var(--seg-b)}
+  .prop-bar{padding:8px 10px;gap:6px}
+  .prop-bar-titulo{font-size:.86rem}
+  .prop-viewport{padding:8px;touch-action:pan-x pan-y pinch-zoom}
+  .prop-rodape{padding:8px 10px}
 }
 @keyframes m2sobe{from{transform:translateY(100%)}to{transform:none}}

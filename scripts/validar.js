@@ -124,24 +124,27 @@ if (!coreMatch) {
   });
 }
 
-// 5. Validar banco de temas oficiais de redação
+// 5. Validar banco de propostas oficiais de redação (folhas exatas do PDF)
 const tsb = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'js/temas-redacao.js'), 'utf8'), tsb);
 const temas = tsb.window.TEMAS_REDACAO;
 let totalTemasRedacao = 0;
-if (!Array.isArray(temas) || temas.length < 20) {
-  fail('temas-redacao.js: esperado ao menos 20 temas oficiais');
+if (!Array.isArray(temas) || temas.length !== 13) {
+  fail('temas-redacao.js: esperado exatamente 13 propostas oficiais do PDF');
 } else {
   totalTemasRedacao = temas.length;
   const idsTemas = new Set();
   temas.forEach((t, idx) => {
-    const reqCampos = ['id', 'ano', 'edicao', 'tipo', 'eixo', 'titulo', 'pecas', 'recorte', 'repertorios', 'alertaC2'];
+    const reqCampos = ['id', 'ano', 'edicao', 'tipo', 'titulo', 'imagem', 'thumb'];
     reqCampos.forEach(c => { if (t[c] == null || t[c] === '') fail('temas-redacao[' + idx + ']: campo ausente ' + c); });
+    ['repertorios', 'alertaC2', 'recorte', 'pecas', 'eixo'].forEach(proib => {
+      if (t[proib] !== undefined) fail('temas-redacao[' + t.id + ']: campo opinativo residual ' + proib);
+    });
     if (idsTemas.has(t.id)) fail('temas-redacao: id duplicado ' + t.id);
     idsTemas.add(t.id);
-    if (!['regular', 'ppl', 'digital'].includes(t.tipo)) fail('temas-redacao[' + t.id + ']: tipo invalido ' + t.tipo);
-    if (!Array.isArray(t.pecas) || t.pecas.length < 2) fail('temas-redacao[' + t.id + ']: pecas invalidas');
-    if (!Array.isArray(t.repertorios) || t.repertorios.length < 2) fail('temas-redacao[' + t.id + ']: repertorios invalidos');
+    if (!['regular', 'segunda', 'especial'].includes(t.tipo)) fail('temas-redacao[' + t.id + ']: tipo invalido ' + t.tipo);
+    if (t.imagem && !fs.existsSync(path.join(root, t.imagem))) fail('temas-redacao[' + t.id + ']: imagem ausente em disco: ' + t.imagem);
+    if (t.thumb && !fs.existsSync(path.join(root, t.thumb))) fail('temas-redacao[' + t.id + ']: thumb ausente em disco: ' + t.thumb);
   });
 }
 
