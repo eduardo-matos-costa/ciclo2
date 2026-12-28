@@ -46,6 +46,11 @@ window.MISSOES['fis-04'] = {
         '<tr><td>Peso</td><td>centro de massa, para baixo</td></tr>' +
         '<tr><td>Normal</td><td>ponto de contato, perpendicular à superfície</td></tr>' +
         '<tr><td>Atrito</td><td>ponto de contato, paralelo à superfície</td></tr></table>',
+      imagem: {
+        src: 'img/missoes/fis-04/plano-inclinado.svg',
+        alt: 'Decomposição das forças P, Px, Py, Normal e Fat em um bloco sobre plano inclinado',
+        legenda: 'Decomposição de forças no plano inclinado.'
+      },
       guarde: 'Peso no centro de massa; normal e atrito no ponto de contato. A prova erra justamente nas origens das setas.'
     },
     {

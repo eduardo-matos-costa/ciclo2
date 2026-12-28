@@ -206,6 +206,42 @@ window.MISSOES['esp-01'] = {
       },
       correta: 'D',
       comentario: 'O texto afirma que a fachada fotogênica é mantida ("conserva su fachada" — o que elimina A), mas o aumento dos aluguéis ("alquileres") fecha comércios antigos e expulsa moradores para a periferia ("hacia las afueras"), fazendo o bairro perder sua vida cotidiana e sua linguagem própria ("ya no alberga... ni siquiera"). Logo, há preservação estética com esvaziamento comunitário e cultural.'
+    },
+    {
+      ano: 'ENEM 2022',
+      enunciado: '<p class="q-fonte">Disponível em: www.inali.gob.mx. Acesso em: 2 dez. 2018.</p><p>Esse cartaz tem a função social de</p>',
+      imagem: {
+        src: 'img/missoes/esp-01/cartaz-inali.webp',
+        alt: 'Cartaz mexicano do INALI valorizando línguas originárias com ilustração e provérbio em língua zapoteca',
+        legenda: 'Cartaz do Instituto Nacional de Lenguas Indígenas (México).'
+      },
+      alternativas: {
+        A: 'difundir a arte iconográfica indígena mexicana.',
+        B: 'resgatar a literatura popular produzida em língua zapoteca.',
+        C: 'questionar o conhecimento do povo mexicano sobre as línguas ameríndias.',
+        D: 'destacar o papel dos órgãos governamentais na conservação das línguas no México.',
+        E: 'defender a preservação das línguas originárias garantindo a diversidade linguística mexicana.'
+      },
+      correta: 'E',
+      comentario: 'O cartaz afirma que as línguas originárias são parte viva da riqueza cultural mexicana e pede respeito e reconhecimento para preservar a diversidade linguística do país.'
+    },
+    {
+      ano: 'ENEM 2025',
+      enunciado: '<p>Na charge, a diversidade linguística está representada pelo uso de</p>',
+      imagem: {
+        src: 'img/missoes/esp-01/charge-diversidade.webp',
+        alt: 'Charge em espanhol com marcas da oralidade regional escritas nos balões de fala',
+        legenda: 'Charge sobre diversidade linguística em espanhol.'
+      },
+      alternativas: {
+        A: 'estruturas verbais com valor de futuro próximo.',
+        B: 'expressões idiomáticas características de uma região.',
+        C: 'advérbios característicos do repertório vocabular dos jovens.',
+        D: 'marcas da oralidade expressas na representação escrita da fala.',
+        E: 'enunciados interrogativos em situação comunicativa com um interlocutor.'
+      },
+      correta: 'D',
+      comentario: 'Grafias como “Vamo” e “acogehla” reproduzem na escrita a pronúncia real da região (queda/aspiração do “-s” final), evidenciando marcas da oralidade.'
     }
   ]
 };

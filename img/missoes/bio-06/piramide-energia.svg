@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+  <rect width="800" height="300" rx="14" fill="#FFFFFF"/>
+  <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#1D2A44">PIRÂMIDE DE ENERGIA · FLUXO UNIDIRECIONAL (REGRA DOS 10%)</text>
+  <line x1="24" y1="40" x2="776" y2="40" stroke="#1D2A44" stroke-width="2" opacity=".15"/>
+
+  <!-- Pyramid levels -->
+  <polygon points="340,70 460,70 490,115 310,115" fill="#8E5BB5" stroke="#1D2A44" stroke-width="2.4"/>
+  <text x="400" y="97" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Cons. Terciário · 1 kcal</text>
+
+  <polygon points="270,118 530,118 565,166 235,166" fill="#E4572E" stroke="#1D2A44" stroke-width="2.4"/>
+  <text x="400" y="147" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">Consumidor Secundário · 10 kcal</text>
+
+  <polygon points="180,169 620,169 660,219 140,219" fill="#FFD23F" stroke="#1D2A44" stroke-width="2.4"/>
+  <text x="400" y="200" text-anchor="middle" font-size="14" font-weight="800" fill="#1D2A44">Consumidor Primário (herbívoro) · 100 kcal</text>
+
+  <polygon points="76,222 724,222 752,272 48,272" fill="#2A9D8F" stroke="#1D2A44" stroke-width="2.4"/>
+  <text x="400" y="253" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">Produtores (plantas, algas, fitoplâncton) · 1.000 kcal</text>
+
+  <!-- Heat loss arrows -->
+  <text x="645" y="100" font-size="11" font-weight="700" fill="#E4572E">↗ ~90% perdido como calor</text>
+  <text x="645" y="116" font-size="10" fill="#4A5672">(respiração e metabolismo)</text>
+  <text x="40" y="110" font-size="11" font-weight="800" fill="#3D5A98">Nunca é invertida!</text>
+  <text x="40" y="126" font-size="10" fill="#4A5672">A energia flui e se dissipa;</text>
+  <text x="40" y="140" font-size="10" fill="#4A5672">a matéria é reciclada.</text>
+  <text x="400" y="292" text-anchor="middle" font-size="10.5" fill="#4A5672">Atenção à biomagnificação: poluentes não degradáveis fazem o caminho inverso e concentram mais no topo.</text>
+</svg>

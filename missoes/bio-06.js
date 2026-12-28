@@ -41,6 +41,11 @@ window.MISSOES['bio-06'] = {
         '<ul><li><b>Fixação:</b> bactérias como <i>Rhizobium</i> (em raízes de leguminosas) e cianobactérias convertem N₂ em amônia (NH₃).</li>' +
         '<li><b>Nitrificação:</b> oxidação da amônia em nitrito (NO₂⁻, por <i>Nitrosomonas</i>) e depois em nitrato (NO₃⁻, por <i>Nitrobacter</i>), forma mais absorvida pelas plantas.</li>' +
         '<li><b>Desnitrificação:</b> bactérias como <i>Pseudomonas</i> devolvem o nitrato ao ar como N₂.</li></ul>',
+      imagem: {
+        src: 'img/missoes/bio-06/piramide-energia.svg',
+        alt: 'Pirâmide de energia mostrando a queda de 90% por nível trófico e dissipação como calor',
+        legenda: 'Pirâmide de energia e regra dos 10%.'
+      },
       guarde: 'Energia não recicla e sua pirâmide nunca inverte. No ciclo do nitrogênio, leguminosas enriquecem o solo graças às bactérias Rhizobium nas raízes.'
     },
     {

@@ -204,6 +204,24 @@ window.MISSOES['por-06'] = {
       },
       correta: 'E',
       comentario: '"Ainda que" introduz uma concessão: admite um obstáculo real (acervo nem sempre renovado) que não impede a realização do fato principal (o público jovem segue mobilizado). Já "por conseguinte" equivale a "portanto/logo" e introduz uma conclusão/consequência lógica (diante da falta de verba estável, articulam parcerias). Trocar essas relações mudaria completamente o sentido do trecho.'
+    },
+    {
+      ano: 'ENEM 2019',
+      enunciado: '<p class="q-fonte">Disponível em: www.essl.pt. Acesso em: 9 maio 2019 (adaptado).</p><p>Essa campanha se destaca pela maneira como utiliza a linguagem para conscientizar a sociedade da necessidade de se acabar com o bullying. Tal estratégia está centrada no(a)</p>',
+      imagem: {
+        src: 'img/missoes/por-06/essl-portugal.webp',
+        alt: 'Cartaz português contra o bullying direcionado a vítima, testemunha e quem conhece o agressor com verbos no imperativo',
+        legenda: 'Campanha contra o bullying (essl.pt).'
+      },
+      alternativas: {
+        A: 'chamamento de diferentes atores sociais pelo uso recorrente de estruturas injuntivas.',
+        B: 'variedade linguística caracterizadora do português europeu.',
+        C: 'restrição a um grupo específico de vítimas ao apresentar marcas gráficas de identificação de gênero como “o(a)”.',
+        D: 'combinação do significado de palavras escritas em línguas inglesa e portuguesa.',
+        E: 'enunciado de cunho esperançoso “passe à história” no título do cartaz.'
+      },
+      correta: 'A',
+      comentario: 'O cartaz se dirige a três públicos (a vítima, quem conhece a vítima e quem conhece o agressor) usando verbos no imperativo em todas as orientações (estruturas injuntivas).'
     }
   ]
 };

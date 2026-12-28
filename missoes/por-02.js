@@ -202,6 +202,78 @@ window.MISSOES['por-02'] = {
       },
       correta: 'D',
       comentario: 'O mesmo tema gera três gêneros distintos conforme a finalidade e o suporte: o Texto I é uma notícia (expositivo/informativo objetivo com dado e fonte); o Texto II é um folheto de orientação com verbos no imperativo ("Feche", "Reaproveite", "Verifique" = tipo injuntivo); o Texto III é uma crônica que parte de um episódio banal do cotidiano (falta d\'água no prédio) para construir uma reflexão irônica.'
+    },
+    {
+      ano: 'ENEM 2019',
+      enunciado: '<p class="q-fonte">Disponível em: www.acnur.org. Acesso em: 11 dez. 2018.</p><p>Nesse cartaz, o uso da imagem do calçado aliada ao texto verbal tem o objetivo de</p>',
+      imagem: {
+        src: 'img/missoes/por-02/cartaz-acnur.webp',
+        alt: 'Cartaz da campanha do ACNUR com tênis gastos e vazios e texto verbal sobre se colocar no lugar dos refugiados',
+        legenda: 'Cartaz ACNUR.'
+      },
+      alternativas: {
+        A: 'criticar as difíceis condições de vida dos refugiados.',
+        B: 'revelar a longa trajetória percorrida pelos refugiados.',
+        C: 'incentivar a campanha de doações para os refugiados.',
+        D: 'denunciar a situação de carência vivida pelos refugiados.',
+        E: 'simbolizar a necessidade de adesão à causa dos refugiados.'
+      },
+      correta: 'E',
+      comentario: 'A imagem dos tênis vazios e gastos materializa a expressão “calçar os sapatos do outro” (empatia). As linguagens verbal e visual juntas convocam o leitor a aderir à causa, sem denunciar situação nem pedir doação material.'
+    },
+    {
+      ano: 'ENEM 2021',
+      enunciado: '<p class="q-fonte">HENFIL. Disponível em: https://medium.com. Acesso em: 29 out. 2018 (adaptado).</p><p>Nessa tirinha, produzida na década de 1970, os recursos verbais e não verbais sinalizam a finalidade de</p>',
+      imagem: {
+        src: 'img/missoes/por-02/tirinha-henfil.webp',
+        alt: 'Tirinha de Henfil da década de 1970 sobre uma mulher enumerando renúncias cotidianas sob uma legenda irônica de emancipação',
+        legenda: 'Tirinha de Henfil (década de 1970).'
+      },
+      alternativas: {
+        A: 'reforçar a luta por direitos civis.',
+        B: 'explicitar a autonomia feminina.',
+        C: 'ironizar as condições de igualdade.',
+        D: 'estimular a abdicação da vida social.',
+        E: 'criticar as obrigações da maternidade.'
+      },
+      correta: 'C',
+      comentario: 'O contraste entre a lista de renúncias descritas pela personagem e a legenda final que chama aquilo de “emancipação” constrói ironia sobre a suposta igualdade conquistada.'
+    },
+    {
+      ano: 'ENEM 2020',
+      enunciado: '<p class="q-fonte">Disponível em: www.facebook.com/ministeriodoesporte. Acesso em: 7 dez. 2017.</p><p>Esse anúncio publicitário propõe soluções para um problema social recorrente, ao</p>',
+      imagem: {
+        src: 'img/missoes/por-02/cartaz-esporte.webp',
+        alt: 'Cartaz do Ministério do Esporte listando comportamentos aceitáveis e inaceitáveis com ícones e canal de denúncia contra violência de gênero',
+        legenda: 'Campanha do Ministério do Esporte.'
+      },
+      alternativas: {
+        A: 'promover ações de conscientização para reduzir a violência de gênero em eventos esportivos.',
+        B: 'estimular o compartilhamento de políticas públicas sobre a igualdade de gênero no esporte.',
+        C: 'divulgar para a população as novas regras complementares para as torcidas de futebol.',
+        D: 'informar ao público masculino as consequências de condutas ofensivas.',
+        E: 'regulamentar normas de boa convivência nos estádios.'
+      },
+      correta: 'A',
+      comentario: 'A peça lista comportamentos aceitáveis e inaceitáveis com ícones e oferece canal de denúncia, caracterizando ação de conscientização contra a violência de gênero em eventos esportivos.'
+    },
+    {
+      ano: 'ENEM 2021',
+      enunciado: '<p class="q-fonte">LEMOS, A. Artistas brasileiras. Belo Horizonte: Miguilim, 2018.</p><p>O que assegura o reconhecimento desse texto em quadrinhos como prefácio é o(a)</p>',
+      imagem: {
+        src: 'img/missoes/por-02/artistas-brasileiras.webp',
+        alt: 'Quadrinho introdutório do livro Artistas Brasileiras apresentando como a obra foi concebida',
+        legenda: 'Prefácio em quadrinhos — Artistas brasileiras.'
+      },
+      alternativas: {
+        A: 'função de apresentação do livro.',
+        B: 'apelo emocional apoiado nas imagens.',
+        C: 'descrição do processo criativo da autora.',
+        D: 'referência à mescla dos trabalhos manual e digital.',
+        E: 'uso de elementos gráficos voltados para o público-alvo.'
+      },
+      correta: 'A',
+      comentario: 'O quadrinho conta como o livro foi feito e convida o leitor a iniciar a leitura, cumprindo exatamente a função social do gênero prefácio: apresentar a obra.'
     }
   ]
 };

@@ -216,6 +216,24 @@ window.MISSOES['ing-03'] = {
       },
       correta: 'B',
       comentario: 'Questão 780+ integrando falsos cognatos, afixos e pistas de contraste: "novel" (adjetivo) = inovadora (não "novela"); "policy" = diretriz/política pública (não "polícia"); "Instead of pushing commuters through heavy fines" = em vez de pressionar/forçar com multas pesadas (derruba A e C); "affordable" = financeiramente acessível (derruba E); "unworkable" (un- + work + -able = impraticável) era a crítica dos céticos, que tiveram de rever previsões após queda de 28% nas viagens de carro (derruba D).'
+    },
+    {
+      ano: 'ENEM 2023',
+      enunciado: '<p class="q-fonte">Disponível em: https://mir-s3-cdn-cf.behance.net. Acesso em: 29 out. 2021 (adaptado).</p><p>Esse cartaz de campanha sugere que</p>',
+      imagem: {
+        src: 'img/missoes/ing-03/behance-consumo.webp',
+        alt: 'Cartaz sobre desperdício de alimentos com montanha de comida descartada e dados sobre aterros',
+        legenda: 'Campanha “Food for thought” (behance.net).'
+      },
+      alternativas: {
+        A: 'os lixões precisam de ampliação.',
+        B: 'o desperdício degrada o ambiente.',
+        C: 'os mercados doam alimentos perecíveis.',
+        D: 'a desnutrição compromete o raciocínio.',
+        E: 'as residências carecem de refrigeradores.'
+      },
+      correta: 'B',
+      comentario: 'O dado (“tosses” = joga fora; “landfill” = aterro), a imagem da comida descartada e o apelo final convergem para o impacto ambiental do desperdício doméstico de alimentos.'
     }
   ]
 };

@@ -55,6 +55,11 @@ window.MISSOES['bio-01'] = {
         '<tr><td><b>Lisossomo</b></td><td>Digestão intracelular (heterofagia e autofagia) em pH ácido (~5)</td><td>Macrófagos e neutrófilos</td></tr>' +
         '<tr><td><b>Peroxissomo</b></td><td>Oxidação de ácidos graxos e degradação de H₂O₂ pela enzima <b>catalase</b></td><td>Hepatócitos e células renais</td></tr>' +
         '<tr><td><b>Mitocôndria / Cloroplasto</b></td><td>Respiração celular (ATP) / Fotossíntese; dupla membrana e DNA circular próprio</td><td>Musculares, espermatozoides / folhas</td></tr></table>',
+      imagem: {
+        src: 'img/missoes/bio-01/celula-membrana.svg',
+        alt: 'Esquema de célula eucarionte animal destacando organelas e modelo do mosaico fluido da membrana plasmática',
+        legenda: 'Organelas essenciais e membrana plasmática (mosaico fluido).'
+      },
       guarde: 'Teoria endossimbiótica: mitocôndrias e cloroplastos têm dupla membrana, DNA circular próprio, ribossomos 70S e se autoduplicam — indícios de origem bacteriana ancestral.'
     },
     {

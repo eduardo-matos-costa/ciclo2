@@ -201,6 +201,24 @@ window.MISSOES['por-05'] = {
       },
       correta: 'B',
       comentario: 'O texto dirige-se diretamente ao receptor ("Você sabia...", "com você") e utiliza verbos no imperativo ("Doe", "Procure", "leve", "convide", "Não espere", "faça") para induzir um comportamento: marcas clássicas da função conativa. A descreve a emotiva; C, a metalinguística; D, a fática; E, a referencial.'
+    },
+    {
+      ano: 'ENEM 2025',
+      enunciado: '<p class="q-fonte">Disponível em: https://revistagalileu.globo.com. Acesso em: 18 jun. 2024 (adaptado).</p><p>Com base na relação dos elementos não verbais com a frase “VOCÊ (NÃO) ESTÁ SOZINHO”, nessa capa de revista, a função poética fica evidente, pois</p>',
+      imagem: {
+        src: 'img/missoes/por-05/parentese-galileu.webp',
+        alt: 'Capa da Revista Galileu com a frase VOCÊ (NÃO) ESTÁ SOZINHO e figuras humanas isoladas em círculos dentro de uma mesma cena',
+        legenda: 'Capa Revista Galileu.'
+      },
+      alternativas: {
+        A: 'essa frase informa sobre os riscos de um determinado comportamento social.',
+        B: 'o conteúdo da mensagem expressa a atitude do enunciador sobre o tema.',
+        C: 'a construção dessa frase possibilita mais de uma interpretação.',
+        D: 'essa frase estabelece um diálogo direto com o leitor.',
+        E: 'a linguagem utilizada volta-se para si mesma.'
+      },
+      correta: 'C',
+      comentario: 'Os parênteses permitem duas leituras simultâneas (“você está sozinho” e “você não está sozinho”), reforçadas pela imagem. Trabalhar a forma da mensagem para criar ambiguidade intencional evidencia a função poética; E traz apenas a definição genérica.'
     }
   ]
 };

@@ -205,6 +205,60 @@ window.MISSOES['ing-02'] = {
       },
       correta: 'D',
       comentario: 'Questão 780+ integrando concessão, contraste e metáfora: "yet they overlook" mostra que os críticos ignoram (o que derruba C) a "rebelião silenciosa" ("quiet rebellion"); "Despite living in an era..." introduz a limitação histórica que a autora subverte; "in which" retoma "moments" (cenas de recusa não dita); e a frase final afirma que ler essas pausas como mera polidez (derruba B) é perder a porta pela qual as heroínas escapam — logo, os silêncios são resistência sutil (D), e não submissão (A).'
+    },
+    {
+      ano: 'ENEM 2024',
+      enunciado: '<p class="q-fonte">Disponível em: www.hongkiat.com. Acesso em: 18 ago. 2017 (adaptado).</p><p>O texto estabelece uma relação entre elementos da natureza e comandos de um programa de computador para</p>',
+      imagem: {
+        src: 'img/missoes/ing-02/hongkiat-tech.webp',
+        alt: 'Janela de computador simulando exclusão de árvores com barra de progresso em 70% e taxa de remoção por segundo',
+        legenda: 'Metáfora visual de desmatamento como exclusão de arquivo.'
+      },
+      alternativas: {
+        A: 'alertar as pessoas sobre a rápida destruição da natureza.',
+        B: 'conscientizar os indivíduos sobre a passagem acelerada do tempo.',
+        C: 'apresentar aos leitores os avanços tecnológicos na área da agricultura.',
+        D: 'orientar os usuários sobre o emprego sustentável das novas tecnologias.',
+        E: 'informar os interessados sobre o tempo de crescimento de novas árvores.'
+      },
+      correta: 'A',
+      comentario: 'A barra de progresso avançada (“70%”), o tempo estimado e o campo “Removed by: World” usam linguagem de computador como metáfora para alertar sobre o ritmo acelerado do desmatamento.'
+    },
+    {
+      ano: 'ENEM 2019',
+      enunciado: '<p class="q-fonte">KEEFER, M. Disponível em: www.nj.com. Acesso em: 3 dez. 2018.</p><p>No cartum, o estudante faz uma pergunta usando <i>“turn this thing on”</i> por</p>',
+      imagem: {
+        src: 'img/missoes/ing-02/nj-cartoon.webp',
+        alt: 'Cartum mostrando dois estudantes com um livro impresso aberto enquanto um pergunta como ligar o objeto',
+        legenda: 'Cartum (KEEFER, M., nj.com).'
+      },
+      alternativas: {
+        A: 'suspeitar que o colega está com seu material por engano.',
+        B: 'duvidar que o colega possa se tornar um bom aluno.',
+        C: 'desconfiar que o livro levado é de outra matéria.',
+        D: 'entender como desligada a postura do colega.',
+        E: 'desconhecer como usar um livro impresso.'
+      },
+      correta: 'E',
+      comentario: 'O verbo frasal “turn on” significa ligar um aparelho eletrônico. Perguntar “how do you turn this thing on?” sobre um livro físico mostra, com humor, que o aluno desconhece como usar um livro impresso.'
+    },
+    {
+      ano: 'ENEM 2025',
+      enunciado: '<p class="q-fonte">Disponível em: https://pt.foursquare.com. Acesso em: 14 maio 2024.</p><p>Nesse texto, a pergunta <i>“What is sleep?”</i>, em uma das embalagens do produto, está relacionada ao(à)</p>',
+      imagem: {
+        src: 'img/missoes/ing-02/foursquare-check.webp',
+        alt: 'Copos de café de tamanhos crescentes indicando horas de sono até o maior copo com a pergunta What is sleep?',
+        legenda: 'Embalagens de café em tamanhos crescentes.'
+      },
+      alternativas: {
+        A: 'escassez de horas de sono.',
+        B: 'estímulo a um descanso de qualidade.',
+        C: 'gasto com bebidas que combatem a insônia.',
+        D: 'consumo de bebidas que causam dependência.',
+        E: 'necessidade de um produto que provoque o sono.'
+      },
+      correta: 'A',
+      comentario: 'Quanto maior o copo de café, menos horas de sono são indicadas — até chegar ao maior, que pergunta “What is sleep?” (“O que é dormir?”), satirizando a escassez de sono.'
     }
   ]
 };

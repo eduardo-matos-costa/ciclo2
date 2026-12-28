@@ -53,6 +53,11 @@ window.MISSOES['bio-02'] = {
         '<p>Erros na separação cromossômica (<b>não-disjunção</b>) originam aneuploidias (como a trissomia do 21 — Síndrome de Down).</p>' +
         '<p><b>Expressão gênica (DNA → RNA → Proteína):</b> na <b>transcrição</b>, a RNA polimerase sintetiza o RNAm complementar à fita molde do DNA (trocando T por U: A→U, T→A, C→G, G→C). Em eucariotos, o pré-RNAm passa por <b>splicing</b> (remove <b>íntrons</b> não codificantes e une <b>éxons</b>). Na <b>tradução</b>, o ribossomo lê o RNAm de 3 em 3 bases (<b>códons</b>) e os RNAt trazem os aminoácidos correspondentes pelo anticódon.</p>' +
         '<div class="exemplo"><b>Duas propriedades campeãs de prova do código genético:</b> ele é <b>degenerado (redundante)</b> — vários códons podem codificar o mesmo aminoácido, o que permite <b>mutações silenciosas</b> — e é <b>praticamente universal</b> — o mesmo códon vale para bactérias, plantas e humanos, o que viabiliza os organismos transgênicos.</div>',
+      imagem: {
+        src: 'img/missoes/bio-02/mitose-meiose.svg',
+        alt: 'Comparação visual entre mitose equacional gerando 2 células 2n e meiose reducional gerando 4 gametas n',
+        legenda: 'Mitose (equacional) × Meiose (reducional).'
+      },
       guarde: 'Meiose I separa homólogos e faz crossing-over na prófase I. Código genético degenerado explica mutação silenciosa; universalidade explica transgênicos.'
     },
     {

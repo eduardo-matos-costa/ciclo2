@@ -209,6 +209,24 @@ window.MISSOES['esp-03'] = {
       },
       correta: 'C',
       comentario: 'A questão reúne quatro chaves de vocabulário: "polvo" = poeira; "apellido" = sobrenome (não "apelido", eliminando A); "acordarse" = lembrar-se (não "acordar", eliminando B); "borrarlos" = apagá-los; e a expressão idiomática "hacer la vista gorda" = fazer vista grossa / fingir que não vê. Assim, a família fingiu ignorar o passado humilde dos migrantes, apagando-os pelo silêncio.'
+    },
+    {
+      ano: 'ENEM 2023',
+      enunciado: '<p><b>TEXTO II:</b> Ishaan Awashi es un niño de 8 años (...) Cuando los problemas que ocasiona superan a sus padres, es internado en un colegio (...) Hasta que un día, el nuevo profesor de arte, Ram Shankar Nikumbh, entra en escena, se interesa por el pequeño Ishaan y todo cambia.</p><p class="q-fonte">Disponível em: www.otrasvoceseneducacion.org / https://elfinalde.com.</p><p>O filme <i>Como estrellas en la tierra</i> aborda o tema da dislexia. Relacionando o cartaz do filme com a sinopse, constata-se que o(a)</p>',
+      imagem: {
+        src: 'img/missoes/esp-03/ishaan-filme.webp',
+        alt: 'Cartaz do filme Como estrellas en la tierra mostrando a aproximação afetuosa entre o adulto e a criança',
+        legenda: 'Cartaz do filme Como estrellas en la tierra.'
+      },
+      alternativas: {
+        A: 'olhar diferenciado para com o outro gera mudanças.',
+        B: 'estudante com dislexia apresenta um tom questionador.',
+        C: 'abordagem para lidar com a dislexia é pautada na disciplina.',
+        D: 'contato com os pais prejudica o acompanhamento da dislexia.',
+        E: 'mudança de interesses ocorre na transição da infância para a vida adulta.'
+      },
+      correta: 'A',
+      comentario: 'O cartaz mostra compreensão e acolhimento, e a sinopse mostra que o olhar interessado do professor de arte transforma a vida de Ishaan — juntos, confirmam que um olhar diferenciado gera mudanças.'
     }
   ]
 };

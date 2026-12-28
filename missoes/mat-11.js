@@ -49,6 +49,11 @@ window.MISSOES['mat-11'] = {
         '<table class="tab"><tr><th>Posição entre duas retas</th><th>Relação entre m₁ e m₂</th><th>Uso típico no ENEM</th></tr>' +
         '<tr><td>Paralelas</td><td>m₁ = m₂</td><td>Ruas ou tubulações paralelas em plantas</td></tr>' +
         '<tr><td>Perpendiculares</td><td>m₁ · m₂ = −1 (ou m₂ = −1/m₁)</td><td>Menor distância (acesso perpendicular) de um ponto até uma rodovia</td></tr></table>',
+      imagem: {
+        src: 'img/missoes/mat-11/projecao-distancia.svg',
+        alt: 'Esquema de distância entre dois pontos, ponto médio e projeção ortogonal como sombra perpendicular ao plano',
+        legenda: 'Distância entre pontos, ponto médio e projeção ortogonal.'
+      },
       guarde: 'Para achar a reta perpendicular, inverta a fração de m e troque o sinal: se m₁ = 2, então m₂ = −1/2.'
     },
     {

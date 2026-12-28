@@ -50,6 +50,11 @@ window.MISSOES['qui-09'] = {
         '<tr><td><b>Piramidal</b></td><td>3 ligantes, 1 livre</td><td>NH₃, PH₃, PCl₃</td><td><b>Polar</b></td></tr>' +
         '<tr><td><b>Tetraédrica</b></td><td>4 ligantes, 0 livre</td><td>CH₄, CCl₄, CHCl₃</td><td>Apolar (CH₄, CCl₄) · Polar (CHCl₃)</td></tr></table>' +
         '<p><b>Ligação polar ≠ molécula polar:</b> uma ligação covalente é polar quando há diferença de eletronegatividade entre os átomos (ex.: C=O ou C–Cl). Porém, se a molécula for perfeitamente simétrica (sem pares livres no centro e todos os ligantes iguais), os vetores dipolo se cancelam (μ<sub>R</sub> = 0) e a <b>molécula é apolar</b> — como ocorre em CO₂, BF₃ e CCl₄.</p>',
+      imagem: {
+        src: 'img/missoes/qui-09/geometria-molecular.svg',
+        alt: 'Esquema das cinco geometrias moleculares principais com ângulos de ligação e polaridade',
+        legenda: 'Geometrias moleculares (VSEPR) e ângulos.'
+      },
       guarde: 'Par de elétrons livre no átomo central entorta a molécula e quase sempre gera assimetria (molécula polar): H₂O é angular, NH₃ é piramidal.'
     },
     {

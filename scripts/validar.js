@@ -101,6 +101,29 @@ const dec = E.decodificar(codeMax);
 const sRec = E.estadoDePayload(dec.p);
 if (!dec.ok || Object.keys(sRec.missoes).length !== 87) fail('Payload v3 roundtrip falhou');
 
+// 4. Validar consistência de ?v= e arquivos do CORE no Service Worker
+const idxHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const profHtml = fs.readFileSync(path.join(root, 'professor.html'), 'utf8');
+const swTxt = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+const extractVers = s => [...new Set([...s.matchAll(/\?v=([A-Za-z0-9._-]+)/g)].map(m => m[1]))];
+const vIdx = extractVers(idxHtml), vProf = extractVers(profHtml), vSw = extractVers(swTxt);
+if (vIdx.length !== 1 || vProf.length !== 1 || vSw.length !== 1 || vIdx[0] !== vProf[0] || vIdx[0] !== vSw[0]) {
+  fail('Versoes ?v= inconsistentes: index=' + JSON.stringify(vIdx) + ' prof=' + JSON.stringify(vProf) + ' sw=' + JSON.stringify(vSw));
+}
+const coreMatch = swTxt.match(/var CORE\s*=\s*\[([\s\S]*?)\];/);
+if (!coreMatch) {
+  fail('sw.js: array CORE nao encontrado');
+} else {
+  const entries = [...coreMatch[1].matchAll(/'(\.[^']+)'/g)].map(m => m[1]);
+  entries.forEach(e => {
+    const clean = e.split('?')[0].replace(/^\.\//, '');
+    if (clean && !fs.existsSync(path.join(root, clean))) fail('sw.js CORE ausente em disco: ' + clean);
+  });
+  ['css/mobile.css', 'js/mobile.js', 'js/vendor/chart.umd.min.js'].forEach(req => {
+    if (!entries.some(e => e.includes(req))) fail('sw.js CORE sem ' + req);
+  });
+}
+
 console.log(JSON.stringify({
   status: process.exitCode ? 'FAIL' : 'OK',
   totalAssuntos,
@@ -108,6 +131,7 @@ console.log(JSON.stringify({
   totalPrat,
   totalGraf,
   totalImg,
+  versaoAssets: vIdx[0] || null,
   payloadV3_87Missoes_chars: codeMax.length,
   diasParaEnem: E.diasParaEnem()
 }, null, 2));

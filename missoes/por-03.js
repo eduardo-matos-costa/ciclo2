@@ -193,6 +193,24 @@ window.MISSOES['por-03'] = {
       },
       correta: 'A',
       comentario: 'Ao contrastar o passado (manuais com diagramas) com o presente (baterias coladas, reparo caro, atualizações que deixam aparelhos lentos) e fechar com o dado da ONU sobre 62 milhões de toneladas de resíduos eletrônicos, o texto denuncia o modelo de encurtamento da vida útil dos produtos (obsolescência) e seu impacto ambiental. B, C, D e E atribuem causas ou julgamentos ausentes do texto.'
+    },
+    {
+      ano: 'ENEM 2022',
+      enunciado: '<p class="q-fonte">Disponível em: https://viva-porto.pt. Acesso em: 24 nov. 2021 (adaptado).</p><p>A articulação entre os elementos verbais e os não verbais do texto tem como propósito desencadear a</p>',
+      imagem: {
+        src: 'img/missoes/por-03/viva-porto.webp',
+        alt: 'Cartazes com ditos populares sobre gênero riscados e corrigidos por cima',
+        legenda: 'Campanha visual (viva-porto.pt).'
+      },
+      alternativas: {
+        A: 'identificação de distinções entre mulheres e homens.',
+        B: 'revisão de representações estereotipadas de gênero.',
+        C: 'adoção de medidas preventivas de combate ao sexismo.',
+        D: 'ratificação de comportamentos femininos e masculinos.',
+        E: 'retomada de opiniões a respeito da diversidade dos papéis sociais.'
+      },
+      correta: 'B',
+      comentario: 'Os ditos populares aparecem riscados e corrigidos por cima, gesto que contesta e propõe revisar estereótipos de gênero em vez de confirmá-los (D).'
     }
   ]
 };

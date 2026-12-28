@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+  <rect width="820" height="340" rx="14" fill="#FFFFFF"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#1D2A44">FÓRMULAS ESSENCIAIS · GEOMETRIA PLANA E ESPACIAL</text>
+  <line x1="24" y1="42" x2="796" y2="42" stroke="#1D2A44" stroke-width="2" opacity=".15"/>
+
+  <!-- Row 1: Planar -->
+  <text x="30" y="64" font-size="11" font-weight="800" fill="#3D5A98" letter-spacing="1">ÁREAS PLANAS</text>
+  <!-- Retângulo -->
+  <g transform="translate(30,78)">
+    <rect x="0" y="10" width="90" height="52" fill="#E6EEFA" stroke="#1D2A44" stroke-width="2.5"/>
+    <text x="45" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1D2A44">Retângulo</text>
+    <text x="45" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#3D5A98">A = b · h</text>
+    <text x="45" y="6" text-anchor="middle" font-size="10" fill="#4A5672">b</text>
+    <text x="96" y="40" font-size="10" fill="#4A5672">h</text>
+  </g>
+  <!-- Triângulo -->
+  <g transform="translate(175,78)">
+    <polygon points="0,62 96,62 58,8" fill="#FFF6D1" stroke="#1D2A44" stroke-width="2.5"/>
+    <line x1="58" y1="8" x2="58" y2="62" stroke="#E4572E" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="66" y="40" font-size="10" fill="#E4572E" font-weight="700">h</text>
+    <text x="48" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1D2A44">Triângulo</text>
+    <text x="48" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#E4572E">A = (b · h) / 2</text>
+  </g>
+  <!-- Trapézio -->
+  <g transform="translate(335,78)">
+    <polygon points="18,10 78,10 98,62 0,62" fill="#D9F2E5" stroke="#1D2A44" stroke-width="2.5"/>
+    <text x="48" y="6" text-anchor="middle" font-size="10" fill="#4A5672">b</text>
+    <text x="49" y="55" text-anchor="middle" font-size="10" fill="#4A5672">B</text>
+    <line x1="30" y1="10" x2="30" y2="62" stroke="#2A9D8F" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="49" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1D2A44">Trapézio</text>
+    <text x="49" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#2A9D8F">A = (B+b)·h / 2</text>
+  </g>
+  <!-- Círculo -->
+  <g transform="translate(505,78)">
+    <circle cx="38" cy="36" r="28" fill="#EFE3F8" stroke="#1D2A44" stroke-width="2.5"/>
+    <line x1="38" y1="36" x2="66" y2="36" stroke="#8E5BB5" stroke-width="2.5"/>
+    <circle cx="38" cy="36" r="2.5" fill="#1D2A44"/>
+    <text x="52" y="30" text-anchor="middle" font-size="10" fill="#8E5BB5" font-weight="700">r</text>
+    <text x="38" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1D2A44">Círculo</text>
+    <text x="38" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#8E5BB5">A = πr² · C = 2πr</text>
+  </g>
+  <!-- Setor / Pitágoras -->
+  <g transform="translate(650,78)">
+    <polygon points="10,62 90,62 10,12" fill="#FBE1E1" stroke="#1D2A44" stroke-width="2.5"/>
+    <rect x="10" y="52" width="10" height="10" fill="none" stroke="#1D2A44" stroke-width="1.8"/>
+    <text x="56" y="30" font-size="10" fill="#E4572E" font-weight="700">a</text>
+    <text x="2" y="40" font-size="10" fill="#4A5672">b</text>
+    <text x="50" y="58" font-size="10" fill="#4A5672">c</text>
+    <text x="55" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1D2A44">Pitágoras</text>
+    <text x="55" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#E4572E">a² = b² + c²</text>
+  </g>
+
+  <line x1="24" y1="184" x2="796" y2="184" stroke="#1D2A44" stroke-width="2" opacity=".15"/>
+  <text x="30" y="206" font-size="11" font-weight="800" fill="#2A9D8F" letter-spacing="1">VOLUMES ESPACIAIS (1 m³ = 1 000 L · 1 cm³ = 1 mL)</text>
+
+  <!-- Prisma / Paralelepípedo -->
+  <g transform="translate(36,216)">
+    <rect x="0" y="22" width="66" height="50" fill="#E6EEFA" stroke="#1D2A44" stroke-width="2.2"/>
+    <polygon points="0,22 20,8 86,8 66,22" fill="#C7D9F4" stroke="#1D2A44" stroke-width="2.2"/>
+    <polygon points="66,22 86,8 86,58 66,72" fill="#9BB9EA" stroke="#1D2A44" stroke-width="2.2"/>
+    <text x="43" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#1D2A44">Prisma / Bloco</text>
+    <text x="43" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#3D5A98">V = Ab · h</text>
+  </g>
+  <!-- Cilindro -->
+  <g transform="translate(215,216)">
+    <rect x="10" y="18" width="64" height="52" fill="#D9F2E5" stroke="#1D2A44" stroke-width="2.2"/>
+    <ellipse cx="42" cy="70" rx="32" ry="9" fill="#B6E6CE" stroke="#1D2A44" stroke-width="2.2"/>
+    <ellipse cx="42" cy="18" rx="32" ry="9" fill="#EAF9F1" stroke="#1D2A44" stroke-width="2.2"/>
+    <text x="42" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#1D2A44">Cilindro</text>
+    <text x="42" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#2A9D8F">V = πr² · h</text>
+  </g>
+  <!-- Cone -->
+  <g transform="translate(390,216)">
+    <polygon points="42,6 10,68 74,68" fill="#FFF6D1" stroke="#1D2A44" stroke-width="2.2"/>
+    <ellipse cx="42" cy="68" rx="32" ry="8" fill="#FFE794" stroke="#1D2A44" stroke-width="2.2"/>
+    <line x1="42" y1="6" x2="42" y2="68" stroke="#E4572E" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="42" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#1D2A44">Cone</text>
+    <text x="42" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#C48300">V = (πr² · h) / 3</text>
+  </g>
+  <!-- Pirâmide -->
+  <g transform="translate(550,216)">
+    <polygon points="44,6 6,66 56,74 82,58" fill="#FBE1E1" stroke="#1D2A44" stroke-width="2.2"/>
+    <line x1="44" y1="6" x2="56" y2="74" stroke="#1D2A44" stroke-width="2.2"/>
+    <line x1="44" y1="6" x2="44" y2="62" stroke="#E4572E" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="44" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#1D2A44">Pirâmide</text>
+    <text x="44" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#E4572E">V = (Ab · h) / 3</text>
+  </g>
+  <!-- Esfera -->
+  <g transform="translate(690,216)">
+    <circle cx="42" cy="40" r="32" fill="#EFE3F8" stroke="#1D2A44" stroke-width="2.2"/>
+    <ellipse cx="42" cy="40" rx="32" ry="10" fill="none" stroke="#8E5BB5" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <line x1="42" y1="40" x2="74" y2="40" stroke="#8E5BB5" stroke-width="2"/>
+    <text x="58" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#8E5BB5">R</text>
+    <text x="42" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#1D2A44">Esfera</text>
+    <text x="42" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#8E5BB5">V = (4/3)πR³</text>
+  </g>
+</svg>

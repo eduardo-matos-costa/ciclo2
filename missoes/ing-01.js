@@ -203,6 +203,24 @@ window.MISSOES['ing-01'] = {
       },
       correta: 'C',
       comentario: 'Questão clássica de concessão + conclusão em divulgação científica: "While these tools speed up administrative tasks" (reconhece utilidade em rotinas administrativas) + "warns that error rates climb steeply..." + "should assist — never replace — trained human interpreters in high-stakes clinical encounters" (alerta para limites em situações críticas). A erra pelo extremo ("qualquer emprego"); D inverte "less widely spoken" para "amplamente falados"; B e E contradizem a conclusão.'
+    },
+    {
+      ano: 'ENEM 2020',
+      enunciado: '<p class="q-fonte">Disponível em: www.csuchico.edu. Acesso em: 11 dez. 2017.</p><p>Nesse pôster de divulgação de uma campanha que aborda a diversidade e a inclusão, a interação dos elementos verbais e não verbais faz referência ao ato de</p>',
+      imagem: {
+        src: 'img/missoes/ing-01/poster-csuchico.webp',
+        alt: 'Pôster da campanha We are a culture not a costume mostrando estudantes segurando fotos de estereótipos culturais',
+        legenda: 'Campanha “We’re a culture, not a costume” (costume = fantasia).'
+      },
+      alternativas: {
+        A: 'estereotipar povos de certas culturas.',
+        B: 'discriminar hábitos de grupos minoritários.',
+        C: 'banir imigrantes de determinadas origens.',
+        D: 'julgar padrões de beleza de diversas etnias.',
+        E: 'desvalorizar costumes de algumas sociedades.'
+      },
+      correta: 'A',
+      comentario: 'O pôster contrasta a pessoa real com a fantasia (“costume” = fantasia de festa, falso cognato) usada na foto: reduzir uma cultura viva a uma fantasia simplificada é estereotipar.'
     }
   ]
 };

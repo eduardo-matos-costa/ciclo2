@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+  <rect width="820" height="330" rx="14" fill="#FFFFFF"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#1D2A44">MAPA RÁPIDO · PRINCIPAIS FUNÇÕES ORGÂNICAS</text>
+  <line x1="24" y1="40" x2="796" y2="40" stroke="#1D2A44" stroke-width="2" opacity=".15"/>
+
+  <g font-size="12">
+    <!-- Row 1 -->
+    <g transform="translate(24,58)">
+      <rect width="182" height="114" rx="10" fill="#E6EEFA" stroke="#1D2A44" stroke-width="2"/>
+      <text x="91" y="24" text-anchor="middle" font-weight="800" fill="#3D5A98">Álcool</text>
+      <text x="91" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#1D2A44">R — OH</text>
+      <text x="91" y="80" text-anchor="middle" font-size="10" fill="#4A5672">-OH em carbono saturado</text>
+      <text x="91" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#3D5A98">Ex.: etanol (CH₃CH₂OH)</text>
+    </g>
+    <g transform="translate(221,58)">
+      <rect width="182" height="114" rx="10" fill="#D9F2E5" stroke="#1D2A44" stroke-width="2"/>
+      <text x="91" y="24" text-anchor="middle" font-weight="800" fill="#2A9D8F">Aldeído</text>
+      <text x="91" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#1D2A44">R — CHO</text>
+      <text x="91" y="80" text-anchor="middle" font-size="10" fill="#4A5672">C=O na ponta da cadeia</text>
+      <text x="91" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#2A9D8F">Ex.: formol (HCHO)</text>
+    </g>
+    <g transform="translate(418,58)">
+      <rect width="182" height="114" rx="10" fill="#FFF6D1" stroke="#1D2A44" stroke-width="2"/>
+      <text x="91" y="24" text-anchor="middle" font-weight="800" fill="#C48300">Cetona</text>
+      <text x="91" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#1D2A44">R — CO — R’</text>
+      <text x="91" y="80" text-anchor="middle" font-size="10" fill="#4A5672">C=O entre dois carbonos</text>
+      <text x="91" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#C48300">Ex.: acetona</text>
+    </g>
+    <g transform="translate(615,58)">
+      <rect width="182" height="114" rx="10" fill="#FBE1E1" stroke="#1D2A44" stroke-width="2"/>
+      <text x="91" y="24" text-anchor="middle" font-weight="800" fill="#E4572E">Ácido carboxílico</text>
+      <text x="91" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#1D2A44">R — COOH</text>
+      <text x="91" y="80" text-anchor="middle" font-size="10" fill="#4A5672">C=O + OH no mesmo C</text>
+      <text x="91" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#E4572E">Ex.: ácido acético (vinagre)</text>
+    </g>
+    <!-- Row 2 -->
+    <g transform="translate(24,188)">
+      <rect width="182" height="114" rx="10" fill="#EFE3F8" stroke="#1D2A44" stroke-width="2"/>
+      <text x="91" y="24" text-anchor="middle" font-weight="800" fill="#8E5BB5">Éster</text>
+      <text x="91" y="58" text-anchor="middle" font-size="18" font-weight="800" fill="#1D2A44">R — COO — R’</text>
+      <text x="91" y="80" text-anchor="middle" font-size="10" fill="#4A5672">ácido + álcool → éster + H₂O</text>
+      <text x="91" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#8E5BB5">Aromatizantes e biodiesel</text>
+    </g>
+    <g transform="translate(221,188)">
+      <rect width="182" height="114" rx="10" fill="#FBF7EF" stroke="#1D2A44" stroke-width="2"/>
+      <text x="91" y="24" text-anchor="middle" font-weight="800" fill="#1D2A44">Éter</text>
+      <text x="91" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#1D2A44">R — O — R’</text>
+      <text x="91" y="80" text-anchor="middle" font-size="10" fill="#4A5672">Oxigênio entre carbonos</text>
+      <text x="91" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#4A5672">Ex.: éter etílico (solvente)</text>
+    </g>
+    <g transform="translate(418,188)">
+      <rect width="182" height="114" rx="10" fill="#E6EEFA" stroke="#1D2A44" stroke-width="2"/>
+      <text x="91" y="24" text-anchor="middle" font-weight="800" fill="#3D5A98">Amina</text>
+      <text x="91" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#1D2A44">R — NH₂</text>
+      <text x="91" y="80" text-anchor="middle" font-size="10" fill="#4A5672">N ligado a C (caráter básico)</text>
+      <text x="91" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#3D5A98">Ex.: adrenalina, cafeína</text>
+    </g>
+    <g transform="translate(615,188)">
+      <rect width="182" height="114" rx="10" fill="#D9F2E5" stroke="#1D2A44" stroke-width="2"/>
+      <text x="91" y="24" text-anchor="middle" font-weight="800" fill="#2A9D8F">Amida</text>
+      <text x="91" y="58" text-anchor="middle" font-size="18" font-weight="800" fill="#1D2A44">R — CONH₂</text>
+      <text x="91" y="80" text-anchor="middle" font-size="10" fill="#4A5672">N ligado a carbonila (C=O)</text>
+      <text x="91" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#2A9D8F">Ex.: ureia, proteínas</text>
+    </g>
+  </g>
+</svg>

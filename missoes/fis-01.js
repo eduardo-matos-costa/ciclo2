@@ -43,6 +43,11 @@ window.MISSOES['fis-01'] = {
         '<tr><td>Resistência total</td><td>soma direta</td><td>soma dos inversos: dá menos que a menor</td></tr>' +
         '<tr><td>Se um queima</td><td>todos apagam</td><td>os outros continuam</td></tr></table>' +
         '<div class="exemplo"><b>Exemplo.</b> 30 Ω e 60 Ω em série valem 90 Ω. Em paralelo: 1/30 + 1/60 = 3/60, ou seja, 20 Ω, menos que os 30 Ω da menor.</div>',
+      imagem: {
+        src: 'img/missoes/fis-01/circuitos-serie-paralelo.svg',
+        alt: 'Circuitos com dois resistores ligados em série e em paralelo com fórmulas de Req, corrente e tensão',
+        legenda: 'Associação de resistores: série × paralelo.'
+      },
       guarde: 'Série divide a tensão e mantém a corrente. Paralelo divide a corrente e mantém a tensão.'
     },
     {

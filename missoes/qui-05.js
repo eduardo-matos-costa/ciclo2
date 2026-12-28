@@ -53,6 +53,11 @@ window.MISSOES['qui-05'] = {
         '<tr><td>halogênio → <b>haleto</b></td><td></td></tr></table>' +
         '<p><b>Ler um nome IUPAC</b> é encaixar três peças. Prefixo (quantos carbonos): met 1, et 2, prop 3, but 4, pent 5, hex 6. Infixo (ligações): an só simples, en uma dupla, in uma tripla. Sufixo (função): o hidrocarboneto, ol álcool, al aldeído, ona cetona, oico ácido.</p>' +
         '<p>O único nome que o ENEM já pediu para montar é o de <b>éster</b>: ácido etanoico + metanol → etanoato de metila.</p>',
+      imagem: {
+        src: 'img/missoes/qui-05/funcoes-organicas.svg',
+        alt: 'Mapa visual com álcool, aldeído, cetona, ácido carboxílico, éster, éter, amina e amida',
+        legenda: 'Mapa rápido das principais funções orgânicas.'
+      },
       guarde: 'Achei o C=O? Então olho o vizinho. Não achei? Procuro o heteroátomo.'
     },
     {

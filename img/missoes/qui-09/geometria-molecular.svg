@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+  <rect width="820" height="270" rx="14" fill="#FFFFFF"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#1D2A44">GEOMETRIA MOLECULAR (VSEPR) E ÂNGULOS PRINCIPAIS</text>
+  <line x1="24" y1="40" x2="796" y2="40" stroke="#1D2A44" stroke-width="2" opacity=".15"/>
+
+  <!-- 1 Linear -->
+  <g transform="translate(22,60)">
+    <rect width="146" height="184" rx="10" fill="#E6EEFA" stroke="#1D2A44" stroke-width="2"/>
+    <text x="73" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#3D5A98">Linear</text>
+    <line x1="26" y1="84" x2="120" y2="84" stroke="#1D2A44" stroke-width="3.5"/>
+    <circle cx="26" cy="84" r="10" fill="#FFD23F" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="73" cy="84" r="13" fill="#3D5A98" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="120" cy="84" r="10" fill="#FFD23F" stroke="#1D2A44" stroke-width="2"/>
+    <text x="73" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#1D2A44">180°</text>
+    <text x="73" y="148" text-anchor="middle" font-size="10.5" fill="#4A5672">CO₂ (apolar)</text>
+    <text x="73" y="166" text-anchor="middle" font-size="9.5" fill="#4A5672">0 pares livres</text>
+  </g>
+  <!-- 2 Angular -->
+  <g transform="translate(179,60)">
+    <rect width="146" height="184" rx="10" fill="#D9F2E5" stroke="#1D2A44" stroke-width="2"/>
+    <text x="73" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#2A9D8F">Angular</text>
+    <line x1="73" y1="68" x2="36" y2="104" stroke="#1D2A44" stroke-width="3.5"/>
+    <line x1="73" y1="68" x2="110" y2="104" stroke="#1D2A44" stroke-width="3.5"/>
+    <circle cx="73" cy="68" r="13" fill="#E4572E" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="36" cy="104" r="9" fill="#FFFFFF" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="110" cy="104" r="9" fill="#FFFFFF" stroke="#1D2A44" stroke-width="2"/>
+    <text x="73" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#1D2A44">104,5°</text>
+    <text x="73" y="148" text-anchor="middle" font-size="10.5" fill="#4A5672">H₂O (polar)</text>
+    <text x="73" y="166" text-anchor="middle" font-size="9.5" fill="#4A5672">pares livres empurram</text>
+  </g>
+  <!-- 3 Trigonal plana -->
+  <g transform="translate(336,60)">
+    <rect width="146" height="184" rx="10" fill="#FFF6D1" stroke="#1D2A44" stroke-width="2"/>
+    <text x="73" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#C48300">Trigonal plana</text>
+    <line x1="73" y1="84" x2="73" y2="48" stroke="#1D2A44" stroke-width="3.5"/>
+    <line x1="73" y1="84" x2="40" y2="106" stroke="#1D2A44" stroke-width="3.5"/>
+    <line x1="73" y1="84" x2="106" y2="106" stroke="#1D2A44" stroke-width="3.5"/>
+    <circle cx="73" cy="84" r="12" fill="#2A9D8F" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="73" cy="48" r="9" fill="#FFD23F" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="40" cy="106" r="9" fill="#FFD23F" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="106" cy="106" r="9" fill="#FFD23F" stroke="#1D2A44" stroke-width="2"/>
+    <text x="73" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#1D2A44">120°</text>
+    <text x="73" y="148" text-anchor="middle" font-size="10.5" fill="#4A5672">BF₃ / SO₃ (apolar)</text>
+    <text x="73" y="166" text-anchor="middle" font-size="9.5" fill="#4A5672">0 pares livres</text>
+  </g>
+  <!-- 4 Piramidal -->
+  <g transform="translate(493,60)">
+    <rect width="146" height="184" rx="10" fill="#FBE1E1" stroke="#1D2A44" stroke-width="2"/>
+    <text x="73" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#E4572E">Piramidal</text>
+    <line x1="73" y1="68" x2="36" y2="106" stroke="#1D2A44" stroke-width="3"/>
+    <line x1="73" y1="68" x2="73" y2="109" stroke="#1D2A44" stroke-width="3.5"/>
+    <line x1="73" y1="68" x2="110" y2="106" stroke="#1D2A44" stroke-width="3"/>
+    <circle cx="73" cy="68" r="12" fill="#3D5A98" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="36" cy="106" r="8.5" fill="#FFFFFF" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="73" cy="109" r="8.5" fill="#FFFFFF" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="110" cy="106" r="8.5" fill="#FFFFFF" stroke="#1D2A44" stroke-width="2"/>
+    <text x="73" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#1D2A44">107°</text>
+    <text x="73" y="148" text-anchor="middle" font-size="10.5" fill="#4A5672">NH₃ (polar)</text>
+    <text x="73" y="166" text-anchor="middle" font-size="9.5" fill="#4A5672">1 par livre no topo</text>
+  </g>
+  <!-- 5 Tetraédrica -->
+  <g transform="translate(650,60)">
+    <rect width="146" height="184" rx="10" fill="#EFE3F8" stroke="#1D2A44" stroke-width="2"/>
+    <text x="73" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#8E5BB5">Tetraédrica</text>
+    <line x1="73" y1="84" x2="73" y2="48" stroke="#1D2A44" stroke-width="3.2"/>
+    <line x1="73" y1="84" x2="38" y2="108" stroke="#1D2A44" stroke-width="3"/>
+    <line x1="73" y1="84" x2="108" y2="108" stroke="#1D2A44" stroke-width="3"/>
+    <line x1="73" y1="84" x2="96" y2="66" stroke="#1D2A44" stroke-width="2.5" stroke-dasharray="3 2"/>
+    <circle cx="73" cy="84" r="12" fill="#1D2A44" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="73" cy="48" r="8" fill="#FFFFFF" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="38" cy="108" r="8" fill="#FFFFFF" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="108" cy="108" r="8" fill="#FFFFFF" stroke="#1D2A44" stroke-width="2"/>
+    <circle cx="96" cy="66" r="7" fill="#FFFFFF" stroke="#1D2A44" stroke-width="2"/>
+    <text x="73" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#1D2A44">109,5°</text>
+    <text x="73" y="148" text-anchor="middle" font-size="10.5" fill="#4A5672">CH₄ (apolar)</text>
+    <text x="73" y="166" text-anchor="middle" font-size="9.5" fill="#4A5672">simétrica (4 iguais)</text>
+  </g>
+</svg>

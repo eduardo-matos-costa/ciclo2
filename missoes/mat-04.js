@@ -36,6 +36,11 @@ window.MISSOES['mat-04'] = {
         '<tr><td>encher, caber, capacidade, despejar</td><td>volume</td></tr></table>' +
         '<div class="exemplo"><b>Exemplo.</b> Uma piscina quadrada de 400 m² ganha uma calçada de 5 m em todo o contorno. Lado da piscina: √400 = 20 m. Quadrado externo: 20 + 5 + 5 = 30 m, área 900 m². Calçada: 900 − 400 = 500 m². Somar quatro retângulos também funciona, mas é onde os cantos são esquecidos.</div>' +
         '<p><b>Perímetro fixo, área máxima.</b> Entre polígonos regulares de mesmo perímetro, <b>mais lados = mais área</b>: o triângulo é o pior, o hexágono vence o quadrado, e o círculo vence todos. Entre retângulos de mesmo perímetro, o de maior área é o quadrado.</p>',
+      imagem: {
+        src: 'img/missoes/mat-04/geometria-plana-espacial.svg',
+        alt: 'Resumo visual das áreas planas e volumes dos principais sólidos geométricos com fórmulas',
+        legenda: 'Fórmulas essenciais de geometria plana e espacial.'
+      },
       guarde: 'Com perímetro fixo, se a questão oferece triângulo, quadrado e hexágono regulares, o hexágono ganha antes de qualquer conta.'
     },
     {
