@@ -170,37 +170,42 @@
     limparCharts();
     var r;
     try { r = E.decodificar(code); } catch (e) { return entrada('Não consegui ler esse código. Confira se copiou tudo.'); }
-    var p = r.p, s = E.estadoDePayload(p), st = E.stats(s), pr = E.prioridades(s), v = s.ciclo.volta, est = E.estimativa(s);
-    if (r.ok) registrarNaCarteira(code, p, s, st);
+    var p = r.p && typeof r.p === 'object' ? r.p : {};
+    var er = Math.max(0, Math.round(Number(p.er) || 0));
+    var ed = Math.max(0, Math.round(Number(p.ed) || 0));
+    var ts = Number(p.ts);
+    var quando = new Date(Number.isFinite(ts) && ts > 0 ? ts : Date.now());
+    var pSafe = { er: er, ed: ed, ts: quando.getTime() };
+    var s = E.estadoDePayload(p), st = E.stats(s), pr = E.prioridades(s), v = s.ciclo.volta, est = E.estimativa(s);
+    if (r.ok) registrarNaCarteira(code, pSafe, s, st);
 
-    var quando = new Date(p.ts);
-    var alertas = gerarAlertasMentor(s, st, p);
+    var alertas = gerarAlertasMentor(s, st, pSafe);
     var alertasHtml = '<div class="card sec"><h3>Diagnóstico automático do mentor</h3>' +
       alertas.map(function (al) { return '<div class="alerta-item ' + al.cls + '">' + al.txt + '</div>'; }).join('') + '</div>';
 
     var auto = E.materiasAtivas(s).map(function (m) {
       var t = s.teste[m.id];
-      return '<tr><td>' + m.nome + '</td><td>' + (E.AUTO[s.perfil.auto[m.id]] || '—') + '</td><td>' + (t ? t[0] + '/' + t[1] : '—') + '</td></tr>';
+      return '<tr><td>' + esc(m.nome) + '</td><td>' + esc(E.AUTO[s.perfil.auto[m.id]] || '—') + '</td><td>' + (t ? esc(t[0]) + '/' + esc(t[1]) : '—') + '</td></tr>';
     }).join('');
-    var prio = pr.map(function (x) { return '<div class="prio"><b>' + x.m.nome + '</b><div class="barra" style="--c:' + E.area(x.m.area).cor + '"><i style="width:' + Math.round(100 * x.peso / pr[0].peso) + '%"></i></div><span>' + x.pct + '%</span></div>'; }).join('');
+    var prio = pr.map(function (x) { return '<div class="prio"><b>' + esc(x.m.nome) + '</b><div class="barra" style="--c:' + E.area(x.m.area).cor + '"><i style="width:' + Math.round(100 * x.peso / pr[0].peso) + '%"></i></div><span>' + esc(x.pct) + '%</span></div>'; }).join('');
     var volta = (v.itens || []).map(function (it, i) {
       var ro = E.rotulo(it), f = v.feitos.indexOf(it) >= 0;
       return '<div class="bloco' + (f ? ' feito' : '') + '" style="--c:' + ro.cor + '"><span class="num">' + (f ? '✓' : i + 1) + '</span><span class="info"><small>' + esc(ro.materia) + '</small><b>' + esc(ro.titulo) + '</b></span></div>';
     }).join('');
-    var fila = E.fila(s).filter(function (id) { return v.itens.indexOf(id) < 0; }).slice(0, 10).map(function (id, i) { var ro = E.rotulo(id); return '<div class="assunto"><span class="n">' + (i + 1) + '</span><span class="t" style="color:' + ro.cor + '">' + ro.materia + ' <span style="color:var(--tinta)">· ' + esc(ro.titulo) + '</span></span></div>'; }).join('');
+    var fila = E.fila(s).filter(function (id) { return v.itens.indexOf(id) < 0; }).slice(0, 10).map(function (id, i) { var ro = E.rotulo(id); return '<div class="assunto"><span class="n">' + (i + 1) + '</span><span class="t" style="color:' + ro.cor + '">' + esc(ro.materia) + ' <span style="color:var(--tinta)">· ' + esc(ro.titulo) + '</span></span></div>'; }).join('');
     var feitas = Object.keys(s.missoes).sort(function (a, b) { return (s.missoes[a].externo && !s.missoes[a].total ? 1 : 0) - (s.missoes[b].externo && !s.missoes[b].total ? 1 : 0); }).map(function (k) {
       var x = s.missoes[k], ro = E.rotulo(k), fonte = x.fonte ? ' · ' + esc(x.fonte) : '';
-      if (!x.total) return '<tr><td>' + ro.materia + '</td><td>' + esc(ro.titulo) + '</td><td colspan="2"><span class="tag">Estudo externo' + fonte + '</span></td><td>—</td><td>—</td></tr>';
-      return '<tr><td>' + ro.materia + '</td><td>' + esc(ro.titulo) + (x.externo ? '<br><small class="mute">estudou por fora' + fonte + '</small>' : '') + '</td><td>' + x.primeira + '/' + x.total + '</td><td>' + x.melhor + '/' + x.total + '</td><td>' + (x.tent || 1) + '</td><td>' + (x.min || '—') + ' min</td></tr>';
+      if (!x.total) return '<tr><td>' + esc(ro.materia) + '</td><td>' + esc(ro.titulo) + '</td><td colspan="2"><span class="tag">Estudo externo' + fonte + '</span></td><td>—</td><td>—</td></tr>';
+      return '<tr><td>' + esc(ro.materia) + '</td><td>' + esc(ro.titulo) + (x.externo ? '<br><small class="mute">estudou por fora' + fonte + '</small>' : '') + '</td><td>' + esc(x.primeira) + '/' + esc(x.total) + '</td><td>' + esc(x.melhor) + '/' + esc(x.total) + '</td><td>' + esc(x.tent || 1) + '</td><td>' + esc(x.min || '—') + ' min</td></tr>';
     }).join('');
-    var areas = M.areas.map(function (a) { var x = st.porArea[a.id]; if (!x.total) return ''; return '<div class="area-linha"><b>' + a.curto + '</b><div class="barra" style="--c:' + a.cor + '"><i style="width:' + (x.tot ? Math.round(100 * x.ac / x.tot) : 0) + '%"></i></div><span>' + (x.tot ? Math.round(100 * x.ac / x.tot) + '%' : '—') + '</span></div>'; }).join('');
+    var areas = M.areas.map(function (a) { var x = st.porArea[a.id]; if (!x.total) return ''; return '<div class="area-linha"><b>' + esc(a.curto) + '</b><div class="barra" style="--c:' + a.cor + '"><i style="width:' + (x.tot ? Math.round(100 * x.ac / x.tot) : 0) + '%"></i></div><span>' + (x.tot ? Math.round(100 * x.ac / x.tot) + '%' : '—') + '</span></div>'; }).join('');
     var lista = function (arr) { return arr.length ? arr.map(function (i) { return esc(E.rotulo(i).materia + ' · ' + E.rotulo(i).titulo); }).join('<br>') : '<span class="mute">nenhum</span>'; };
-    var enem = s.perfil.enem ? M.areas.map(function (a) { return s.perfil.enem[a.id] ? a.curto + ': ' + s.perfil.enem[a.id] : ''; }).filter(Boolean).join(' · ') : 'não informou';
+    var enem = s.perfil.enem ? M.areas.map(function (a) { return s.perfil.enem[a.id] ? esc(a.curto + ': ' + s.perfil.enem[a.id]) : ''; }).filter(Boolean).join(' · ') : 'não informou';
 
     var secGraf = '';
     if ((s.simulados && s.simulados.length) || (s.redacao && s.redacao.historico && s.redacao.historico.length)) {
       secGraf = '<div class="grid g2 sec">' +
-        (s.simulados && s.simulados.length ? '<div class="card"><h3>Evolução dos simulados vs. Meta ' + E.metaNota(s) + '+</h3><div class="graf-box" id="profGrafSim"></div></div>' : '') +
+        (s.simulados && s.simulados.length ? '<div class="card"><h3>Evolução dos simulados vs. Meta ' + esc(E.metaNota(s)) + '+</h3><div class="graf-box" id="profGrafSim"></div></div>' : '') +
         (s.redacao && s.redacao.historico && s.redacao.historico.length ? '<div class="card"><h3>Média por competência (Redação)</h3><div class="graf-box" id="profGrafRed"></div></div>' : '') +
         '</div>';
     }
@@ -209,7 +214,7 @@
     if (s.simulados && s.simulados.length) {
       var rowsSim = s.simulados.slice().reverse().map(function (x) {
         var ac = x.acertos || {}, nt = x.notas || {};
-        return '<tr><td>' + E.br(x.data) + '</td><td>' + esc(x.nome) + '</td><td>' + (ac.ling != null ? ac.ling + '/45' : '—') + '</td><td>' + (ac.hum != null ? ac.hum + '/45' : '—') + '</td><td>' + (ac.nat != null ? ac.nat + '/45' : '—') + '</td><td>' + (ac.mat != null ? ac.mat + '/45' : '—') + '</td><td>' + (nt.red != null ? nt.red : '—') + '</td><td><b>' + x.media + '</b></td></tr>';
+        return '<tr><td>' + esc(E.br(x.data)) + '</td><td>' + esc(x.nome) + '</td><td>' + (ac.ling != null ? esc(ac.ling) + '/45' : '—') + '</td><td>' + (ac.hum != null ? esc(ac.hum) + '/45' : '—') + '</td><td>' + (ac.nat != null ? esc(ac.nat) + '/45' : '—') + '</td><td>' + (ac.mat != null ? esc(ac.mat) + '/45' : '—') + '</td><td>' + (nt.red != null ? esc(nt.red) : '—') + '</td><td><b>' + esc(x.media) + '</b></td></tr>';
       }).join('');
       secSims = '<div class="card sec"><h3>Últimos simulados (' + s.simulados.length + ')</h3><div class="tab-scroll"><table class="tab"><tr><th>Data</th><th>Simulado</th><th>Ling</th><th>Hum</th><th>Nat</th><th>Mat</th><th>Red</th><th>Média</th></tr>' + rowsSim + '</table></div></div>';
     }
@@ -217,7 +222,7 @@
     var secReds = '';
     if (s.redacao && s.redacao.historico && s.redacao.historico.length) {
       var rowsRed = s.redacao.historico.slice().reverse().map(function (x) {
-        return '<tr><td>' + E.br(x.data) + '</td><td>' + esc(x.tema) + '</td><td>' + x.c1 + '</td><td>' + x.c2 + '</td><td>' + x.c3 + '</td><td>' + x.c4 + '</td><td>' + x.c5 + '</td><td><b>' + x.total + '</b></td></tr>';
+        return '<tr><td>' + esc(E.br(x.data)) + '</td><td>' + esc(x.tema) + '</td><td>' + esc(x.c1) + '</td><td>' + esc(x.c2) + '</td><td>' + esc(x.c3) + '</td><td>' + esc(x.c4) + '</td><td>' + esc(x.c5) + '</td><td><b>' + esc(x.total) + '</b></td></tr>';
       }).join('');
       secReds = '<div class="card sec"><h3>Últimas redações corrigidas (' + s.redacao.historico.length + ')</h3><div class="tab-scroll"><table class="tab"><tr><th>Data</th><th>Tema</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>Total</th></tr>' + rowsRed + '</table></div></div>';
     }
@@ -229,21 +234,21 @@
       '<div class="card sec"><h3>Causas dos erros (' + totMot + (totMot === 1 ? ' registro' : ' registros') + ')</h3>' +
       Object.keys(E.MOTIVOS).map(function (k) {
         var n = mot[k] || 0, pct = Math.round(100 * n / totMot);
-        return '<div class="area-linha" style="grid-template-columns:145px minmax(0,1fr) 85px"><b>' + E.MOTIVOS[k] + '</b><div class="barra" style="--c:' + coresMot[k] + '"><i style="width:' + pct + '%"></i></div><span>' + pct + '% (' + n + ')</span></div>';
+        return '<div class="area-linha" style="grid-template-columns:145px minmax(0,1fr) 85px"><b>' + esc(E.MOTIVOS[k]) + '</b><div class="barra" style="--c:' + coresMot[k] + '"><i style="width:' + pct + '%"></i></div><span>' + pct + '% (' + esc(n) + ')</span></div>';
       }).join('') + '</div>'
     ) : '';
 
     root.onclick = null;
-    root.innerHTML = '<div class="sec"><div style="margin-bottom:8px"><button class="linkbtn" id="voltarCart">← Carteira de alunos</button></div><div class="olho">Plano do aluno · enviado em ' + quando.toLocaleDateString('pt-BR') + ' às ' + quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '</div><h1>' + esc(s.perfil.nome) + '</h1>' +
+    root.innerHTML = '<div class="sec"><div style="margin-bottom:8px"><button class="linkbtn" id="voltarCart">← Carteira de alunos</button></div><div class="olho">Plano do aluno · enviado em ' + esc(quando.toLocaleDateString('pt-BR')) + ' às ' + esc(quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })) + '</div><h1>' + esc(s.perfil.nome) + '</h1>' +
       (r.ok ? '<span class="tag ok">✓ código verificado</span>' : '<span class="tag" style="background:#FBE1E1">⚠ código alterado: os dados podem ter sido editados</span>') +
-      ' <span class="tag inc">🎯 Meta ' + E.metaNota(s) + '+</span></div>' +
-      '<div class="kpis"><div class="card kpi"><b>' + st.feitas + ' / ' + st.total + '</b><span>assuntos concluídos' + (st.externas ? ' · ' + st.externas + ' por fora' : '') + '</span></div><div class="card kpi"><b>' + p.er + '</b><span>erros no caderno (' + p.ed + ' vencidos)</span></div><div class="card kpi"><b>' + E.br(est.fim) + '</b><span>fim estimado · ' + est.semanas + ' semanas</span></div></div>' +
+      ' <span class="tag inc">🎯 Meta ' + esc(E.metaNota(s)) + '+</span></div>' +
+      '<div class="kpis"><div class="card kpi"><b>' + esc(st.feitas) + ' / ' + esc(st.total) + '</b><span>assuntos concluídos' + (st.externas ? ' · ' + esc(st.externas) + ' por fora' : '') + '</span></div><div class="card kpi"><b>' + esc(er) + '</b><span>erros no caderno (' + esc(ed) + ' vencidos)</span></div><div class="card kpi"><b>' + esc(E.br(est.fim)) + '</b><span>fim estimado · ' + esc(est.semanas) + ' semanas</span></div></div>' +
       alertasHtml + secGraf +
-      '<div class="grid g2 sec"><div class="card"><h3>Perfil</h3><p>🎯 Meta: <b>' + E.metaNota(s) + '+ pontos</b><br>🌎 ' + (s.perfil.lingua === 'esp' ? 'Espanhol' : 'Inglês') + '<br>🗓️ ' + s.perfil.dias + ' dias por semana<br>⏱ ' + E.TEMPO[s.perfil.tempo] + '<br>📄 ENEM anterior: ' + enem + '<br>📝 Redações enviadas: ' + s.redacao.enviadas + '</p>' +
+      '<div class="grid g2 sec"><div class="card"><h3>Perfil</h3><p>🎯 Meta: <b>' + esc(E.metaNota(s)) + '+ pontos</b><br>🌎 ' + (s.perfil.lingua === 'esp' ? 'Espanhol' : 'Inglês') + '<br>🗓️ ' + esc(s.perfil.dias) + ' dias por semana<br>⏱ ' + esc(E.TEMPO[s.perfil.tempo] || '—') + '<br>📄 ENEM anterior: ' + enem + '<br>📝 Redações enviadas: ' + esc(s.redacao.enviadas) + '</p>' +
       '<table class="tab"><tr><th>Matéria</th><th>Autoavaliação</th><th>Teste</th></tr>' + auto + '</table></div>' +
       '<div class="card"><h3>Prioridades calculadas</h3>' + prio + '<h3 style="margin-top:18px">Acertos na 1ª tentativa</h3>' + areas + '</div></div>' +
       secSims + secReds + secMot +
-      '<div class="grid g2 sec"><div class="card"><h3>Volta ' + v.n + ' · ' + v.feitos.length + ' de ' + v.itens.length + '</h3>' + volta + '</div>' +
+      '<div class="grid g2 sec"><div class="card"><h3>Volta ' + esc(v.n) + ' · ' + esc(v.feitos.length) + ' de ' + esc(v.itens.length) + '</h3>' + volta + '</div>' +
       '<div class="card"><h3>Próximos na fila</h3>' + (fila || '<p class="mute">Fila vazia.</p>') + '<h3 style="margin-top:18px">Ajustes do aluno</h3><p><b>Pulados (com teste):</b><br>' + lista(s.ciclo.pulados) + '</p><p><b>Reestudar:</b><br>' + lista(s.ciclo.reestudar) + '</p><p><b>Adiantados:</b><br>' + lista(s.ciclo.adiantados) + '</p></div></div>' +
       '<div class="card sec"><h3>Missões feitas</h3><p class="mute" style="font-size:.84rem;margin-top:-6px">"Estudo externo" = o aluno estudou o assunto em outra fonte e não fez as questões do site. Esses assuntos não entram nos percentuais de acerto.</p>' + (feitas ? '<table class="tab"><tr><th>Matéria</th><th>Assunto</th><th>1ª tentativa</th><th>Melhor</th><th>Tentativas</th><th>Tempo</th></tr>' + feitas + '</table>' : '<p class="mute">Nenhuma missão concluída ainda.</p>') + '</div>' +
       '<div class="acoes"><button class="btn sec2" id="outro">← Carteira / Outro aluno</button><button class="btn sec2" onclick="window.print()">Imprimir</button></div>';

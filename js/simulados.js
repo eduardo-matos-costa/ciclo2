@@ -5,11 +5,11 @@
   var AREAS_OBJ = ['ling', 'hum', 'nat', 'mat'];
   var TIPO_LABEL = { completo: 'Completo', dia1: 'Dia 1', dia2: 'Dia 2' };
   var modoGrafArea = 'acertos'; // 'acertos' | 'notas'
-  var chartsAtivos = [];
+  var chartMedia = null, chartAreas = null;
 
   function limparCharts() {
-    chartsAtivos.forEach(function (c) { try { c.destroy(); } catch (e) {} });
-    chartsAtivos = [];
+    if (chartMedia) { try { chartMedia.destroy(); } catch (e) {} chartMedia = null; }
+    if (chartAreas) { try { chartAreas.destroy(); } catch (e) {} chartAreas = null; }
   }
 
   function simsOrdenados(s) {
@@ -230,8 +230,9 @@
     var medias = sims.map(function (x) { return x.media; });
     A.comChart(function (ChartLib) {
       if (!box.isConnected) return;
+      if (chartMedia) { try { chartMedia.destroy(); } catch (e) {} chartMedia = null; }
       box.innerHTML = '<canvas></canvas>';
-      var ch = new ChartLib(box.querySelector('canvas').getContext('2d'), {
+      chartMedia = new ChartLib(box.querySelector('canvas').getContext('2d'), {
         type: 'line',
         data: {
           labels: labels,
@@ -266,7 +267,6 @@
           scales: { y: { suggestedMin: 400, suggestedMax: Math.max(850, meta + 50) } }
         }
       });
-      chartsAtivos.push(ch);
     }, function () {
       box.innerHTML = '<p class="mute">Gráfico indisponível offline. Veja os valores na tabela abaixo.</p>';
     });
@@ -279,7 +279,7 @@
     var isNotas = modoGrafArea === 'notas';
     A.comChart(function (ChartLib) {
       if (!box.isConnected) return;
-      // destrói apenas o gráfico anterior deste box se existir
+      if (chartAreas) { try { chartAreas.destroy(); } catch (e) {} chartAreas = null; }
       box.innerHTML = '<canvas></canvas>';
       var datasets = AREAS_OBJ.map(function (aid) {
         var ar = E.area(aid);
@@ -297,7 +297,7 @@
           pointRadius: 4
         };
       });
-      var ch = new ChartLib(box.querySelector('canvas').getContext('2d'), {
+      chartAreas = new ChartLib(box.querySelector('canvas').getContext('2d'), {
         type: 'line',
         data: { labels: labels, datasets: datasets },
         options: {
@@ -308,7 +308,6 @@
           }
         }
       });
-      chartsAtivos.push(ch);
     }, function () {
       box.innerHTML = '<p class="mute">Gráfico indisponível offline. Veja os valores na tabela abaixo.</p>';
     });
@@ -362,7 +361,7 @@
         if (!tmr) {
           tmr = setInterval(function () {
             var el = document.getElementById('msTimer');
-            if (!el || !el.isConnected) return;
+            if (!el || !el.isConnected) return parar();
             if (segRest > 0) segRest--;
             el.textContent = '⏱ ' + fmt(segRest);
             el.className = 'timer-q' + (segRest <= 180 ? ' over' : segRest <= 360 ? ' warn' : '');

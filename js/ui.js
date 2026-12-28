@@ -96,12 +96,13 @@
     d.className = 'modal-fundo'; d.id = 'modal';
     d.innerHTML = '<div class="modal card" role="dialog" aria-modal="true">' + html + '</div>';
     d.addEventListener('click', function (e) { if (e.target === d) A.fecharModal(); });
-    escModalFn = function (e) { if (e.key === 'Escape') A.fecharModal(); };
+    escModalFn = function (e) { if (e.key === 'Escape' && !document.getElementById('qZoom')) A.fecharModal(); };
     window.addEventListener('keydown', escModalFn);
     document.body.appendChild(d);
     return d.firstChild;
   };
   A.fecharModal = function () {
+    if (A.fecharZoom) A.fecharZoom();
     var m = document.getElementById('modal'); if (m) m.remove();
     if (escModalFn) { window.removeEventListener('keydown', escModalFn); escModalFn = null; }
   };
@@ -295,19 +296,29 @@
     return '<figure class="q-img"><img src="' + A.esc(src) + '" alt="' + A.esc(alt) + '" loading="lazy">' +
       '<figcaption>' + (leg ? A.esc(leg) + ' ' : '') + '<span class="q-img-hint">🔍 toque para ampliar</span></figcaption></figure>';
   };
+  var escZoomFn = null;
+  A.fecharZoom = function () {
+    var z = document.getElementById('qZoom'); if (z) z.remove();
+    if (escZoomFn) { window.removeEventListener('keydown', escZoomFn); escZoomFn = null; }
+  };
   document.addEventListener('click', function (e) {
     var img = e.target && e.target.closest ? e.target.closest('.q-img img') : null;
     if (!img || e.target.closest('.q-zoom-modal')) return;
     var fig = img.closest('figure');
     var capEl = fig ? fig.querySelector('figcaption') : null;
     var capTxt = capEl ? capEl.textContent.replace(/🔍\s*toque para ampliar\s*$/i, '').trim() : '';
-    var box = A.modal(
+    A.fecharZoom();
+    var d = document.createElement('div');
+    d.className = 'zoom-fundo'; d.id = 'qZoom';
+    d.innerHTML = '<div class="card q-zoom-modal" role="dialog" aria-modal="true" aria-label="Imagem ampliada">' +
       '<figure style="margin:0"><img src="' + A.esc(img.getAttribute('src')) + '" alt="' + A.esc(img.getAttribute('alt') || 'Figura ampliada') + '">' +
       (capTxt ? '<figcaption>' + A.esc(capTxt) + '</figcaption>' : '') + '</figure>' +
-      '<div class="acoes" style="justify-content:center;margin-top:10px"><button class="btn peq sec2" id="fecharZoom">Fechar</button></div>'
-    );
-    box.classList.add('q-zoom-modal');
-    var bf = box.querySelector('#fecharZoom'); if (bf) bf.onclick = A.fecharModal;
+      '<div class="acoes" style="justify-content:center;margin-top:10px"><button type="button" class="btn peq sec2" id="fecharZoom">Fechar</button></div></div>';
+    d.addEventListener('click', function (ev) { if (ev.target === d) A.fecharZoom(); });
+    d.querySelector('#fecharZoom').onclick = A.fecharZoom;
+    escZoomFn = function (ev) { if (ev.key === 'Escape') { ev.preventDefault(); A.fecharZoom(); } };
+    window.addEventListener('keydown', escZoomFn);
+    document.body.appendChild(d);
   });
 
   A.questao = function (el, q, opts, onFim) {
@@ -352,7 +363,7 @@
     if (!opts.semTeclado) {
       A.limparTecladoQuestao();
       keyQuestaoFn = function (e) {
-        if (!el.isConnected || travada || document.getElementById('modal')) return;
+        if (!el.isConnected || travada || document.getElementById('modal') || document.getElementById('qZoom')) return;
         var tag = (document.activeElement && document.activeElement.tagName) || '';
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
         var k = String(e.key || '').toUpperCase();

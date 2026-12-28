@@ -10,7 +10,7 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   E.hoje = function () { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
   E.somarDias = function (iso, n) { var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
-  E.br = function (iso) { if (!iso) return '—'; var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
+  E.br = function (iso) { if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return '—'; var p = String(iso).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; };
   E.agoraBR = function () { var d = new Date(); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' às ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 
   /* ---------- estado ---------- */
@@ -544,47 +544,119 @@
     return { p: p, ok: parts[1] === E.hash(json) };
   };
   E.estadoDePayload = function (p) {
+    p = (p && typeof p === 'object') ? p : {};
     var ids = listaIdsMapa();
-    var decId = function (x) { return typeof x === 'number' && ids[x] ? ids[x] : x; };
+    var decId = function (x) { return typeof x === 'number' && ids[x] ? ids[x] : (typeof x === 'string' ? x : ''); };
+    var num = function (v, def) { var n = Number(v); return (v === '' || v == null || !isFinite(n)) ? def : n; };
+    var numOrNull = function (v) { if (v === '' || v == null) return null; var n = Number(v); return isFinite(n) ? n : null; };
+    var isoDate = function (v) { var s = String(v || ''); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ''; };
     var s = E.novo();
-    s.perfil = { nome: p.n, lingua: p.l, dias: p.d, tempo: p.t, auto: p.a || {}, enem: p.e || null, metaNota: p.mn || 780 };
-    s.teste = p.x || {};
-    s.ciclo.pulados = (p.p || []).map(decId); s.ciclo.reestudar = (p.r || []).map(decId); s.ciclo.adiantados = (p.ad || []).map(decId);
+    var autoIn = (p.a && typeof p.a === 'object') ? p.a : {};
+    var autoClean = {};
+    Object.keys(autoIn).forEach(function (k) {
+      var av = Math.round(num(autoIn[k], 0));
+      if (av >= 1 && av <= 3) autoClean[k] = av;
+    });
+    var enemClean = null;
+    if (p.e && typeof p.e === 'object') {
+      var tmpE = {};
+      M.areas.forEach(function (ar) {
+        var ev = numOrNull(p.e[ar.id]);
+        if (ev != null && ev >= 0 && ev <= 1000) tmpE[ar.id] = Math.round(ev);
+      });
+      if (Object.keys(tmpE).length) enemClean = tmpE;
+    }
+    var tempos = { '40': '40', '60': '60', '90': '90' };
+    s.perfil = {
+      nome: String(p.n || '').slice(0, 120),
+      lingua: p.l === 'esp' ? 'esp' : 'ing',
+      dias: Math.max(1, Math.min(7, Math.round(num(p.d, 5)))),
+      tempo: tempos[String(p.t)] || '60',
+      auto: autoClean,
+      enem: enemClean,
+      metaNota: Math.max(400, Math.min(1000, Math.round(num(p.mn, 780))))
+    };
+    var testeIn = (p.x && typeof p.x === 'object') ? p.x : {};
+    Object.keys(testeIn).forEach(function (k) {
+      var tv = testeIn[k];
+      if (Array.isArray(tv)) s.teste[k] = [Math.max(0, Math.round(num(tv[0], 0))), Math.max(0, Math.round(num(tv[1], 0)))];
+    });
+    s.ciclo.pulados = (Array.isArray(p.p) ? p.p : []).map(decId).filter(Boolean);
+    s.ciclo.reestudar = (Array.isArray(p.r) ? p.r : []).map(decId).filter(Boolean);
+    s.ciclo.adiantados = (Array.isArray(p.ad) ? p.ad : []).map(decId).filter(Boolean);
     if (Array.isArray(p.m)) {
       p.m.forEach(function (r) {
         if (!Array.isArray(r)) return;
-        var k = decId(r[0]);
-        var o = { feita: true, primeira: r[1], melhor: r[2], total: r[3] || 0, min: r[4], tent: r[5] };
-        if (r.length > 6 && r[6]) { o.externo = true; o.fonte = typeof r[6] === 'string' ? r[6] : ''; }
+        var k = decId(r[0]); if (!k) return;
+        var o = {
+          feita: true,
+          primeira: numOrNull(r[1]),
+          melhor: numOrNull(r[2]),
+          total: Math.max(0, Math.round(num(r[3], 0))),
+          min: Math.max(0, Math.round(num(r[4], 0))),
+          tent: Math.max(0, Math.round(num(r[5], 1)))
+        };
+        if (r.length > 6 && r[6]) { o.externo = true; o.fonte = typeof r[6] === 'string' ? r[6].slice(0, 40) : ''; }
         s.missoes[k] = o;
       });
-    } else {
-      Object.keys(p.m || {}).forEach(function (k) {
+    } else if (p.m && typeof p.m === 'object') {
+      Object.keys(p.m).forEach(function (k) {
         var r = p.m[k]; if (!Array.isArray(r)) return;
-        var o = { feita: true, primeira: r[0], melhor: r[1], total: r[2] || 0, min: r[3], tent: r[4] };
-        if (r.length > 5 && r[5]) { o.externo = true; o.fonte = typeof r[5] === 'string' ? r[5] : ''; }
+        var o = {
+          feita: true,
+          primeira: numOrNull(r[0]),
+          melhor: numOrNull(r[1]),
+          total: Math.max(0, Math.round(num(r[2], 0))),
+          min: Math.max(0, Math.round(num(r[3], 0))),
+          tent: Math.max(0, Math.round(num(r[4], 1)))
+        };
+        if (r.length > 5 && r[5]) { o.externo = true; o.fonte = typeof r[5] === 'string' ? r[5].slice(0, 40) : ''; }
         s.missoes[k] = o;
       });
     }
-    s.ciclo.volta = { n: p.vn || 1, itens: (p.vi || []).map(decId), feitos: (p.vf || []).map(decId) };
-    s.redacao.enviadas = p.rv || 0;
+    s.ciclo.volta = {
+      n: Math.max(1, Math.round(num(p.vn, 1))),
+      itens: (Array.isArray(p.vi) ? p.vi : []).map(decId).filter(Boolean),
+      feitos: (Array.isArray(p.vf) ? p.vf : []).map(decId).filter(Boolean)
+    };
+    s.redacao.enviadas = Math.max(0, Math.round(num(p.rv, 0)));
+    var tiposSim = { completo: 'completo', dia1: 'dia1', dia2: 'dia2' };
     if (Array.isArray(p.sm)) {
-      s.simulados = p.sm.map(function (x, i) {
-        var ac = x[4] || [], nt = x[5] || [];
+      s.simulados = p.sm.filter(Array.isArray).map(function (x, i) {
+        var ac = Array.isArray(x[4]) ? x[4] : [], nt = Array.isArray(x[5]) ? x[5] : [];
         return {
-          id: 'p-sim-' + i, data: x[0], nome: x[1], tipo: x[2] || 'completo', media: x[3] || 0,
-          acertos: { ling: ac[0], hum: ac[1], nat: ac[2], mat: ac[3] },
-          notas: { ling: nt[0], hum: nt[1], nat: nt[2], mat: nt[3], red: nt[4] }
+          id: 'p-sim-' + i,
+          data: isoDate(x[0]),
+          nome: String(x[1] || '').slice(0, 60),
+          tipo: tiposSim[x[2]] || 'completo',
+          media: Math.max(0, Math.min(1000, Math.round(num(x[3], 0)))),
+          acertos: { ling: numOrNull(ac[0]), hum: numOrNull(ac[1]), nat: numOrNull(ac[2]), mat: numOrNull(ac[3]) },
+          notas: { ling: numOrNull(nt[0]), hum: numOrNull(nt[1]), nat: numOrNull(nt[2]), mat: numOrNull(nt[3]), red: numOrNull(nt[4]) }
         };
       });
     }
     if (Array.isArray(p.rh)) {
-      s.redacao.historico = p.rh.map(function (x, i) {
-        return { id: 'p-red-' + i, data: x[0], tema: x[1], total: x[2] || 0, c1: x[3] || 0, c2: x[4] || 0, c3: x[5] || 0, c4: x[6] || 0, c5: x[7] || 0 };
+      s.redacao.historico = p.rh.filter(Array.isArray).map(function (x, i) {
+        return {
+          id: 'p-red-' + i,
+          data: isoDate(x[0]),
+          tema: String(x[1] || '').slice(0, 60),
+          total: Math.max(0, Math.min(1000, Math.round(num(x[2], 0)))),
+          c1: Math.max(0, Math.min(200, Math.round(num(x[3], 0)))),
+          c2: Math.max(0, Math.min(200, Math.round(num(x[4], 0)))),
+          c3: Math.max(0, Math.min(200, Math.round(num(x[5], 0)))),
+          c4: Math.max(0, Math.min(200, Math.round(num(x[6], 0)))),
+          c5: Math.max(0, Math.min(200, Math.round(num(x[7], 0))))
+        };
       });
     }
     if (Array.isArray(p.em)) {
-      s.motivos = { conteudo: p.em[0] || 0, interpretacao: p.em[1] || 0, desatencao: p.em[2] || 0, tempo: p.em[3] || 0 };
+      s.motivos = {
+        conteudo: Math.max(0, Math.round(num(p.em[0], 0))),
+        interpretacao: Math.max(0, Math.round(num(p.em[1], 0))),
+        desatencao: Math.max(0, Math.round(num(p.em[2], 0))),
+        tempo: Math.max(0, Math.round(num(p.em[3], 0)))
+      };
     }
     return E.migrar(s);
   };

@@ -6,7 +6,7 @@ Aplicação web estática (**PWA**) 100% client-side para organizar um ciclo de 
 
 - **90 missões publicadas** distribuídas em **12 matérias** e **5 áreas do ENEM**
 - **180 exercícios resolvidos** passo a passo
-- **465 questões de prática** (+ **23 questões** no teste diagnóstico inicial)
+- **465 questões de prática** (+ **21 questões** por aluno no teste diagnóstico inicial; 23 no banco filtradas por idioma)
 - **44 ilustrações** (`35 WebP` otimizadas + `9 diagramas SVG`) com zoom em tela cheia
 - **34 gráficos interativos** renderizados localmente via Chart.js (com fallback automático em tabela HTML)
 
@@ -23,7 +23,7 @@ Questionário rápido de **8 perguntas** para montar o ciclo inicial:
 5. Tempo diário: **1, 2 ou 3 blocos por dia** (30–40 min por missão)
 6. Autoavaliação por matéria (*Domino*, *Mais ou menos*, *Tenho dificuldade*)
 7. Notas anteriores do ENEM *(opcional)*
-8. Teste diagnóstico opcional com até **23 questões estilo ENEM** (tem peso maior que a autoavaliação na definição das prioridades)
+8. Teste diagnóstico opcional com **21 questões estilo ENEM** por aluno (23 no banco, filtradas por Inglês ou Espanhol; tem peso maior que a autoavaliação na definição das prioridades)
 
 ### 2. Motor de ciclo e calibração TRI (`js/motor.js`, `js/mapa.js`)
 - **Pesos TRI ativados para metas `720+`**:
@@ -286,7 +286,7 @@ Saída esperada na versão atual:
   "totalPrat": 465,
   "totalGraf": 34,
   "totalImg": 44,
-  "versaoAssets": "20261228full",
+  "versaoAssets": "20261228fix",
   "payloadV3_87Missoes_chars": 2284,
   "diasParaEnem": 314
 }
