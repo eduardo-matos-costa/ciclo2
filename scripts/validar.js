@@ -29,7 +29,7 @@ const M = sb.MAPA, E = sb.MOTOR;
 const allIds = new Set();
 M.materias.forEach(m => m.assuntos.forEach(a => allIds.add(a.id)));
 
-let totalAssuntos = 0, totalPrat = 0, totalRes = 0, totalGraf = 0;
+let totalAssuntos = 0, totalPrat = 0, totalRes = 0, totalGraf = 0, totalImg = 0;
 for (const mat of M.materias) {
   for (const a of mat.assuntos) {
     totalAssuntos++;
@@ -56,10 +56,25 @@ for (const mat of M.materias) {
     if (!Array.isArray(m.checagem) || m.checagem.length < 4) fail(a.id + ': checagem < 4');
     if (!Array.isArray(m.praticar) || m.praticar.length < 5) fail(a.id + ': praticar < 5');
 
+    const checkImg = (im, lbl) => {
+      if (!im) return;
+      totalImg++;
+      const src = typeof im === 'string' ? im : im.src;
+      if (!src) { fail(a.id + ' ' + lbl + ': imagem sem src'); return; }
+      if (!/^https?:\/\//i.test(src) && !fs.existsSync(path.join(root, src))) {
+        fail(a.id + ' ' + lbl + ': imagem ausente em disco: ' + src);
+      }
+    };
+    (m.teoria || []).forEach((t, i) => {
+      if (t.imagem) checkImg(t.imagem, 'teoria[' + i + '].imagem');
+      if (Array.isArray(t.imagens)) t.imagens.forEach((im, j) => checkImg(im, 'teoria[' + i + '].imagens[' + j + ']'));
+    });
+
     const minAlts = mat.id === 'red' ? 4 : 5;
     const checkQ = (q, lbl) => {
       const ks = Object.keys((q && q.alternativas) || {});
       if (ks.length < minAlts || !q.alternativas[q.correta]) fail(a.id + ' ' + lbl + ': alternativas/gabarito invalido');
+      if (q.imagem) checkImg(q.imagem, lbl + '.imagem');
       if (q.grafico) {
         totalGraf++;
         const g = q.grafico;
@@ -92,6 +107,7 @@ console.log(JSON.stringify({
   totalRes,
   totalPrat,
   totalGraf,
+  totalImg,
   payloadV3_87Missoes_chars: codeMax.length,
   diasParaEnem: E.diasParaEnem()
 }, null, 2));

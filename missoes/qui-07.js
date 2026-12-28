@@ -38,6 +38,10 @@ window.MISSOES['qui-07'] = {
         '<ul><li><b>Número atômico (Z):</b> quantidade de prótons. Ele define o elemento. Mudou Z, mudou o elemento.</li><li><b>Número de massa (A):</b> prótons + nêutrons. É contagem, sempre inteiro, e não massa em grama.</li><li><b>Isótopos:</b> mesmo Z e A diferente. Carbono-12 e carbono-14 têm a mesma química, mas o 14 é instável.</li></ul>' +
         '<p>O que decide a estabilidade é a proporção entre nêutrons e prótons. Núcleos leves são estáveis perto de 1 para 1; os pesados precisam de mais nêutrons para segurar a repulsão entre prótons. A partir do bismuto (Z = 83), não existe isótopo estável.</p>' +
         '<p class="q-eq">Nêutrons = A − Z &nbsp;·&nbsp; urânio-238 (Z = 92): 238 − 92 = 146 nêutrons</p>',
+      imagens: [
+        { src: 'img/missoes/qui-07/nucleo-eletrosfera.webp', alt: 'Esquema do átomo destacando núcleo com prótons e nêutrons e eletrosfera com elétrons', legenda: 'Núcleo (prótons + nêutrons) e eletrosfera (elétrons).' },
+        { src: 'img/missoes/qui-07/nucleo-instavel.webp', alt: 'Núcleo instável emitindo radiação para se tornar mais estável', legenda: 'A emissão de radiação corrige a proporção entre nêutrons e prótons.' }
+      ],
       guarde: 'Radioatividade é no núcleo, não na eletrosfera. A emissão existe para corrigir a proporção entre nêutrons e prótons.'
     },
     {
@@ -51,6 +55,11 @@ window.MISSOES['qui-07'] = {
         '<p>Na <b>beta negativa</b>, um nêutron do núcleo vira próton e lança um elétron para fora. Esse elétron nasce no núcleo, não sai da eletrosfera. A massa não muda e Z sobe 1: o elemento avança uma casa na tabela.</p>' +
         '<p>A <b>gama</b> sai depois de alfa ou beta, quando o núcleo sobra com energia de mais. Nada de matéria sai, então o elemento continua o mesmo.</p>' +
         '<div class="exemplo"><b>Penetração e ionização se invertem.</b> Alfa é grande e carregada: entrega energia rápido, ioniza muito e para numa folha de papel. Beta para no alumínio. Gama, sem massa e sem carga, atravessa muito e ioniza pouco: pede chumbo ou concreto.</div>',
+      imagens: [
+        { src: 'img/missoes/qui-07/emissao-alfa.webp', alt: 'Esquema da emissão alfa liberando 2 prótons e 2 nêutrons', legenda: 'Emissão alfa (⁴₂He): A diminui 4 e Z diminui 2.' },
+        { src: 'img/missoes/qui-07/emissao-beta.webp', alt: 'Esquema da emissão beta negativa convertendo nêutron em próton e elétron', legenda: 'Emissão beta negativa: A se mantém e Z aumenta 1.' },
+        { src: 'img/missoes/qui-07/poder-penetracao.webp', alt: 'Comparação do poder de penetração: papel detém alfa, alumínio detém beta e chumbo/concreto reduz mas gama atravessa', legenda: 'Poder de penetração das radiações alfa, beta e gama.' }
+      ],
       guarde: 'Alfa tira 4 de A e 2 de Z. Beta mantém A e mexe 1 em Z. Gama não muda nada no núcleo.'
     },
     {
@@ -60,6 +69,9 @@ window.MISSOES['qui-07'] = {
         '<p>Exemplo: meia-vida de 10 dias, depois de 30 dias passaram 3 meias-vidas, e resta 1/8 (12,5%).</p>' +
         '<p><b>Carbono-14:</b> forma-se na alta atmosfera quando nêutrons de raios cósmicos atingem o nitrogênio-14. Vira CO₂ e entra na cadeia alimentar, então todo ser vivo mantém a mesma proporção de C-14 do ambiente. Depois da morte a reposição para, e a meia-vida de <b>5 730 anos</b> transforma o que sobrou em idade.</p>' +
         '<ul><li><b>Fissão:</b> núcleo pesado absorve um nêutron e se parte em dois menores, soltando nêutrons que mantêm a reação em cadeia. É o que roda numa usina nuclear.<br><span class="mute">²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n</span></li><li><b>Fusão:</b> núcleos leves se juntam num mais pesado. Exige milhões de kelvin e é o que acontece no Sol.<br><span class="mute">²₁H + ³₁H → ⁴₂He + ¹₀n</span></li></ul>',
+      imagens: [
+        { src: 'img/missoes/qui-07/curva-meia-vida.webp', alt: 'Gráfico de decaimento exponencial mostrando o número de núcleos reduzido pela metade a cada meia-vida', legenda: 'Curva de decaimento radioativo (meia-vida T₁/₂).' }
+      ],
       guarde: 'Cada meia-vida corta a quantidade pela metade. Conte os pulos: a amostra nunca chega a zero por essa conta.'
     }
   ],

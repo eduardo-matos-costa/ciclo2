@@ -144,7 +144,12 @@ window.MISSOES['geo-05'] = {
     },
     {
       ano: 'ENEM 2020',
-      enunciado: '<p class="q-fonte">Na prova, um calendário circular do agreste nordestino (1963), com doze meses e três anéis (feijão, milho e algodão), mostra em cada mês a fase da produção: pastoreio, plantio e limpa, crescimento e colheita. O plantio, o crescimento e as colheitas se concentram nos meses de chuva; o pastoreio ocupa os meses secos, quando a terra fica livre.</p><p class="q-fonte">Adaptado de ANDRADE, M. C. A terra e o homem no Nordeste. São Paulo: Brasiliense, 1963.</p><p>A dinâmica produtiva apresentada na imagem tem como estratégia central a</p>',
+      enunciado: '<p class="q-fonte">ANDRADE, M. C. A terra e o homem no Nordeste. São Paulo: Brasiliense, 1963 (adaptado).</p><p>A dinâmica produtiva apresentada na imagem tem como estratégia central a</p>',
+      imagem: {
+        src: 'img/missoes/geo-05/calendario-agreste.webp',
+        alt: 'Calendário agrícola circular do agreste nordestino de 1963 com três anéis (feijão, milho e algodão) ao longo dos 12 meses do ano',
+        legenda: 'Calendário agrícola do agreste nordestino, 1963.'
+      },
       alternativas: { A: 'separação pelo tipo de solo.', B: 'exportação da colheita sazonal.', C: 'priorização da tecnologia moderna.', D: 'adequação pelo tempo da natureza.', E: 'intensificação da atividade pecuária.' },
       correta: 'D',
       comentario: 'O ciclo inteiro acompanha a chuva: plantar e colher nos meses úmidos, pastorear nos secos. A produção se adapta ao tempo da natureza. Não há tecnologia (C) nem exportação (B) em jogo.'

@@ -10,7 +10,7 @@
    - Na área: "peso" vale para meta abaixo de 720; "pesoTRI" para meta 720+.
      "faixasEnem" são os cortes de nota usados para dar mais ou menos prioridade à área. */
 window.MAPA = {
-  versao: '2026-12-18i',
+  versao: '2026-12-28img',
   whatsapp: '5585992621003',
   enem: { ano: 2027, data: '2027-11-07', estimada: true },
   trilhas: { 1: 'Base TRI', 2: 'Núcleo', 3: 'Alavancador 780+' },

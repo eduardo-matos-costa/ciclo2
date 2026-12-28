@@ -94,7 +94,12 @@ window.MISSOES['geo-06'] = {
     {
       questao: {
         ano: 'ENEM 2023',
-        enunciado: '<p><b>Taxa de fecundidade no Brasil, 1960 a 2050 (filhos por mulher)</b></p><table class="q-tab"><tr><th>1960</th><th>1970</th><th>1980</th><th>1990</th><th>2000</th><th>2010</th><th>2020</th><th>2030*</th><th>2040*</th><th>2050*</th></tr><tr><td>6,3</td><td>5,8</td><td>4,1</td><td>2,8</td><td>2,4</td><td>1,8</td><td>1,5</td><td>1,5</td><td>1,5</td><td>1,5</td></tr></table><p class="q-fonte">* projeção. Fonte: IBGE. Disponível em: www.insper.edu.br. Acesso em: 27 set. 2021 (adaptado). Na prova, os dados aparecem em gráfico.</p><p>Qual fator foi determinante para a mudança do indicador apresentado no gráfico?</p>',
+        enunciado: '<p class="q-fonte">Disponível em: www.insper.edu.br. Acesso em: 27 set. 2021 (adaptado). Fonte: IBGE.</p><p>Qual fator foi determinante para a mudança do indicador apresentado no gráfico?</p>',
+        imagem: {
+          src: 'img/missoes/geo-06/fecundidade-brasil.webp',
+          alt: 'Gráfico de barras da taxa de fecundidade no Brasil de 1960 (6,3 filhos por mulher) a 2020 (1,5) e projeção até 2050',
+          legenda: 'Taxa de fecundidade no Brasil, 1960 a 2050 (IBGE).'
+        },
         alternativas: { A: 'Flexibilização legal da prática de aborto.', B: 'Envelhecimento da população brasileira.', C: 'Crescimento dos casos de gravidez precoce.', D: 'Participação feminina no mercado de trabalho.', E: 'Diminuição dos benefícios na licença-maternidade.' },
         correta: 'D'
       },

@@ -274,9 +274,13 @@ pre.msg{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-f
 .timer-q{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid var(--tinta);background:var(--papel)}
 .timer-q.warn{background:#FFF0C2}
 .timer-q.over{background:#FBE1E1;color:#9B1C1C}
-.q-img{margin:12px 0;text-align:center}
-.q-img img{max-width:100%;max-height:360px;border:2px solid var(--tinta);border-radius:12px;background:#fff}
-.q-img figcaption{font-size:.78rem;color:var(--tinta2);margin-top:4px}
+.q-img{margin:14px 0;text-align:center}
+.q-img img{max-width:100%;max-height:420px;border:2px solid var(--tinta);border-radius:12px;background:#fff;padding:4px;cursor:zoom-in;display:inline-block}
+.q-img figcaption{font-size:.78rem;color:var(--tinta2);margin-top:6px}
+.q-img-hint{display:inline-block;margin-left:6px;font-size:.72rem;opacity:.75}
+.modal.q-zoom-modal{max-width:min(96vw,980px);width:auto;padding:14px}
+.q-zoom-modal img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff;display:block;margin:0 auto}
+.q-zoom-modal figcaption{font-size:.82rem;color:var(--tinta2);text-align:center;margin-top:8px}
 .alerta-item{padding:10px 12px;border-radius:10px;border:1.5px solid var(--tinta);background:var(--papel);margin-bottom:8px;font-size:.9rem}
 .alerta-item.warn{background:#FFF6D1}
 .alerta-item.perigo{background:#FBE1E1}
@@ -305,7 +309,7 @@ html[data-theme="dark"] .tag.nucleo{background:#1C2D4A;color:#BFDBFE}
 html[data-theme="dark"] .tag.elite{background:#2E1F42;color:#E9D5FF}
 html[data-theme="dark"] .tag.pulo{background:#2B3445;color:#CBD5E1}
 html[data-theme="dark"] .alerta,html[data-theme="dark"] .peg[open] summary{background:#2F1A1E}
-html[data-theme="dark"] .q-graf{background:#F8FAFC}
+html[data-theme="dark"] .q-graf,html[data-theme="dark"] .q-img img,html[data-theme="dark"] .q-zoom-modal img{background:#F8FAFC}
 html[data-theme="dark"] .mnemo{background:#0B1220}
 html[data-theme="dark"] .visor div{background:#1E293B;color:var(--tinta)}
 

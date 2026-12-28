@@ -74,7 +74,12 @@ window.MISSOES['geo-02'] = {
     {
       questao: {
         ano: 'ENEM 2023',
-        enunciado: '<p class="q-fonte">Na prova, dois blocos de mapas-múndi simulam três cenários de aquecimento global (1,5 °C, 2 °C e 4 °C). O primeiro bloco mostra a mudança na temperatura média anual: quanto maior o aquecimento, mais regiões ficam muito mais quentes. O segundo mostra a mudança na chuva média anual: algumas regiões ficam até 40% mais úmidas e outras até 40% mais secas, e o contraste cresce a cada cenário.</p><p class="q-fonte">PIVETTA, M. O clima no Antropoceno. Revista Pesquisa Fapesp, n. 307, set. 2021. Fonte: IPCC.</p><p>Qual medida é capaz de minimizar as mudanças apresentadas nas simulações?</p>',
+        enunciado: '<p class="q-fonte">PIVETTA, M. O clima no Antropoceno. Revista Pesquisa Fapesp, n. 307, set. 2021. Fonte: IPCC.</p><p>Qual medida é capaz de minimizar as mudanças apresentadas nas simulações?</p>',
+        imagem: {
+          src: 'img/missoes/geo-02/cenarios-ipcc.webp',
+          alt: 'Simulações climáticas do IPCC para cenários de aquecimento de 1,5 °C, 2 °C e 4 °C em temperatura e pluviosidade',
+          legenda: 'Simulações climáticas do IPCC (temperatura e pluviosidade).'
+        },
         alternativas: { A: 'Expandir o transporte marítimo.', B: 'Incentivar os fluxos migratórios.', C: 'Monitorar as atividades vulcânicas.', D: 'Controlar as emissões de carbono.', E: 'Priorizar a utilização de termoelétricas.' },
         correta: 'D'
       },
@@ -133,7 +138,12 @@ window.MISSOES['geo-02'] = {
     },
     {
       ano: 'ENEM 2025',
-      enunciado: '<p class="q-fonte">Na prova, uma charge mostra um carro elétrico rodando sobre um cenário verde e limpo; o fio que o abastece atravessa a imagem até uma paisagem de chaminés e fumaça.</p><p><b>Carro elétrico, uma miragem ecológica</b></p><p>A mudança para a eletromobilidade de fato promove uma alteração no consumo de recursos naturais. Hoje, amplamente dependentes do petróleo, nossos modais de transporte poderiam se tornar cada vez mais dependentes de trinta metais raros. Gálio, tântalo, cobalto, platinoides, tungstênio, metais de terras-raras: uma mina contém apenas ínfimas quantidades desses metais dotados de fabulosas propriedades eletrônicas, ópticas e magnéticas.</p><p class="q-fonte">PITRON, G. Revolução tecnológica, transformação geopolítica. Disponível em: https://diplomatique.org.br. Acesso em: 10 dez. 2018.</p><p>No que se refere ao desenvolvimento sustentável, a charge e o texto indicam uma contradição no uso da tecnologia alternativa derivada do seguinte aspecto:</p>',
+      enunciado: '<p><b>Carro elétrico, uma miragem ecológica</b></p><p>A mudança para a eletromobilidade de fato promove uma alteração no consumo de recursos naturais. Hoje, amplamente dependentes do petróleo, nossos modais de transporte poderiam se tornar cada vez mais dependentes de trinta metais raros. Gálio, tântalo, cobalto, platinoides, tungstênio, metais de terras-raras: uma mina contém apenas ínfimas quantidades desses metais dotados de fabulosas propriedades eletrônicas, ópticas e magnéticas.</p><p class="q-fonte">PITRON, G. Revolução tecnológica, transformação geopolítica. Disponível em: https://diplomatique.org.br. Acesso em: 10 dez. 2018.</p><p>No que se refere ao desenvolvimento sustentável, a charge e o texto indicam uma contradição no uso da tecnologia alternativa derivada do seguinte aspecto:</p>',
+      imagem: {
+        src: 'img/missoes/geo-02/charge-carro-eletrico.webp',
+        alt: 'Charge mostrando um carro elétrico em cenário verde ligado por um fio a uma paisagem escura com fumaça e poluição',
+        legenda: 'Charge: Adão Iturrusgarai.'
+      },
       alternativas: { A: 'Necessidade de fontes não renováveis.', B: 'Padronização dos modelos produtivos.', C: 'Demanda de mão de obra qualificada.', D: 'Precariedade da legislação industrial.', E: 'Utilização de materiais recicláveis.' },
       correta: 'A',
       comentario: 'A tecnologia "limpa" depende de metais raros, que são recursos não renováveis extraídos de minas, e de energia que pode vir de fonte suja, como mostra a charge. O dano mudou de lugar.'

@@ -119,14 +119,24 @@ window.MISSOES['geo-03'] = {
   praticar: [
     {
       ano: 'ENEM 2025',
-      enunciado: '<p class="q-fonte">Na prova, uma fotografia aérea mostra Salvador, capital do estado da Bahia: na orla, uma faixa contínua e densa de edifícios altos, lado a lado, de frente para o mar.</p><p class="q-fonte">Disponível em: https://mundoeducacao.uol.com.br. Acesso em: 20 out. 2023.</p><p>A análise dos elementos presentes na fotografia permite identificar qual característica socioespacial?</p>',
+      enunciado: '<p>Salvador, capital do estado da Bahia.</p><p class="q-fonte">Disponível em: https://mundoeducacao.uol.com.br. Acesso em: 20 out. 2023.</p><p>A análise dos elementos presentes na fotografia permite identificar qual característica socioespacial?</p>',
+      imagem: {
+        src: 'img/missoes/geo-03/salvador-orla.webp',
+        alt: 'Fotografia aérea da orla de Salvador com faixa densa de edifícios altos de frente para o mar',
+        legenda: 'Orla de Salvador (BA).'
+      },
       alternativas: { A: 'Estagnação da especulação imobiliária.', B: 'Conservação da arquitetura colonial.', C: 'Implantação de moradias populares.', D: 'Predomínio da atividade comercial.', E: 'Processo de verticalização urbana.' },
       correta: 'E',
       comentario: 'Prédios altos enfileirados na orla, onde a terra é mais cara, são o retrato da verticalização. A alternativa A diz o contrário: verticalizar é sinal de especulação ativa.'
     },
     {
       ano: 'ENEM 2022',
-      enunciado: '<p><b>Balanço hídrico em quatro cenários de ocupação urbana</b></p><table class="q-tab"><tr><th>Cobertura do solo</th><th>Evapotranspiração</th><th>Escoamento superficial</th><th>Infiltração rasa</th><th>Percolação profunda</th></tr><tr><td>Cobertura natural</td><td>40%</td><td>10%</td><td>25%</td><td>25%</td></tr><tr><td>10% a 20% impermeável</td><td>38%</td><td>20%</td><td>21%</td><td>21%</td></tr><tr><td>35% a 50% impermeável</td><td>35%</td><td>30%</td><td>20%</td><td>15%</td></tr><tr><td>75% a 100% impermeável</td><td>30%</td><td>55%</td><td>10%</td><td>5%</td></tr></table><p class="q-fonte">PAZ, A. D. Disponível em: www.ct.ufpb.br. Acesso em: 15 out. 2021 (adaptado). Na prova, os dados aparecem em gráfico de barras.</p><p>A intensificação da ocupação urbana demonstrada afeta de forma imediata o(a)</p>',
+      enunciado: '<p class="q-fonte">PAZ, A. D. Disponível em: www.ct.ufpb.br. Acesso em: 15 out. 2021 (adaptado).</p><p>A intensificação da ocupação urbana demonstrada afeta de forma imediata o(a)</p>',
+      imagem: {
+        src: 'img/missoes/geo-03/balanco-hidrico.webp',
+        alt: 'Gráfico de barras empilhadas comparando evapotranspiração, escoamento superficial, infiltração subsuperficial e percolação profunda em quatro cenários de impermeabilização do solo',
+        legenda: 'Balanço hídrico em quatro cenários de ocupação urbana.'
+      },
       alternativas: { A: 'nível altimétrico.', B: 'ciclo hidrológico.', C: 'padrão climático.', D: 'tectônica de placas.', E: 'estrutura das rochas.' },
       correta: 'B',
       comentario: 'Todas as colunas são etapas do caminho da água. Com mais solo impermeável, o escoamento sobe de 10% para 55% e a infiltração despenca: é o ciclo hidrológico mudando. Clima (C) não muda de forma imediata.'

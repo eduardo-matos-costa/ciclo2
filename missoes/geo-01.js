@@ -82,7 +82,12 @@ window.MISSOES['geo-01'] = {
     {
       questao: {
         ano: 'ENEM 2019',
-        enunciado: '<p class="q-fonte">Na prova, a imagem mostra todos os continentes atuais reunidos numa única massa de terra, a Pangeia, com as fronteiras políticas dos países de hoje desenhadas por cima.</p><p class="q-fonte">Disponível em: https://hypescience.com. Acesso em: 1 dez. 2018 (adaptado).</p><p>A divisão política do mundo como apresentada na imagem seria possível caso o planeta fosse marcado pela estabilidade do(a)</p>',
+        enunciado: '<p class="q-fonte">Disponível em: https://hypescience.com. Acesso em: 1 dez. 2018 (adaptado).</p><p>A divisão política do mundo como apresentada na imagem seria possível caso o planeta fosse marcado pela estabilidade do(a)</p>',
+        imagem: {
+          src: 'img/missoes/geo-01/pangeia.webp',
+          alt: 'Pangeia com as fronteiras políticas dos países atuais sobrepostas',
+          legenda: 'Pangeia e fronteiras políticas atuais.'
+        },
         alternativas: { A: 'ciclo hidrológico.', B: 'processo erosivo.', C: 'estrutura geológica.', D: 'índice pluviométrico.', E: 'pressão atmosférica.' },
         correta: 'C'
       },
@@ -141,14 +146,24 @@ window.MISSOES['geo-01'] = {
     },
     {
       ano: 'ENEM 2021',
-      enunciado: '<p class="q-fonte">Na prova, um esquema (fora de escala) mostra a Terra em quatro posições ao redor do Sol: os equinócios de 21 de março e 23 de setembro e os solstícios de 21 de junho e 21 de dezembro, com o eixo de rotação inclinado e sempre apontando para a mesma direção. Em 21 de junho, o polo Norte está voltado para o Sol.</p><p class="q-fonte">Disponível em: www.cdcc.usp.br. Acesso em: 27 jul. 2010 (adaptado).</p><p>Considerando as informações apresentadas, o prédio do Congresso Nacional, em Brasília, no dia 21 de junho, às 12 horas, projetará sua sombra para a direção</p>',
+      enunciado: '<p class="q-fonte">Disponível em: www.cdcc.usp.br. Acesso em: 27 jul. 2010 (adaptado).</p><p>Considerando as informações apresentadas, o prédio do Congresso Nacional, em Brasília, no dia 21 de junho, às 12 horas, projetará sua sombra para a direção</p>',
+      imagem: {
+        src: 'img/missoes/geo-01/translacao-terra.webp',
+        alt: 'Esquema do movimento de translação da Terra com equinócios de 21 de março e 23 de setembro e solstícios de 21 de junho e 21 de dezembro',
+        legenda: 'Movimento de translação da Terra (representação fora de escala).'
+      },
       alternativas: { A: 'norte.', B: 'sul.', C: 'leste.', D: 'oeste.', E: 'nordeste.' },
       correta: 'B',
       comentario: 'Em 21 de junho o Sol está a pino sobre o Trópico de Câncer, bem ao norte de Brasília. Ao meio-dia, o Sol aparece inclinado para o norte, e a sombra vai para o lado oposto: o sul.'
     },
     {
       ano: 'ENEM 2022',
-      enunciado: '<p class="q-fonte">Na prova, um mapa mostra o possível trajeto do voo MH370 da Malaysia Airlines antes da queda, em 2014, sobre o Oceano Índico, da Malásia até o local onde os destroços foram avistados. Entre esse local e a cidade de Perth, na Austrália, o mapa indica a distância real de 2 500 km.</p><p class="q-fonte">Disponível em: http://imguol.com. Acesso em: 30 mar. 2014 (adaptado).</p><p>Considerando-se que a distância entre o local onde os destroços do avião foram avistados e a cidade de Perth é de 2 cm, a escala aproximada dessa representação cartográfica é:</p>',
+      enunciado: '<p>Possível trajeto do voo MH370 da Malaysia Airlines antes da queda, em 2014.</p><p class="q-fonte">Disponível em: http://imguol.com. Acesso em: 30 mar. 2014 (adaptado).</p><p>Considerando-se que a distância entre o local onde os destroços do avião foram avistados e a cidade de Perth é de 2 cm, a escala aproximada dessa representação cartográfica é:</p>',
+      imagem: {
+        src: 'img/missoes/geo-01/mapa-mh370.webp',
+        alt: 'Mapa do possível trajeto do voo MH370 no Oceano Índico indicando distância real de 2.500 km entre os destroços e Perth',
+        legenda: 'Trajeto do voo MH370, 2014 (distância real indicada: 2.500 km).'
+      },
       alternativas: { A: '1 : 12 500.', B: '1 : 125 000.', C: '1 : 1 250 000.', D: '1 : 12 500 000.', E: '1 : 125 000 000.' },
       correta: 'E',
       comentario: '2 500 km = 250 000 000 cm. Escala = 2 ÷ 250 000 000 = 1 ÷ 125 000 000. Errar um zero na conversão de km para cm leva às outras alternativas.'

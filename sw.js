@@ -1,5 +1,5 @@
 /* Service Worker leve (network-first com fallback em cache) para uso offline e instalação PWA */
-var CACHE = 'promover-enem-20261218i';
+var CACHE = 'promover-enem-20261228img';
 var CORE = [
   './',
   './index.html',
@@ -9,16 +9,16 @@ var CORE = [
   './img/icon-192.png',
   './img/icon-512.png',
   './img/apple-touch-icon.png',
-  './css/style.css?v=20261218i',
-  './js/mapa.js?v=20261218i',
-  './js/motor.js?v=20261218i',
-  './js/ui.js?v=20261218i',
-  './js/onboarding.js?v=20261218i',
-  './js/painel.js?v=20261218i',
-  './js/missao.js?v=20261218i',
-  './js/simulados.js?v=20261218i',
-  './js/app.js?v=20261218i',
-  './js/professor.js?v=20261218i'
+  './css/style.css?v=20261228img',
+  './js/mapa.js?v=20261228img',
+  './js/motor.js?v=20261228img',
+  './js/ui.js?v=20261228img',
+  './js/onboarding.js?v=20261228img',
+  './js/painel.js?v=20261228img',
+  './js/missao.js?v=20261228img',
+  './js/simulados.js?v=20261228img',
+  './js/app.js?v=20261228img',
+  './js/professor.js?v=20261228img'
 ];
 
 self.addEventListener('install', function (ev) {

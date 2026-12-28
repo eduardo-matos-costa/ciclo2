@@ -285,10 +285,35 @@
   A.limparTecladoQuestao = function () {
     if (keyQuestaoFn) { window.removeEventListener('keydown', keyQuestaoFn); keyQuestaoFn = null; }
   };
+  /* renderiza imagem (string ou {src, alt, legenda}) com toque/clique para ampliar */
+  A.renderImagem = function (im) {
+    if (!im) return '';
+    var src = typeof im === 'string' ? im : im.src;
+    if (!src) return '';
+    var alt = (im && im.alt) || 'Figura ilustrativa';
+    var leg = (im && im.legenda) || '';
+    return '<figure class="q-img"><img src="' + A.esc(src) + '" alt="' + A.esc(alt) + '" loading="lazy">' +
+      '<figcaption>' + (leg ? A.esc(leg) + ' ' : '') + '<span class="q-img-hint">🔍 toque para ampliar</span></figcaption></figure>';
+  };
+  document.addEventListener('click', function (e) {
+    var img = e.target && e.target.closest ? e.target.closest('.q-img img') : null;
+    if (!img || e.target.closest('.q-zoom-modal')) return;
+    var fig = img.closest('figure');
+    var capEl = fig ? fig.querySelector('figcaption') : null;
+    var capTxt = capEl ? capEl.textContent.replace(/🔍\s*toque para ampliar\s*$/i, '').trim() : '';
+    var box = A.modal(
+      '<figure style="margin:0"><img src="' + A.esc(img.getAttribute('src')) + '" alt="' + A.esc(img.getAttribute('alt') || 'Figura ampliada') + '">' +
+      (capTxt ? '<figcaption>' + A.esc(capTxt) + '</figcaption>' : '') + '</figure>' +
+      '<div class="acoes" style="justify-content:center;margin-top:10px"><button class="btn peq sec2" id="fecharZoom">Fechar</button></div>'
+    );
+    box.classList.add('q-zoom-modal');
+    var bf = box.querySelector('#fecharZoom'); if (bf) bf.onclick = A.fecharModal;
+  });
+
   A.questao = function (el, q, opts, onFim) {
     opts = opts || {};
     var letras = Object.keys(q.alternativas), escolha = null, travada = false;
-    var imgHtml = q.imagem ? ('<figure class="q-img"><img src="' + A.esc(typeof q.imagem === 'string' ? q.imagem : q.imagem.src) + '" alt="' + A.esc((q.imagem && q.imagem.alt) || 'Figura da questão') + '" loading="lazy">' + (q.imagem && q.imagem.legenda ? '<figcaption>' + A.esc(q.imagem.legenda) + '</figcaption>' : '') + '</figure>') : '';
+    var imgHtml = A.renderImagem(q.imagem);
     el.innerHTML = '<div class="q">' + (q.ano ? '<div class="ano">' + A.esc(q.ano) + (opts.rotulo ? ' · ' + A.esc(opts.rotulo) : '') + '</div>' : '') +
       '<div class="enun">' + q.enunciado + '</div>' +
       imgHtml +

@@ -54,7 +54,13 @@
           (ab.formulas ? '<div class="formulas">' + ab.formulas.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>' : '') +
           (ab.napratica ? '<div class="exemplo" style="margin-top:16px"><b>Na prática.</b> ' + ab.napratica + '</div>' : '') + '</div>';
       } else if (k === 'teoria') {
-        h = '<div class="sec">' + mis.teoria.map(function (t, i) { return '<div class="card teoria-card"><div class="olho">Teoria ' + (i + 1) + ' de ' + mis.teoria.length + '</div><h3>' + t.titulo + '</h3>' + t.html + '<div class="guarde">' + t.guarde + '</div></div>'; }).join('') + '</div>';
+        h = '<div class="sec">' + mis.teoria.map(function (t, i) {
+          var imgs = [];
+          if (t.imagem) imgs.push(t.imagem);
+          if (Array.isArray(t.imagens)) imgs = imgs.concat(t.imagens);
+          var imgHtml = imgs.map(function (im) { return A.renderImagem(im); }).join('');
+          return '<div class="card teoria-card"><div class="olho">Teoria ' + (i + 1) + ' de ' + mis.teoria.length + '</div><h3>' + t.titulo + '</h3>' + t.html + imgHtml + '<div class="guarde">' + t.guarde + '</div></div>';
+        }).join('') + '</div>';
       } else if (k === 'dica') {
         h = '<div class="sec card"><div class="olho">Dica do Prof</div><h2>Atalhos que resolvem rápido</h2>' + mis.dica.itens.map(function (d, i) { return '<div class="dica-item" data-n="0' + (i + 1) + '"><div><b>' + d[0] + '</b><br><span class="mute">' + d[1] + '</span></div></div>'; }).join('') +
           '<div class="mnemo"><b>“' + (mis.dica.mnemonico || '') + '”</b>' + (mis.dica.mnemonicoNota || '') + '</div></div>';
