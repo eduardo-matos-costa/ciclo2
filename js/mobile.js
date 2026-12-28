@@ -30,7 +30,8 @@
     biblioteca: '<path d="M4 4h5v16H4zM10 4h5v16h-5z"/><path d="m16 5 4 1-3 14-4-1z"/>',
     erros: '<path d="M5 3h11l3 3v15H5z"/><path d="m9 11 6 6m0-6-6 6"/>',
     mais: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
-    backup: '<path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M4 17v3h16v-3"/>'
+    backup: '<path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M4 17v3h16v-3"/>',
+    sino: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'
   };
   function svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[n] + '</svg>'; }
   var NO_MAIS = { simulados: 1, redacao: 1, enviar: 1, perfil: 1, teste: 1 };
@@ -44,8 +45,9 @@
 
   function montarBarra() {
     var app = A.app();
-    if (!app || !A.S || !A.S.perfil) return;
+    if (!app || !A.S || !A.S.perfil) { document.body.classList.remove('modo-foco'); return; }
     var v = rota()[0] || '';
+    document.body.classList.toggle('modo-foco', v === 'missao' || v === 'teste' || !!A.modoFoco);
     var devidos = 0, backup = false;
     try { devidos = E.stats(A.S).devidos || 0; } catch (e) {}
     try { backup = !!E.precisaBackup(A.S); } catch (e) {}
@@ -68,12 +70,25 @@
 
     var wrap = app.querySelector('.topo .wrap');
     if (wrap) {
+      var acoes = document.createElement('div');
+      acoes.className = 'topo-acoes';
+      var lembOn = !!(A.S.rotina && A.S.rotina.ativo && A.lembretes && A.lembretes.statusPermissao() === 'granted');
+      var sino = document.createElement('button');
+      sino.type = 'button';
+      sino.className = 'topo-acao';
+      sino.id = 'btnLembMob';
+      sino.setAttribute('aria-label', lembOn ? 'Lembretes ativos. Editar horários e notificações' : 'Configurar horários e notificações');
+      sino.innerHTML = svg('sino') + (lembOn ? '<i class="on-verde"></i>' : '');
+      sino.onclick = function () { if (A.lembretes) A.lembretes.abrirModal(); };
       var bk = document.createElement('a');
       bk.className = 'topo-acao';
       bk.href = '#/enviar';
       bk.setAttribute('aria-label', backup ? 'Faz tempo que você não faz backup. Abrir backup e envio' : 'Backup e envio ao professor');
       bk.innerHTML = svg('backup') + (backup ? '<i></i>' : '');
-      wrap.appendChild(bk);
+      acoes.appendChild(sino);
+      acoes.appendChild(bk);
+      wrap.appendChild(acoes);
+      if (A.syncTopoAltura) A.syncTopoAltura();
     }
   }
 
@@ -118,22 +133,40 @@
     return box;
   };
   function arrastavel(box) {
-    var y0 = null, dy = 0;
+    var y0 = null, x0 = null, dy = 0, ativo = false;
     box.addEventListener('touchstart', function (e) {
-      y0 = box.scrollTop > 0 ? null : e.touches[0].clientY; dy = 0;
+      y0 = null; x0 = null; dy = 0; ativo = false;
+      if (!e.touches || !e.touches.length) return;
+      if (e.target && e.target.closest && e.target.closest('input,select,textarea,button,a,label')) return;
+      if (box.scrollTop > 0) return;
+      var t = e.touches[0];
+      var distTopo = t.clientY - box.getBoundingClientRect().top;
+      var semOverflow = box.scrollHeight <= box.clientHeight + 4;
+      if (distTopo > 72 && !semOverflow) return;
+      y0 = t.clientY;
+      x0 = t.clientX;
     }, { passive: true });
     box.addEventListener('touchmove', function (e) {
-      if (y0 === null) return;
-      dy = e.touches[0].clientY - y0;
+      if (y0 === null || !e.touches || !e.touches.length) return;
+      var t = e.touches[0];
+      var dx = t.clientX - x0;
+      dy = t.clientY - y0;
+      if (!ativo) {
+        if (Math.abs(dx) > Math.abs(dy)) { y0 = null; return; }
+        if (dy <= 16) return;
+        ativo = true;
+      }
       if (dy <= 0) { box.style.transform = ''; return; }
       box.style.transition = 'none';
       box.style.transform = 'translateY(' + dy + 'px)';
     }, { passive: true });
     box.addEventListener('touchend', function () {
       if (y0 === null) return;
-      box.style.transition = 'transform .2s';
-      if (dy > 110) A.fecharModal(); else box.style.transform = '';
-      y0 = null; dy = 0;
+      if (ativo) {
+        box.style.transition = 'transform .2s';
+        if (dy > 110) A.fecharModal(); else box.style.transform = '';
+      }
+      y0 = null; x0 = null; dy = 0; ativo = false;
     });
   }
 
@@ -192,6 +225,17 @@
       '<button type="button" class="m2-mais" data-op="' + id + '" aria-label="Mais opções: ' + A.esc(a.nome) + '">⋯</button></div>';
   }
 
+  function materiaAberta(s, m) {
+    if (F.abertas.hasOwnProperty(m.id)) return F.abertas[m.id];
+    var naVolta = m.assuntos.some(function (a) { var st = estado(s, a); return st.volta && !st.feita; });
+    return !celular.matches || naVolta;
+  }
+  function maioriaAberta(s) {
+    var mats = E.materiasAtivas(s);
+    if (!mats.length) return true;
+    var ab = mats.filter(function (m) { return materiaAberta(s, m); }).length;
+    return ab * 2 >= mats.length;
+  }
   function htmlLista(s) {
     var filtrando = temFiltro(), out = '';
     M.areas.forEach(function (ar) {
@@ -202,7 +246,7 @@
         var tot = m.assuntos.length;
         var feitas = m.assuntos.filter(function (a) { return E.feita(s, a.id); }).length;
         var naVolta = m.assuntos.filter(function (a) { var st = estado(s, a); return st.volta && !st.feita; }).length;
-        var aberta = filtrando ? true : (F.abertas.hasOwnProperty(m.id) ? F.abertas[m.id] : (!celular.matches || naVolta > 0));
+        var aberta = filtrando ? true : materiaAberta(s, m);
         var temPub = m.assuntos.some(function (a) { return a.pub; });
         var exatas = m.id === 'mat' || m.id === 'fis' || m.id === 'qui';
         var sub = filtrando ? its.length + ' de ' + tot + ' assuntos' : (naVolta ? naVolta + ' nesta volta · ' : '') + feitas + ' de ' + tot + ' concluídos';
@@ -224,6 +268,7 @@
       return '<button type="button" class="m2-chip" data-chip="' + c[0] + '" aria-pressed="' + !! F.chips[c[0]] + '">' + c[1] + ' <small>' + n + '</small></button>';
     }).join('');
     if (temFiltro()) h += '<button type="button" class="m2-chip leg" data-limpar="1">✕ Limpar</button>';
+    else h += '<button type="button" class="m2-chip leg" data-toggle-all="1">' + (maioriaAberta(s) ? '↕ Recolher todas' : '↕ Expandir todas') + '</button>';
     return h + '<button type="button" class="m2-chip leg" data-leg="1">O que são os selos?</button>';
   }
 
@@ -236,6 +281,7 @@
     document.getElementById('m2Areas').innerHTML = areas.length > 1 ? areas.map(function (ar) {
       return '<button type="button" data-area="' + ar.id + '" style="--c:' + ar.cor + '">' + A.esc(ar.curto || ar.nome) + '</button>';
     }).join('') : '';
+    if (A.marcarScrollHint) A.marcarScrollHint(document.getElementById('m2Ferr'));
   }
 
   function irArea(id) {
@@ -273,6 +319,11 @@
     app.onclick = function (e) {
       var t;
       if ((t = e.target.closest('[data-chip]'))) { var k = t.getAttribute('data-chip'); F.chips[k] = !F.chips[k]; return pintar(A.S); }
+      if (e.target.closest('[data-toggle-all]')) {
+        var abrirTudo = !maioriaAberta(A.S);
+        E.materiasAtivas(A.S).forEach(function (m) { F.abertas[m.id] = abrirTudo; });
+        return pintar(A.S);
+      }
       if (e.target.closest('[data-limpar]')) { F.chips = {}; F.busca = ''; inp.value = ''; return pintar(A.S); }
       if (e.target.closest('[data-leg]')) return legenda();
       if ((t = e.target.closest('[data-area]'))) return irArea(t.getAttribute('data-area'));
@@ -369,7 +420,9 @@
         A.questao(box.querySelector('#pq'), qs[i], { rotulo: (i + 1) + ' de ' + n, semComentario: false }, function (ok) {
           if (ok) acertos++;
           box.querySelector('#pn').innerHTML = '<div class="acoes"><button class="btn full" id="pnx">' + (i + 1 < n ? 'Próxima →' : 'Ver resultado') + '</button></div>';
-          box.querySelector('#pnx').onclick = function () { i++; box.querySelector('#pn').innerHTML = ''; box.scrollTop = 0; if (i < n) tela(); else fim(); };
+          var btnPnx = box.querySelector('#pnx');
+          btnPnx.onclick = function () { i++; box.querySelector('#pn').innerHTML = ''; box.scrollTop = 0; if (i < n) tela(); else fim(); };
+          if (A.teclaAvancar) A.teclaAvancar(btnPnx);
         });
       }
       function fim() {

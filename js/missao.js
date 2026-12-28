@@ -34,7 +34,8 @@
     if (viaFora) atual = ETAPAS.length - 1;
 
     function cabeca() {
-      return '<div class="m-topo" style="--c:' + cor + '"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><a href="#/" class="linkbtn">← Início</a><span class="olho">' + x.m.nome + ' · ' + (x.i + 1 < 10 ? '0' : '') + (x.i + 1) + '</span></div><div class="passos">' +
+      var orig = A.origemMissao || { href: '#/', label: '← Início' };
+      return '<div class="m-topo" style="--c:' + cor + '"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><a href="' + A.esc(orig.href) + '" class="linkbtn">' + A.esc(orig.label) + '</a><span class="olho">' + x.m.nome + ' · ' + (x.i + 1 < 10 ? '0' : '') + (x.i + 1) + '</span></div><div class="passos">' +
         ETAPAS.map(function (e, i) { return '<button data-p="' + i + '" class="' + (i === atual ? 'on' : vistos[i] ? 'ok' : '') + '">' + (vistos[i] && i !== atual ? '✓ ' : '') + e[1] + '</button>'; }).join('') + '</div></div></div>';
     }
     function rodapeNav() {
@@ -70,7 +71,7 @@
         h = '<div class="sec"><div class="olho">Onde a prova derruba</div><h2>As ' + mis.pegadinhas.length + ' confusões que custam ponto</h2>' + mis.pegadinhas.map(function (p, i) { return '<details class="peg"' + (i === 0 ? ' open' : '') + '><summary>' + p[0] + '</summary><div>' + p[1] + '</div></details>'; }).join('') +
           (mis.checagem ? '<div class="card"><h3>Checagem de 30 segundos antes de marcar</h3><ul class="check" style="padding:0;margin:0">' + mis.checagem.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul></div>' : '') + '</div>';
       } else if (k === 'praticar') {
-        h = '<div class="sec"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div class="olho">Hora de praticar · sem consulta · teclas A–E + Enter</div><h2 style="margin-bottom:4px">' + mis.praticar.length + (mis.rotuloPratica || (mis.materia === 'red' ? ' exercícios de diagnóstico' : ' questões do ENEM')) + '</h2></div><span class="timer-q" id="qTimer">⏱ 00:00 · meta 3:00</span></div>' + (mis.avisoPratica ? '<p class="mute">' + mis.avisoPratica + '</p>' : '') + '<div class="placar" id="placar">' + mis.praticar.map(function () { return '<i></i>'; }).join('') + '</div><div class="card" style="margin-top:14px"><div id="pq"></div><div id="pn"></div></div></div>';
+        h = '<div class="sec"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div class="olho">Hora de praticar · sem consulta<span class="so-teclado"> · teclas A–E + Enter</span></div><h2 style="margin-bottom:4px">' + mis.praticar.length + (mis.rotuloPratica || (mis.materia === 'red' ? ' exercícios de diagnóstico' : ' questões do ENEM')) + '</h2></div><span class="timer-q" id="qTimer">⏱ 00:00 · meta 3:00</span></div>' + (mis.avisoPratica ? '<p class="mute">' + mis.avisoPratica + '</p>' : '') + '<div class="placar" id="placar">' + mis.praticar.map(function () { return '<i></i>'; }).join('') + '</div><div class="card" style="margin-top:14px"><div id="pq"></div><div id="pn"></div></div></div>';
       }
       return h;
     }
@@ -80,11 +81,38 @@
       var root = A.app();
       root.onclick = function (e) {
         var ex = e.target.closest('[data-a=externo]'); if (ex) { return A.estudeiFora(mis.id, function () { atual = 0; render(); }); }
-        var p = e.target.closest('[data-p]'); if (p) { atual = +p.getAttribute('data-p'); return render(); }
+        var p = e.target.closest('[data-p]');
+        if (p) {
+          var destino = +p.getAttribute('data-p');
+          if (destino === atual) return;
+          var msg = A.guardaSaida ? A.guardaSaida() : null;
+          if (msg) {
+            return A.confirmar({
+              olho: 'Sair da prática?',
+              titulo: 'Você tem questões em andamento',
+              texto: msg,
+              labelOk: 'Trocar de etapa',
+              labelCancelar: 'Continuar respondendo',
+              onConfirmar: function () { A.guardaSaida = null; pararTimer(); atual = destino; render(); }
+            });
+          }
+          atual = destino; return render();
+        }
         var n = e.target.closest('[data-n]'); if (n) { atual += +n.getAttribute('data-n'); return render(); }
       };
       if (ETAPAS[atual][0] === 'resolvidos') mis.resolvidos.forEach(function (r, i) { resolvido(r, i); });
-      if (ETAPAS[atual][0] === 'praticar') { pratica = { i: 0, res: [] }; questaoPratica(); }
+      if (ETAPAS[atual][0] === 'praticar') {
+        pratica = { i: 0, res: [] };
+        A.guardaSaida = function () {
+          var resp = pratica ? pratica.res.filter(function (v) { return v !== undefined; }).length : 0;
+          return (resp > 0 && pratica.i < mis.praticar.length)
+            ? 'Você respondeu ' + resp + ' de ' + mis.praticar.length + ' questões desta missão. Sair agora descarta esta tentativa.'
+            : null;
+        };
+        questaoPratica();
+      } else {
+        A.guardaSaida = null;
+      }
     }
     function resolvido(r, i) {
       var pbox = document.getElementById('rp' + i);
@@ -116,6 +144,14 @@
         el.className = 'timer-q' + (seg >= 240 ? ' over' : seg >= 180 ? ' warn' : '');
       }, 1000);
     }
+    function rolarParaQuestao() {
+      var alvo = document.getElementById('placar') || document.getElementById('pq');
+      if (!alvo) return window.scrollTo({ top: 0, behavior: 'smooth' });
+      var topo = document.querySelector('.topo'), mTopo = document.querySelector('.m-topo');
+      var off = (topo ? topo.getBoundingClientRect().height : 0) + (mTopo ? mTopo.getBoundingClientRect().height : 0) + 12;
+      var y = Math.max(0, alvo.getBoundingClientRect().top + window.pageYOffset - off);
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
     function questaoPratica() {
       var qs = mis.praticar, i = pratica.i;
       var marcas = document.querySelectorAll('#placar i');
@@ -143,10 +179,13 @@
             };
           });
         }
-        document.getElementById('pnx').onclick = function () { if (ult) resultado(); else { pratica.i++; document.getElementById('pn').innerHTML = ''; questaoPratica(); window.scrollTo({ top: 120, behavior: 'smooth' }); } };
+        var btnPnx = document.getElementById('pnx');
+        btnPnx.onclick = function () { if (ult) resultado(); else { pratica.i++; document.getElementById('pn').innerHTML = ''; questaoPratica(); rolarParaQuestao(); } };
+        if (A.teclaAvancar) A.teclaAvancar(btnPnx);
       });
     }
     function resultado() {
+      A.guardaSaida = null;
       var tot = mis.praticar.length, ac = pratica.res.filter(Boolean).length, pct = Math.round(100 * ac / tot);
       var min = Math.max(1, Math.round((Date.now() - inicio) / 60000));
       E.concluirMissao(A.S, mis.id, ac, tot, min);
@@ -157,9 +196,9 @@
       var C = 2 * Math.PI * 52;
       var proxBt = prox ? (function () { var ro = E.rotulo(prox); var href = prox === 'rev' ? '#/erros' : prox === 'red-livre' ? '#/redacao' : '#/missao/' + prox; return '<a class="btn" href="' + href + '">Próximo bloco: ' + A.esc(ro.materia) + ' →</a>'; })() : '';
       A.shell('<div class="sec resultado" style="--c:' + cor + '"><div class="card"><div class="olho">Missão concluída · ' + min + ' min</div>' +
-        '<svg class="anel" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#F3ECDD" stroke-width="12"/><circle id="anelp" cx="60" cy="60" r="52" fill="none" stroke="' + cor + '" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="#1D2A44" font-family="sans-serif">' + ac + '/' + tot + '</text></svg>' +
+        '<svg class="anel" viewBox="0 0 120 120"><circle class="anel-trilha" cx="60" cy="60" r="52" fill="none" stroke-width="12"/><circle id="anelp" cx="60" cy="60" r="52" fill="none" stroke="' + cor + '" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/><text class="anel-txt" x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" font-family="sans-serif">' + ac + '/' + tot + '</text></svg>' +
         '<div class="grande">' + pct + '%</div><p>' + msg + '</p>' + (r.tent > 1 ? '<p class="mute">1ª tentativa: ' + r.primeira + '/' + tot + ' · melhor: ' + r.melhor + '/' + tot + '. O professor vê as duas.</p>' : '') +
-        '<div class="acoes" style="justify-content:center">' + proxBt + '<button class="btn sec2" id="refazer">Refazer missão</button><a class="btn sec2" href="#/">Voltar ao início</a></div></div></div>', '');
+        '<div class="acoes" style="justify-content:center">' + proxBt + '<button class="btn sec2" id="refazer">Refazer questões</button><a class="btn sec2" href="#/">Voltar ao início</a></div></div></div>', '');
       setTimeout(function () { var c = document.getElementById('anelp'); if (c) c.style.strokeDashoffset = (C * (1 - ac / tot)).toFixed(1); }, 60);
       if (pct >= 75) A.confete();
       document.getElementById('refazer').onclick = function () { inicio = Date.now(); atual = ETAPAS.length - 1; vistos = {}; render(); };
@@ -186,7 +225,7 @@
       '<div class="card sec"><h3>Diagnóstico: por que você tem errado?</h3><p class="mute" style="font-size:.82rem;margin-top:-6px">Baseado nas ' + totMot + ' causas marcadas durante a prática.</p>' +
       Object.keys(E.MOTIVOS).map(function (k) {
         var n = mot[k] || 0, pct = Math.round(100 * n / totMot);
-        return '<div class="area-linha" style="grid-template-columns:145px minmax(0,1fr) 85px"><b>' + E.MOTIVOS[k] + '</b><div class="barra" style="--c:' + coresMot[k] + '"><i style="width:' + pct + '%"></i></div><span>' + pct + '% (' + n + ')</span></div>';
+        return '<div class="area-linha motivo-linha"><b>' + E.MOTIVOS[k] + '</b><div class="barra" style="--c:' + coresMot[k] + '"><i style="width:' + pct + '%"></i></div><span>' + pct + '% (' + n + ')</span></div>';
       }).join('') + '</div>'
     ) : '';
 
@@ -218,15 +257,19 @@
       }
       function tela() {
         if (i >= chaves.length) return fim();
+        A.modoFoco = true;
         var e = s.erros[chaves[i]], mis = window.MISSOES[e.m], q = mis.praticar[e.q], r = E.rotulo(e.m);
         A.shell('<div class="sec" style="--c:' + r.cor + '"><div class="olho">Revisão · ' + (i + 1) + ' de ' + chaves.length + ' · ' + r.materia + '</div><div class="card" style="margin-top:12px"><div id="rq"></div><div id="rn"></div></div></div>', 'erros');
         A.questao(document.getElementById('rq'), q, { rotulo: r.titulo }, function (ok) {
           if (ok) ac++; E.revisar(s, chaves[i], ok); A.salvar();
           document.getElementById('rn').innerHTML = '<div class="acoes"><button class="btn" id="rnx">' + (i + 1 < chaves.length ? 'Próxima →' : 'Concluir') + '</button></div>';
-          document.getElementById('rnx').onclick = function () { i++; tela(); };
+          var btnRnx = document.getElementById('rnx');
+          btnRnx.onclick = function () { i++; tela(); };
+          if (A.teclaAvancar) A.teclaAvancar(btnRnx);
         });
       }
       function fim() {
+        A.modoFoco = false;
         E.marcarFeito(s, 'rev'); E.registrarEstudo(s); E.garantirVolta(s); A.salvar();
         A.shell('<div class="sec resultado"><div class="card"><div class="olho">Revisão concluída</div><div class="grande">' + ac + '/' + chaves.length + '</div><p>As certas avançam no caderno; as erradas voltam em 3 dias.</p><div class="acoes" style="justify-content:center"><a class="btn" href="#/">Voltar ao início</a></div></div></div>', 'erros');
         if (ac === chaves.length) A.confete();

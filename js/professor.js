@@ -5,10 +5,110 @@
   var KEY_PROF = 'promover_prof_v1';
   var ACENTOS = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
   var chartsProf = [];
+  var profGrafState = null;
+
+  function chartCores() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return {
+      dark: dark,
+      texto: dark ? '#E2E8F0' : '#4A5672',
+      grade: dark ? 'rgba(241,245,249,0.12)' : 'rgba(29,42,68,0.1)',
+      linhaSim: dark ? '#60A5FA' : '#3D5A98',
+      bordaBarra: dark ? '#E2E8F0' : '#1D2A44'
+    };
+  }
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function chaveNome(nome) { return String(nome || '').normalize('NFD').replace(ACENTOS, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'aluno'; }
   function limparCharts() { chartsProf.forEach(function (c) { try { c.destroy(); } catch (e) {} }); chartsProf = []; }
+
+  function renderGraficosProf() {
+    if (!profGrafState) return;
+    limparCharts();
+    var s = profGrafState.s;
+    var c = chartCores();
+    if (s.simulados && s.simulados.length) {
+      comChart(function (ChartLib) {
+        var box = document.getElementById('profGrafSim'); if (!box) return;
+        box.innerHTML = '<canvas></canvas>';
+        var labels = s.simulados.map(function (x) { return E.br(x.data).slice(0, 5); });
+        var meta = E.metaNota(s);
+        chartsProf.push(new ChartLib(box.querySelector('canvas').getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [
+              { label: 'Média', data: s.simulados.map(function (x) { return x.media; }), borderColor: c.linhaSim, backgroundColor: c.dark ? 'rgba(96,165,250,0.22)' : 'rgba(61,90,152,0.18)', fill: true, borderWidth: 3, tension: 0.2, pointRadius: 5 },
+              { label: 'Meta (' + meta + ')', data: labels.map(function () { return meta; }), borderColor: '#2BA36B', borderDash: [6, 6], borderWidth: 2, pointRadius: 0 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: c.texto } } },
+            scales: {
+              x: { ticks: { color: c.texto }, grid: { color: c.grade } },
+              y: { suggestedMin: 400, suggestedMax: Math.max(850, meta + 40), ticks: { color: c.texto }, grid: { color: c.grade } }
+            }
+          }
+        }));
+      });
+    }
+    if (s.redacao && s.redacao.historico && s.redacao.historico.length) {
+      comChart(function (ChartLib) {
+        var box = document.getElementById('profGrafRed'); if (!box) return;
+        box.innerHTML = '<canvas></canvas>';
+        var hist = s.redacao.historico;
+        var keys = ['c1', 'c2', 'c3', 'c4', 'c5'];
+        var meds = keys.map(function (k) { return Math.round(hist.reduce(function (acc, x) { return acc + (+x[k] || 0); }, 0) / hist.length); });
+        chartsProf.push(new ChartLib(box.querySelector('canvas').getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: ['C1', 'C2', 'C3', 'C4', 'C5'],
+            datasets: [{ label: 'Média (0–200)', data: meds, backgroundColor: meds.map(function (v) { return v >= 160 ? '#2BA36B' : v >= 120 ? '#E8A33D' : '#D64545'; }), borderColor: c.bordaBarra, borderWidth: 2 }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: c.texto } } },
+            scales: {
+              x: { ticks: { color: c.texto }, grid: { color: c.grade } },
+              y: { min: 0, max: 200, ticks: { stepSize: 40, color: c.texto }, grid: { color: c.grade } }
+            }
+          }
+        }));
+      });
+    }
+  }
+
+  function confirmarProf(titulo, texto, onOk) {
+    var prev = document.activeElement;
+    var ant = document.getElementById('profModal'); if (ant) ant.remove();
+    var d = document.createElement('div');
+    d.className = 'modal-fundo'; d.id = 'profModal';
+    d.innerHTML = '<div class="modal card" role="dialog" aria-modal="true">' +
+      '<div class="olho">Confirmação</div><h2>' + esc(titulo) + '</h2><p class="mute">' + esc(texto) + '</p>' +
+      '<div class="acoes" style="justify-content:flex-end">' +
+      '<button type="button" class="btn sec2" id="pmCanc">Cancelar</button>' +
+      '<button type="button" class="btn perigo" id="pmOk">Remover</button>' +
+      '</div></div>';
+    function fechar() {
+      d.remove();
+      document.documentElement.classList.remove('modal-aberto');
+      document.body.classList.remove('modal-aberto');
+      window.removeEventListener('keydown', onKey);
+      if (prev && prev.isConnected && typeof prev.focus === 'function') { try { prev.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function onKey(ev) { if (ev.key === 'Escape') { ev.preventDefault(); fechar(); } }
+    d.addEventListener('click', function (ev) { if (ev.target === d) fechar(); });
+    d.querySelector('#pmCanc').onclick = fechar;
+    d.querySelector('#pmOk').onclick = function () { fechar(); if (onOk) onOk(); };
+    window.addEventListener('keydown', onKey);
+    document.body.appendChild(d);
+    document.documentElement.classList.add('modal-aberto');
+    document.body.classList.add('modal-aberto');
+    setTimeout(function () { var btn = d.querySelector('#pmCanc'); if (btn) btn.focus(); }, 20);
+  }
 
   function comChart(fn) {
     if (window.Chart) return fn(window.Chart);
@@ -24,6 +124,7 @@
     try { localStorage.setItem('promover_tema', dark ? 'dark' : 'light'); } catch (e) {}
     var b = document.getElementById('btnTemaProf');
     if (b) { b.textContent = dark ? '☀️' : '🌙'; b.title = dark ? 'Mudar para tema claro' : 'Mudar para tema escuro'; }
+    if (profGrafState && (document.getElementById('profGrafSim') || document.getElementById('profGrafRed'))) renderGraficosProf();
   }
   try { aplicarTema(localStorage.getItem('promover_tema') || 'light'); } catch (e) {}
   var btTema = document.getElementById('btnTemaProf');
@@ -162,12 +263,22 @@
       var op = e.target.closest('[data-open]');
       if (op) { var al = loadCarteira()[op.getAttribute('data-open')]; if (al && al.code) abrir(al.code); return; }
       var rm = e.target.closest('[data-rm]');
-      if (rm) { var c2 = loadCarteira(); delete c2[rm.getAttribute('data-rm')]; saveCarteira(c2); entrada(); }
+      if (rm) {
+        var key = rm.getAttribute('data-rm');
+        var c2 = loadCarteira();
+        var alRm = c2[key];
+        confirmarProf(
+          'Remover aluno da carteira?',
+          (alRm ? '"' + alRm.nome + '"' : 'Este aluno') + ' será removido apenas da carteira salva neste navegador. Você pode reabrir o link/código dele quando quiser.',
+          function () { delete c2[key]; saveCarteira(c2); entrada(); }
+        );
+      }
     };
   }
 
   function abrir(code) {
     limparCharts();
+    profGrafState = null;
     var r;
     try { r = E.decodificar(code); } catch (e) { return entrada('Não consegui ler esse código. Confira se copiou tudo.'); }
     var p = r.p && typeof r.p === 'object' ? r.p : {};
@@ -234,7 +345,7 @@
       '<div class="card sec"><h3>Causas dos erros (' + totMot + (totMot === 1 ? ' registro' : ' registros') + ')</h3>' +
       Object.keys(E.MOTIVOS).map(function (k) {
         var n = mot[k] || 0, pct = Math.round(100 * n / totMot);
-        return '<div class="area-linha" style="grid-template-columns:145px minmax(0,1fr) 85px"><b>' + esc(E.MOTIVOS[k]) + '</b><div class="barra" style="--c:' + coresMot[k] + '"><i style="width:' + pct + '%"></i></div><span>' + pct + '% (' + esc(n) + ')</span></div>';
+        return '<div class="area-linha motivo-linha"><b>' + esc(E.MOTIVOS[k]) + '</b><div class="barra" style="--c:' + coresMot[k] + '"><i style="width:' + pct + '%"></i></div><span>' + pct + '% (' + esc(n) + ')</span></div>';
       }).join('') + '</div>'
     ) : '';
 
@@ -245,55 +356,20 @@
       '<div class="kpis"><div class="card kpi"><b>' + esc(st.feitas) + ' / ' + esc(st.total) + '</b><span>assuntos concluídos' + (st.externas ? ' · ' + esc(st.externas) + ' por fora' : '') + '</span></div><div class="card kpi"><b>' + esc(er) + '</b><span>erros no caderno (' + esc(ed) + ' vencidos)</span></div><div class="card kpi"><b>' + esc(E.br(est.fim)) + '</b><span>fim estimado · ' + esc(est.semanas) + ' semanas</span></div></div>' +
       alertasHtml + secGraf +
       '<div class="grid g2 sec"><div class="card"><h3>Perfil</h3><p>🎯 Meta: <b>' + esc(E.metaNota(s)) + '+ pontos</b><br>🌎 ' + (s.perfil.lingua === 'esp' ? 'Espanhol' : 'Inglês') + '<br>🗓️ ' + esc(s.perfil.dias) + ' dias por semana<br>⏱ ' + esc(E.TEMPO[s.perfil.tempo] || '—') + '<br>📄 ENEM anterior: ' + enem + '<br>📝 Redações enviadas: ' + esc(s.redacao.enviadas) + '</p>' +
-      '<table class="tab"><tr><th>Matéria</th><th>Autoavaliação</th><th>Teste</th></tr>' + auto + '</table></div>' +
+      '<div class="tab-scroll"><table class="tab"><tr><th>Matéria</th><th>Autoavaliação</th><th>Teste</th></tr>' + auto + '</table></div></div>' +
       '<div class="card"><h3>Prioridades calculadas</h3>' + prio + '<h3 style="margin-top:18px">Acertos na 1ª tentativa</h3>' + areas + '</div></div>' +
       secSims + secReds + secMot +
       '<div class="grid g2 sec"><div class="card"><h3>Volta ' + esc(v.n) + ' · ' + esc(v.feitos.length) + ' de ' + esc(v.itens.length) + '</h3>' + volta + '</div>' +
       '<div class="card"><h3>Próximos na fila</h3>' + (fila || '<p class="mute">Fila vazia.</p>') + '<h3 style="margin-top:18px">Ajustes do aluno</h3><p><b>Pulados (com teste):</b><br>' + lista(s.ciclo.pulados) + '</p><p><b>Reestudar:</b><br>' + lista(s.ciclo.reestudar) + '</p><p><b>Adiantados:</b><br>' + lista(s.ciclo.adiantados) + '</p></div></div>' +
-      '<div class="card sec"><h3>Missões feitas</h3><p class="mute" style="font-size:.84rem;margin-top:-6px">"Estudo externo" = o aluno estudou o assunto em outra fonte e não fez as questões do site. Esses assuntos não entram nos percentuais de acerto.</p>' + (feitas ? '<table class="tab"><tr><th>Matéria</th><th>Assunto</th><th>1ª tentativa</th><th>Melhor</th><th>Tentativas</th><th>Tempo</th></tr>' + feitas + '</table>' : '<p class="mute">Nenhuma missão concluída ainda.</p>') + '</div>' +
+      '<div class="card sec"><h3>Missões feitas</h3><p class="mute" style="font-size:.84rem;margin-top:-6px">"Estudo externo" = o aluno estudou o assunto em outra fonte e não fez as questões do site. Esses assuntos não entram nos percentuais de acerto.</p>' + (feitas ? '<div class="tab-scroll"><table class="tab"><tr><th>Matéria</th><th>Assunto</th><th>1ª tentativa</th><th>Melhor</th><th>Tentativas</th><th>Tempo</th></tr>' + feitas + '</table></div>' : '<p class="mute">Nenhuma missão concluída ainda.</p>') + '</div>' +
       '<div class="acoes"><button class="btn sec2" id="outro">← Carteira / Outro aluno</button><button class="btn sec2" onclick="window.print()">Imprimir</button></div>';
 
-    var voltarFn = function () { history.replaceState(null, '', location.pathname); entrada(); };
+    var voltarFn = function () { profGrafState = null; history.replaceState(null, '', location.pathname); entrada(); };
     document.getElementById('outro').onclick = voltarFn;
     document.getElementById('voltarCart').onclick = voltarFn;
 
-    // gráficos Chart.js na visão do professor
-    if (s.simulados && s.simulados.length) {
-      comChart(function (ChartLib) {
-        var box = document.getElementById('profGrafSim'); if (!box) return;
-        box.innerHTML = '<canvas></canvas>';
-        var labels = s.simulados.map(function (x) { return E.br(x.data).slice(0, 5); });
-        var meta = E.metaNota(s);
-        chartsProf.push(new ChartLib(box.querySelector('canvas').getContext('2d'), {
-          type: 'line',
-          data: {
-            labels: labels,
-            datasets: [
-              { label: 'Média', data: s.simulados.map(function (x) { return x.media; }), borderColor: '#3D5A98', backgroundColor: 'rgba(61,90,152,0.18)', fill: true, borderWidth: 3, tension: 0.2, pointRadius: 5 },
-              { label: 'Meta (' + meta + ')', data: labels.map(function () { return meta; }), borderColor: '#2BA36B', borderDash: [6, 6], borderWidth: 2, pointRadius: 0 }
-            ]
-          },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { suggestedMin: 400, suggestedMax: Math.max(850, meta + 40) } } }
-        }));
-      });
-    }
-    if (s.redacao && s.redacao.historico && s.redacao.historico.length) {
-      comChart(function (ChartLib) {
-        var box = document.getElementById('profGrafRed'); if (!box) return;
-        box.innerHTML = '<canvas></canvas>';
-        var hist = s.redacao.historico;
-        var keys = ['c1', 'c2', 'c3', 'c4', 'c5'];
-        var meds = keys.map(function (k) { return Math.round(hist.reduce(function (acc, x) { return acc + (+x[k] || 0); }, 0) / hist.length); });
-        chartsProf.push(new ChartLib(box.querySelector('canvas').getContext('2d'), {
-          type: 'bar',
-          data: {
-            labels: ['C1', 'C2', 'C3', 'C4', 'C5'],
-            datasets: [{ label: 'Média (0–200)', data: meds, backgroundColor: meds.map(function (v) { return v >= 160 ? '#2BA36B' : v >= 120 ? '#E8A33D' : '#D64545'; }), borderColor: '#1D2A44', borderWidth: 2 }]
-          },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 200, ticks: { stepSize: 40 } } } }
-        }));
-      });
-    }
+    profGrafState = { s: s };
+    renderGraficosProf();
   }
 
   var h = location.hash;

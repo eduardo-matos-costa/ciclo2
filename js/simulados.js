@@ -6,6 +6,13 @@
   var TIPO_LABEL = { completo: 'Completo', dia1: 'Dia 1', dia2: 'Dia 2' };
   var modoGrafArea = 'acertos'; // 'acertos' | 'notas'
   var chartMedia = null, chartAreas = null;
+  var ultimoSims = null, ultimaMeta = 780;
+
+  window.addEventListener('promover:tema', function () {
+    if (!ultimoSims || !ultimoSims.length) return;
+    if (document.getElementById('boxGrafMedia')) desenharGraficoMedia(ultimoSims, ultimaMeta);
+    if (document.getElementById('boxGrafAreas')) desenharGraficoAreas(ultimoSims);
+  });
 
   function limparCharts() {
     if (chartMedia) { try { chartMedia.destroy(); } catch (e) {} chartMedia = null; }
@@ -65,7 +72,7 @@
       '<p class="mute" style="margin-top:-4px">Os últimos 3 simulados ajustam automaticamente as prioridades do seu ciclo. Se tiver a nota oficial TRI, você pode informá-la abaixo; senão, o site estima pela mediana do ENEM 2025.</p>' +
       '<form id="simForm">' +
       '<div class="sim-grid">' +
-      '<label style="grid-column:span 2">Nome do simulado<input class="campo" id="simNome" required maxlength="50" placeholder="Ex.: ENEM 2025 · 1ª aplicação"></label>' +
+      '<label class="sim-wide">Nome do simulado<input class="campo" id="simNome" required maxlength="50" placeholder="Ex.: ENEM 2025 · 1ª aplicação"></label>' +
       '<label>Data<input class="campo" id="simData" type="date" value="' + E.hoje() + '" required></label>' +
       '<label>Tipo<select class="campo" id="simTipo"><option value="completo">Completo</option><option value="dia1">Dia 1 (Ling/Hum/Red)</option><option value="dia2">Dia 2 (Nat/Mat)</option></select></label>' +
       '<label>Tempo (min)<input class="campo" id="simTempo" type="number" min="0" max="900" placeholder="Ex.: 330"></label>' +
@@ -209,14 +216,26 @@
       var d = e.target.closest('[data-del]');
       if (d) {
         var id = d.getAttribute('data-del');
-        s.simulados = s.simulados.filter(function (x) { return x.id !== id; });
-        E.recalcularVolta(s);
-        A.salvar();
-        A.toast('Simulado removido');
-        A.views.simulados();
+        var alvo = s.simulados.filter(function (x) { return x.id === id; })[0];
+        A.confirmar({
+          olho: 'Excluir simulado',
+          titulo: 'Remover este simulado?',
+          texto: (alvo ? '"' + alvo.nome + '" (' + E.br(alvo.data) + ') ' : 'Este registro ') + 'será apagado do histórico e as prioridades do ciclo serão recalculadas.',
+          labelOk: 'Excluir',
+          labelCancelar: 'Cancelar',
+          onConfirmar: function () {
+            s.simulados = s.simulados.filter(function (x) { return x.id !== id; });
+            E.recalcularVolta(s);
+            A.salvar();
+            A.toast('Simulado removido');
+            A.views.simulados();
+          }
+        });
       }
     };
 
+    ultimoSims = sims;
+    ultimaMeta = meta;
     if (sims.length) {
       desenharGraficoMedia(sims, meta);
       desenharGraficoAreas(sims);
@@ -226,6 +245,7 @@
   function desenharGraficoMedia(sims, meta) {
     var box = document.getElementById('boxGrafMedia');
     if (!box) return;
+    var c = A.chartCores ? A.chartCores() : { texto: '#4A5672', grade: 'rgba(29,42,68,0.1)', linhaPri: '#1D2A44', pontoBorda: '#1D2A44' };
     var labels = sims.map(function (x) { return E.br(x.data).slice(0, 5); });
     var medias = sims.map(function (x) { return x.media; });
     A.comChart(function (ChartLib) {
@@ -240,14 +260,14 @@
             {
               label: 'Média do simulado',
               data: medias,
-              borderColor: '#1D2A44',
+              borderColor: c.linhaPri,
               backgroundColor: 'rgba(255,210,63,0.35)',
               fill: true,
               borderWidth: 3,
               tension: 0.2,
               pointRadius: 5,
               pointBackgroundColor: '#FFD23F',
-              pointBorderColor: '#1D2A44',
+              pointBorderColor: c.pontoBorda,
               pointBorderWidth: 2
             },
             {
@@ -264,7 +284,11 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          scales: { y: { suggestedMin: 400, suggestedMax: Math.max(850, meta + 50) } }
+          plugins: { legend: { labels: { color: c.texto } } },
+          scales: {
+            x: { ticks: { color: c.texto }, grid: { color: c.grade } },
+            y: { suggestedMin: 400, suggestedMax: Math.max(850, meta + 50), ticks: { color: c.texto }, grid: { color: c.grade } }
+          }
         }
       });
     }, function () {
@@ -275,6 +299,7 @@
   function desenharGraficoAreas(sims) {
     var box = document.getElementById('boxGrafAreas');
     if (!box) return;
+    var c = A.chartCores ? A.chartCores() : { texto: '#4A5672', grade: 'rgba(29,42,68,0.1)' };
     var labels = sims.map(function (x) { return E.br(x.data).slice(0, 5); });
     var isNotas = modoGrafArea === 'notas';
     A.comChart(function (ChartLib) {
@@ -303,8 +328,10 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: c.texto } } },
           scales: {
-            y: isNotas ? { min: 300, max: 1000 } : { min: 0, max: 45 }
+            x: { ticks: { color: c.texto }, grid: { color: c.grade } },
+            y: isNotas ? { min: 300, max: 1000, ticks: { color: c.texto }, grid: { color: c.grade } } : { min: 0, max: 45, ticks: { color: c.texto }, grid: { color: c.grade } }
           }
         }
       });
@@ -351,8 +378,14 @@
       var i = 0, res = [], segRest = 30 * 60, tmr = null;
       function parar() { if (tmr) { clearInterval(tmr); tmr = null; } }
       function fmt(sec) { var mm = Math.floor(sec / 60), ss = sec % 60; return (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss; }
+      A.modoFoco = true;
+      A.guardaSaida = function () {
+        var resp = res.filter(function (v) { return v !== undefined; }).length;
+        return 'O Mini-Simulado está em andamento (' + resp + '/' + itens.length + ' respondidas). Sair agora encerra sem concluir.';
+      };
       function tela() {
         if (i >= itens.length) return fim();
+        A.modoFoco = true;
         var it = itens[i];
         A.shell('<div class="sec" style="--c:' + it.rot.cor + '"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div class="olho">⚡ Mini-Simulado · ' + (i + 1) + ' de ' + itens.length + ' · ' + A.esc(it.rot.materia) + '</div><h2 style="margin-bottom:4px">' + A.esc(it.rot.titulo) + '</h2></div><span class="timer-q" id="msTimer">⏱ ' + fmt(segRest) + '</span></div>' +
           '<div class="placar" id="msPlacar">' + itens.map(function (_, idx) { return '<i class="' + (res[idx] === true ? 'ok' : res[idx] === false ? 'no' : '') + '"></i>'; }).join('') + '</div>' +
@@ -390,11 +423,15 @@
               };
             });
           }
-          document.getElementById('msNx').onclick = function () { i++; tela(); };
+          var btnNx = document.getElementById('msNx');
+          btnNx.onclick = function () { i++; tela(); };
+          if (A.teclaAvancar) A.teclaAvancar(btnNx);
         });
       }
       function fim() {
         parar();
+        A.guardaSaida = null;
+        A.modoFoco = false;
         var resp = res.filter(function (v) { return v !== undefined; }).length;
         var ac = res.filter(Boolean).length;
         var pct = resp ? Math.round(100 * ac / resp) : 0;
@@ -412,7 +449,8 @@
         A.shell('<div class="sec resultado"><div class="card"><div class="olho">Mini-Simulado de Retenção concluído</div><div class="grande">' + ac + '/' + resp + ' (' + pct + '%)</div>' +
           '<p class="mute">' + (pct >= 80 ? 'Retenção excelente! O conteúdo estudado está firme.' : pct >= 50 ? 'Boa retenção. As questões erradas já foram para o Caderno de Erros.' : 'Vale revisar os assuntos errados antes de avançar muito no ciclo.') + '</p>' +
           '<div style="text-align:left;max-width:520px;margin:16px auto 0">' + resumo + '</div>' +
-          '<div class="acoes" style="justify-content:center"><a class="btn" href="#/simulados">Voltar aos Simulados</a><a class="btn sec2" href="#/erros">Abrir Caderno de Erros</a></div></div></div>', 'simulados');
+          '<div class="acoes" style="justify-content:center"><button type="button" class="btn" id="msVoltarSim">Voltar aos Simulados</button><a class="btn sec2" href="#/erros">Abrir Caderno de Erros</a></div></div></div>', 'simulados');
+        document.getElementById('msVoltarSim').onclick = function () { A.views.simulados(); };
         if (pct >= 75) A.confete();
       }
       tela();

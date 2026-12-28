@@ -2,7 +2,7 @@
    Carregar DEPOIS de css/style.css. Não altera nada no computador além da nova Biblioteca. */
 :root{--topo-h:58px;--barra-h:64px;--seg-b:env(safe-area-inset-bottom,0px);--seg-t:env(safe-area-inset-top,0px)}
 a,button{-webkit-tap-highlight-color:transparent}
-.tabbar,.topo-acao{display:none}
+.tabbar,.topo-acao,.topo-acoes{display:none}
 
 /* toque: sem efeitos de "passar o mouse" que grudam no celular */
 @media (hover:none){
@@ -94,10 +94,17 @@ html[data-theme="dark"] .m2-flash{animation-name:m2flashD}
   .topo .nav{display:none}
   .marca small{font-size:.6rem}
   .marca b{font-size:1.12rem}
-  .topo-acao{display:grid;place-items:center;position:relative;width:44px;height:44px;border:2px solid var(--tinta);border-radius:12px;background:var(--branco);color:var(--tinta)}
+  .topo-acoes{display:flex;align-items:center;gap:6px}
+  .topo-acao{display:grid;place-items:center;position:relative;width:44px;height:44px;border:2px solid var(--tinta);border-radius:12px;background:var(--branco);color:var(--tinta);padding:0}
   .topo-acao svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .topo-acao i{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--amarelo);border:1.5px solid var(--tinta)}
-  .m-topo{top:calc(var(--topo-h) + var(--seg-t) + 2px)}
+  .topo-acao i.on-verde{background:var(--verde)}
+  .m-topo{top:var(--topo-real,calc(var(--topo-h) + var(--seg-t) + 2px))}
+
+  /* modo foco: esconde a barra inferior dentro de missão/teste/mini-simulado */
+  body.modo-foco{padding-bottom:calc(24px + var(--seg-b))}
+  body.modo-foco .tabbar{display:none}
+  body.modo-foco .toast{bottom:calc(18px + var(--seg-b))}
 
   /* barra inferior */
   .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--branco);border-top:2px solid var(--tinta);padding:4px 4px calc(4px + var(--seg-b))}
@@ -124,6 +131,9 @@ html[data-theme="dark"] .m2-flash{animation-name:m2flashD}
   .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -14px 4px;padding:0 14px 4px}
   .filtros::-webkit-scrollbar{display:none}
   .filtro-btn{flex:0 0 auto;min-height:40px}
+  .red-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -14px 4px;padding:0 14px 6px}
+  .red-tabs::-webkit-scrollbar{display:none}
+  .red-tab{flex:0 0 auto;min-height:42px}
   .passos button{min-height:40px}
   .motivo-btn{min-height:40px}
   .checklist label{min-height:44px;align-items:center}
@@ -135,6 +145,9 @@ html[data-theme="dark"] .m2-flash{animation-name:m2flashD}
   .kpis::-webkit-scrollbar{display:none}
   .kpis>.card{flex:0 0 72%;scroll-snap-align:start}
   .kpis.k4>.card{flex-basis:46%}
+  .kpis-dots{display:flex;justify-content:center;gap:6px;margin:2px 0 4px}
+  .kpis-dots i{width:7px;height:7px;border-radius:999px;background:var(--tinta2);opacity:.3;transition:width .2s,opacity .2s}
+  .kpis-dots i.on{width:18px;opacity:1;background:var(--tinta)}
   .area-linha{grid-template-columns:84px minmax(0,1fr) 62px;gap:8px}
   .prio{grid-template-columns:92px minmax(0,1fr) 40px;gap:8px}
   .bloco{min-height:60px}
@@ -147,16 +160,21 @@ html[data-theme="dark"] .m2-flash{animation-name:m2flashD}
 
   /* Biblioteca: busca e filtros fixos no topo */
   .m2-cab p{font-size:.9rem}
-  .m2-ferr{position:sticky;top:calc(var(--topo-h) + var(--seg-t) + 2px);z-index:12;background:var(--papel);margin:0 -14px;padding:10px 14px 2px;border-bottom:2px solid var(--tinta)}
+  .m2-ferr{position:sticky;top:var(--topo-real,calc(var(--topo-h) + var(--seg-t) + 2px));z-index:12;background:var(--papel);margin:0 -14px;padding:10px 14px 2px;border-bottom:2px solid var(--tinta)}
   .m2-area{margin-top:18px}
   .m2-area h2{font-size:1.15rem}
 
   /* Leitor de proposta oficial em tela cheia no celular */
   .prop-fundo{padding:0}
   .prop-modal{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0;padding-top:var(--seg-t);padding-bottom:var(--seg-b)}
-  .prop-bar{padding:8px 10px;gap:6px}
-  .prop-bar-titulo{font-size:.86rem}
+  .prop-bar{padding:6px 8px;gap:6px}
+  .prop-bar-info{flex:1 1 100%;display:flex;align-items:baseline;gap:6px}
+  .prop-bar-info .olho{font-size:.62rem;flex:0 0 auto;margin:0}
+  .prop-bar-titulo{font-size:.82rem}
+  .prop-controles{width:100%;justify-content:space-between;gap:4px}
+  .prop-controles .btn.peq,.prop-rodape .btn.peq{min-height:36px;padding:5px 9px;font-size:.78rem}
   .prop-viewport{padding:8px;touch-action:pan-x pan-y pinch-zoom}
-  .prop-rodape{padding:8px 10px}
+  .prop-rodape{padding:6px 8px;gap:6px;flex-wrap:nowrap}
+  .prop-rodape .txt-ext{display:none}
 }
 @keyframes m2sobe{from{transform:translateY(100%)}to{transform:none}}

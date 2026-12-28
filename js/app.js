@@ -54,11 +54,20 @@
     return pior;
   }
 
+  var TOTAL_CHECK = CHECK.reduce(function (acc, g) { return acc + g[1].length; }, 0);
+  var abaRed = 'propostas';
+  var chkMarcados = {};
   var filtroProp = 'todos';
   var anoProp = 'todos';
   var buscaProp = '';
   var ZOOM_NIVEIS = [100, 125, 150, 180, 210];
-  var propKeyFn = null;
+  var propKeyFn = null, trapPropOff = null, propPrevFocus = null;
+  var ultimoHistRed = null, ultimaMetaRed = 920;
+  window.addEventListener('promover:tema', function () {
+    if (ultimoHistRed && ultimoHistRed.length && document.getElementById('boxGrafRed')) {
+      desenharGraficoRedacao(ultimoHistRed, ultimaMetaRed);
+    }
+  });
   var ACENTOS = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
   function normTxt(t) { return String(t || '').normalize('NFD').replace(ACENTOS, '').toLowerCase(); }
   function listaTemas() { return Array.isArray(window.TEMAS_REDACAO) ? window.TEMAS_REDACAO : []; }
@@ -90,6 +99,12 @@
     var el = document.getElementById('propModal');
     if (el) el.remove();
     if (propKeyFn) { window.removeEventListener('keydown', propKeyFn); propKeyFn = null; }
+    if (trapPropOff) { trapPropOff(); trapPropOff = null; }
+    if (A.atualizarTravaScroll) A.atualizarTravaScroll();
+    var pf = propPrevFocus; propPrevFocus = null;
+    if (pf && pf.isConnected && typeof pf.focus === 'function') {
+      try { pf.focus({ preventScroll: true }); } catch (e) {}
+    }
   };
 
   A.views.redacao = function () {
@@ -232,7 +247,7 @@
       '<div class="card"><div class="olho">Notas corrigidas</div><h3>Registrar correção (C1 a C5)</h3>' +
       '<form id="redForm">' +
       '<div class="sim-grid">' +
-      '<label style="grid-column:span 2">Tema<input class="campo" id="rTema" required maxlength="120" value="' + A.esc(temaEsc ? temaEsc.titulo : '') + '" placeholder="Ex.: Invisibilidade do trabalho de cuidado"></label>' +
+      '<label class="sim-wide">Tema<input class="campo" id="rTema" required maxlength="120" value="' + A.esc(temaEsc ? temaEsc.titulo : '') + '" placeholder="Ex.: Invisibilidade do trabalho de cuidado"></label>' +
       '<label>Data<input class="campo" id="rData" type="date" value="' + E.hoje() + '" required></label>' +
       '<label>Tempo (min)<input class="campo" id="rTempo" type="number" min="0" max="240" placeholder="60"></label>' +
       '</div>' +
@@ -258,31 +273,54 @@
       }).join('') + '</table></div></div>'
     ) : '';
 
-    var chk = CHECK.map(function (g, gi) { return '<h3 style="margin-top:16px">' + g[0] + '</h3>' + g[1].map(function (t, ti) { return '<label><input type="checkbox" data-c="' + gi + '-' + ti + '"> <span>' + t + '</span></label>'; }).join(''); }).join('');
+    function qtdChk() {
+      return Object.keys(chkMarcados).filter(function (k) { return chkMarcados[k]; }).length;
+    }
+    var chk = CHECK.map(function (g, gi) {
+      return '<h3 style="margin-top:16px">' + g[0] + '</h3>' + g[1].map(function (t, ti) {
+        var key = gi + '-' + ti;
+        return '<label><input type="checkbox" data-c="' + key + '"' + (chkMarcados[key] ? ' checked' : '') + '> <span>' + t + '</span></label>';
+      }).join('');
+    }).join('');
 
-    A.shell('<div class="sec"><div class="olho">Redação</div><h1>Cinco notas que somam <span class="marca-texto">1.000 pontos</span></h1><p class="mute">Cada competência vale até 200 pontos e é corrigida em degraus de 40. A ordem de estudo começa pela C2 (tema), porque fugir do tema zera a prova inteira.</p></div>' +
-      metasCard +
-      agendaCard +
-      bancoTemasCard +
-      '<div class="grid g2" id="blocoEnvioRed"><div class="card"><h3>Competências</h3>' + comps + '<p class="mute" style="font-size:.84rem;margin-top:12px">Distribuição possível em 30 linhas: introdução 5 · desenvolvimento 1: 9 · desenvolvimento 2: 9 · conclusão 7.</p></div>' +
+    var tabsHtml = '<div class="red-tabs" id="redTabs" role="tablist" aria-label="Seções de Redação">' +
+      '<button type="button" role="tab" aria-selected="' + (abaRed === 'propostas' ? 'true' : 'false') + '" class="red-tab' + (abaRed === 'propostas' ? ' on' : '') + '" data-red-tab="propostas">📄 Propostas (<span id="tabPropCont">' + feitosQtd + '/' + temas.length + '</span>)</button>' +
+      '<button type="button" role="tab" aria-selected="' + (abaRed === 'escrever' ? 'true' : 'false') + '" class="red-tab' + (abaRed === 'escrever' ? ' on' : '') + '" data-red-tab="escrever">✍️ Enviar & Notas' + (hist.length ? ' (' + hist.length + ')' : '') + '</button>' +
+      '<button type="button" role="tab" aria-selected="' + (abaRed === 'guia' ? 'true' : 'false') + '" class="red-tab' + (abaRed === 'guia' ? ' on' : '') + '" data-red-tab="guia">✅ Checklist & Guia</button>' +
+      '</div>';
+
+    var blocoEnvio = '<div class="grid g2 sec" id="blocoEnvioRed"><div class="card"><h3>Competências</h3>' + comps + '<p class="mute" style="font-size:.84rem;margin-top:12px">Distribuição possível em 30 linhas: introdução 5 · desenvolvimento 1: 9 · desenvolvimento 2: 9 · conclusão 7.</p></div>' +
       '<div class="card" style="--c:' + E.area('red').cor + '"><h3>Enviar uma redação completa</h3><p>Escreva no papel, como na prova. Depois tire uma foto bem iluminada e mande para o professor corrigir.</p>' +
       '<label class="olho" for="tema">Tema da redação</label><input class="campo" id="tema" maxlength="120" value="' + A.esc(temaEsc ? temaEsc.titulo : '') + '" placeholder="Ex.: Desafios para a valorização da herança africana no Brasil" style="margin:6px 0 12px">' +
       '<button class="btn zap full" id="envRed">💬 Abrir o WhatsApp do professor</button><p class="mute" style="font-size:.82rem;margin-top:8px">O WhatsApp abre com a mensagem pronta. Anexe a foto da redação antes de enviar.</p>' +
-      (s.redacao.enviadas ? '<p><span class="tag ok">' + s.redacao.enviadas + ' redação(ões) enviada(s)</span></p>' : '') + '</div></div>' +
-      regCard + histTabela +
-      '<div class="card sec checklist"><div class="olho">Antes de enviar</div><h2>Checklist de autocorreção</h2><p class="mute">Marque o que o seu texto já cumpre. O que ficar em branco é onde você pode perder pontos.</p>' + chk + '<p id="contChk" class="mute" style="margin-top:12px"></p></div>' +
+      '<p class="mute" style="font-size:.82rem;margin:8px 0 0">Checklist: <b>' + qtdChk() + ' de ' + TOTAL_CHECK + ' marcados</b> · <button type="button" class="linkbtn" data-red-tab="guia">Abrir checklist</button></p>' +
+      (s.redacao.enviadas ? '<p><span class="tag ok">' + s.redacao.enviadas + ' redação(ões) enviada(s)</span></p>' : '') + '</div></div>';
+
+    var cardGuia = '<div class="card sec checklist"><div class="olho">Antes de enviar</div><h2>Checklist de autocorreção</h2><p class="mute">Marque o que o seu texto já cumpre. O que ficar em branco é onde você pode perder pontos.</p>' + chk + '<p id="contChk" class="mute" style="margin-top:12px"></p></div>' +
       '<div class="grid g2 sec"><div class="card"><div class="olho">No dia da prova</div><h2>60 minutos para a redação</h2>' +
       '<div class="formulas"><div><b>10 min</b><span>ler a proposta, separar o tema em peças e montar a tese</span></div><div><b>40 min</b><span>escrever direto na folha definitiva</span></div><div><b>10 min</b><span>revisar com o checklist</span></div></div>' +
       '<p style="margin-top:14px"><b>No rascunho, só quatro coisas:</b> o tema separado em peças, a tese em uma linha, os dois argumentos com o repertório de cada um, e o agente da proposta.</p>' +
       '<p><b>Travou na introdução?</b> Escreva a proposta primeiro. <b>Faltou tempo?</b> Garanta a conclusão com proposta, mesmo curta: sem ela você perde até 200 pontos.</p></div>' +
       '<div class="card"><div class="olho">Banco de repertório</div><h2>Referências que servem a vários temas</h2><p class="mute" style="font-size:.86rem">Use só o que você entende: explique a referência e ligue ao tema. Não invente dado nem citação.</p>' +
-      REPERT.map(function (r) { return '<div class="assunto"><span class="t">' + r[0] + '<br><span class="mute" style="font-weight:600;font-size:.84rem">' + r[1] + '</span></span></div>'; }).join('') + '</div></div>', 'redacao');
+      REPERT.map(function (r) { return '<div class="assunto"><span class="t">' + r[0] + '<br><span class="mute" style="font-weight:600;font-size:.84rem">' + r[1] + '</span></span></div>'; }).join('') + '</div></div>';
+
+    var conteudoAba = abaRed === 'escrever'
+      ? metasCard + blocoEnvio + regCard + histTabela
+      : abaRed === 'guia'
+        ? cardGuia
+        : bancoTemasCard + agendaCard;
+
+    A.shell('<div class="sec"><div class="olho">Redação</div><h1>Cinco notas que somam <span class="marca-texto">1.000 pontos</span></h1><p class="mute">Cada competência vale até 200 pontos e é corrigida em degraus de 40. A ordem de estudo começa pela C2 (tema), porque fugir do tema zera a prova inteira.</p></div>' +
+      tabsHtml + conteudoAba, 'redacao');
 
     function atualizarListaTemas() {
       var box = document.getElementById('listaTemasRed');
       if (box) box.innerHTML = renderPropostas();
+      var feitosAgora = temas.filter(function (t) { return s.redacao.temasFeitos.indexOf(t.id) >= 0; }).length;
       var ct = document.getElementById('contTemasFeitos');
-      if (ct) ct.textContent = temas.filter(function (t) { return s.redacao.temasFeitos.indexOf(t.id) >= 0; }).length + ' de ' + temas.length;
+      if (ct) ct.textContent = feitosAgora + ' de ' + temas.length;
+      var tabCt = document.getElementById('tabPropCont');
+      if (tabCt) tabCt.textContent = feitosAgora + '/' + temas.length;
     }
 
     function sortearLocal() {
@@ -303,6 +341,7 @@
       var pick = sortearLocal();
       if (!pick) return;
       A.salvar();
+      abaRed = 'propostas';
       A.toast('🎲 Tema escolhido: ENEM ' + pick.ano + ' (' + pick.edicao + ')');
       A.views.redacao();
       if (abrirFolha !== false) abrirProposta(pick.id);
@@ -311,6 +350,7 @@
     function usarTema(id) {
       var t = temaPorId(id); if (!t) return;
       s.redacao.temaEscolhido = t.id;
+      abaRed = 'escrever';
       A.salvar();
       A.toast('✓ Tema aplicado: ENEM ' + t.ano + ' (' + t.edicao + ')');
       A.views.redacao();
@@ -322,7 +362,10 @@
       var idx = -1;
       for (var i = 0; i < temas.length; i++) { if (temas[i].id === id) { idx = i; break; } }
       if (idx < 0) return;
+      var jaAberto = !!document.getElementById('propModal');
+      var pfSalvo = jaAberto ? propPrevFocus : document.activeElement;
       A.fecharProposta();
+      propPrevFocus = pfSalvo;
       var zoomIdx = 0;
       var sorteouNoLeitor = false;
 
@@ -350,7 +393,7 @@
         '<button type="button" class="btn peq sec2" id="pmSortear">🎲 Sortear outro</button>' +
         '<button type="button" class="btn peq sec2" id="pmFeito"></button>' +
         '</div>' +
-        '<a class="btn peq sec2" id="pmLinkImg" target="_blank" rel="noopener">↗ Abrir imagem</a>' +
+        '<a class="btn peq sec2" id="pmLinkImg" target="_blank" rel="noopener" aria-label="Abrir imagem oficial em nova aba">↗ <span class="txt-ext">Abrir imagem</span></a>' +
         '</div></div>';
 
       var imgEl = fundo.querySelector('#pmImg');
@@ -372,7 +415,9 @@
         var t = temas[idx];
         var feita = s.redacao.temasFeitos.indexOf(t.id) >= 0;
         fundo.querySelector('#pmMeta').textContent = 'ENEM ' + t.ano + ' · ' + t.edicao + ' · ' + (idx + 1) + ' de ' + temas.length;
-        fundo.querySelector('#pmTitulo').textContent = t.titulo;
+        var titEl = fundo.querySelector('#pmTitulo');
+        titEl.textContent = t.titulo;
+        titEl.title = t.titulo;
         imgEl.src = t.imagem;
         imgEl.alt = 'Proposta oficial ENEM ' + t.ano + ' (' + t.edicao + ') — ' + t.titulo;
         fundo.querySelector('#pmLinkImg').href = t.imagem;
@@ -392,7 +437,31 @@
       fundo.querySelector('#pmProx').onclick = function () { if (idx < temas.length - 1) { idx++; zoomIdx = 0; renderFolha(); } };
       fundo.querySelector('#pmZoomMenos').onclick = function () { if (zoomIdx > 0) { zoomIdx--; aplicarZoom(); } };
       fundo.querySelector('#pmZoomMais').onclick = function () { if (zoomIdx < ZOOM_NIVEIS.length - 1) { zoomIdx++; aplicarZoom(); } };
-      imgEl.onclick = function () { zoomIdx = zoomIdx === 0 ? 2 : 0; aplicarZoom(); };
+      var isTouch = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+      if (!isTouch) {
+        imgEl.onclick = function () { zoomIdx = zoomIdx === 0 ? 2 : 0; aplicarZoom(); };
+      } else {
+        var ultToque = 0, tx0 = 0, ty0 = 0, moveu = false;
+        imgEl.addEventListener('touchstart', function (ev) {
+          if (ev.touches.length !== 1) { moveu = true; return; }
+          tx0 = ev.touches[0].clientX; ty0 = ev.touches[0].clientY; moveu = false;
+        }, { passive: true });
+        imgEl.addEventListener('touchmove', function (ev) {
+          if (ev.touches.length !== 1) { moveu = true; return; }
+          if (Math.abs(ev.touches[0].clientX - tx0) > 12 || Math.abs(ev.touches[0].clientY - ty0) > 12) moveu = true;
+        }, { passive: true });
+        imgEl.addEventListener('touchend', function () {
+          if (moveu) return;
+          var agora = Date.now();
+          if (ultToque && agora - ultToque <= 300) {
+            zoomIdx = zoomIdx === 0 ? 2 : 0;
+            aplicarZoom();
+            ultToque = 0;
+          } else {
+            ultToque = agora;
+          }
+        }, { passive: true });
+      }
       fundo.querySelector('#pmUsar').onclick = function () {
         var tid = temas[idx].id;
         A.fecharProposta();
@@ -433,16 +502,20 @@
       };
       window.addEventListener('keydown', propKeyFn);
       document.body.appendChild(fundo);
+      if (A.atualizarTravaScroll) A.atualizarTravaScroll();
+      if (A.ativarFocoDialogo) trapPropOff = A.ativarFocoDialogo(fundo);
       renderFolha();
     }
 
     // metas
-    document.getElementById('metaSemRed').addEventListener('change', function (e) {
+    var selMetaSem = document.getElementById('metaSemRed');
+    if (selMetaSem) selMetaSem.addEventListener('change', function (e) {
       s.redacao.metaSemanal = +e.target.value; A.salvar(); A.toast('Meta semanal atualizada');
     });
-    document.getElementById('metaNotaRed').addEventListener('change', function (e) {
+    var selMetaNota = document.getElementById('metaNotaRed');
+    if (selMetaNota) selMetaNota.addEventListener('change', function (e) {
       s.redacao.metaNota = +e.target.value; A.salvar(); A.toast('Meta de nota atualizada');
-      if (hist.length) desenharGraficoRedacao(hist, s.redacao.metaNota);
+      if (hist.length && document.getElementById('boxGrafRed')) desenharGraficoRedacao(hist, s.redacao.metaNota);
     });
 
     // agendamento inline de redação
@@ -480,43 +553,60 @@
       });
     }
 
-    // preview total C1..C5
-    function atuTotal() {
-      var tot = ['c1', 'c2', 'c3', 'c4', 'c5'].reduce(function (p, k) { return p + (+document.getElementById('r_' + k).value || 0); }, 0);
-      document.getElementById('rTotalPreview').textContent = 'Total: ' + tot + ' / 1000';
-      return tot;
-    }
-    ['c1', 'c2', 'c3', 'c4', 'c5'].forEach(function (k) { document.getElementById('r_' + k).addEventListener('change', atuTotal); });
-
-    document.getElementById('redForm').addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var reg = {
-        id: 'red-' + Date.now(),
-        data: document.getElementById('rData').value || E.hoje(),
-        tema: document.getElementById('rTema').value.trim(),
-        tempoMin: document.getElementById('rTempo').value ? +document.getElementById('rTempo').value : null,
-        c1: +document.getElementById('r_c1').value,
-        c2: +document.getElementById('r_c2').value,
-        c3: +document.getElementById('r_c3').value,
-        c4: +document.getElementById('r_c4').value,
-        c5: +document.getElementById('r_c5').value
+    // preview total C1..C5 e submit
+    var redForm = document.getElementById('redForm');
+    if (redForm) {
+      var atuTotal = function () {
+        var tot = ['c1', 'c2', 'c3', 'c4', 'c5'].reduce(function (p, k) { return p + (+document.getElementById('r_' + k).value || 0); }, 0);
+        document.getElementById('rTotalPreview').textContent = 'Total: ' + tot + ' / 1000';
+        return tot;
       };
-      reg.total = reg.c1 + reg.c2 + reg.c3 + reg.c4 + reg.c5;
-      s.redacao.historico.push(reg);
-      marcarTemaFeitoAuto(s, reg.tema);
-      E.marcarFeito(s, 'red-livre'); E.registrarEstudo(s); E.garantirVolta(s);
-      A.salvar();
-      A.toast('✓ Nota de redação salva (' + reg.total + ' pts)');
-      A.views.redacao();
-    });
+      ['c1', 'c2', 'c3', 'c4', 'c5'].forEach(function (k) { document.getElementById('r_' + k).addEventListener('change', atuTotal); });
+      redForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var reg = {
+          id: 'red-' + Date.now(),
+          data: document.getElementById('rData').value || E.hoje(),
+          tema: document.getElementById('rTema').value.trim(),
+          tempoMin: document.getElementById('rTempo').value ? +document.getElementById('rTempo').value : null,
+          c1: +document.getElementById('r_c1').value,
+          c2: +document.getElementById('r_c2').value,
+          c3: +document.getElementById('r_c3').value,
+          c4: +document.getElementById('r_c4').value,
+          c5: +document.getElementById('r_c5').value
+        };
+        reg.total = reg.c1 + reg.c2 + reg.c3 + reg.c4 + reg.c5;
+        s.redacao.historico.push(reg);
+        marcarTemaFeitoAuto(s, reg.tema);
+        E.marcarFeito(s, 'red-livre'); E.registrarEstudo(s); E.garantirVolta(s);
+        A.salvar();
+        A.toast('✓ Nota de redação salva (' + reg.total + ' pts)');
+        A.views.redacao();
+      });
+    }
 
     // delegação única de cliques da tela de Redação
     A.app().onclick = function (e) {
+      var btAba = e.target.closest('[data-red-tab]');
+      if (btAba) {
+        abaRed = btAba.getAttribute('data-red-tab') || 'propostas';
+        return A.views.redacao();
+      }
       var d = e.target.closest('[data-delred]');
       if (d) {
         var id = d.getAttribute('data-delred');
-        s.redacao.historico = s.redacao.historico.filter(function (x) { return x.id !== id; });
-        A.salvar(); A.toast('Correção removida'); return A.views.redacao();
+        var regAlvo = s.redacao.historico.filter(function (x) { return x.id === id; })[0];
+        return A.confirmar({
+          olho: 'Excluir correção',
+          titulo: 'Remover esta nota de redação?',
+          texto: (regAlvo ? '"' + regAlvo.tema + '" (' + regAlvo.total + ' pts) ' : 'Este registro ') + 'será removido do seu histórico.',
+          labelOk: 'Excluir',
+          labelCancelar: 'Cancelar',
+          onConfirmar: function () {
+            s.redacao.historico = s.redacao.historico.filter(function (x) { return x.id !== id; });
+            A.salvar(); A.toast('Correção removida'); A.views.redacao();
+          }
+        });
       }
       var btDia = e.target.closest('[data-red-dia]');
       if (btDia) {
@@ -574,26 +664,44 @@
       }
     };
 
-    if (hist.length) desenharGraficoRedacao(hist, s.redacao.metaNota || 920);
+    ultimoHistRed = hist;
+    ultimaMetaRed = s.redacao.metaNota || 920;
+    if (hist.length && document.getElementById('boxGrafRed')) desenharGraficoRedacao(hist, ultimaMetaRed);
 
-    var cont = function () { var t = A.app().querySelectorAll('.checklist input'), c = A.app().querySelectorAll('.checklist input:checked'); document.getElementById('contChk').textContent = c.length + ' de ' + t.length + ' itens cumpridos.'; };
-    Array.prototype.forEach.call(A.app().querySelectorAll('.checklist input'), function (i) { i.addEventListener('change', cont); }); cont();
-    document.getElementById('envRed').onclick = function () {
-      var tema = document.getElementById('tema').value.trim();
-      var marcados = A.app().querySelectorAll('.checklist input:checked').length, total = A.app().querySelectorAll('.checklist input').length;
-      var txt = '📝 *Mentoria Promover ENEM — Redação para correção*\n👤 ' + s.perfil.nome + '\n📌 Tema: ' + (tema || '(não informado)') + '\n✅ Checklist: ' + marcados + ' de ' + total + ' itens\n\nSegue a foto da minha redação 👇\nEnviado em ' + E.agoraBR();
-      s.redacao.enviadas = (s.redacao.enviadas || 0) + 1;
-      marcarTemaFeitoAuto(s, tema);
-      E.marcarFeito(s, 'red-livre'); E.garantirVolta(s); A.salvar();
-      window.open(E.whatsapp(txt), '_blank');
-      A.toast('Não esqueça de anexar a foto!');
-    };
+    var chkInputs = A.app().querySelectorAll('.checklist input');
+    if (chkInputs.length) {
+      var cont = function () {
+        var out = document.getElementById('contChk');
+        if (out) out.textContent = qtdChk() + ' de ' + TOTAL_CHECK + ' itens cumpridos.';
+      };
+      Array.prototype.forEach.call(chkInputs, function (inp) {
+        inp.addEventListener('change', function () {
+          chkMarcados[inp.getAttribute('data-c')] = !!inp.checked;
+          cont();
+        });
+      });
+      cont();
+    }
+    var envRed = document.getElementById('envRed');
+    if (envRed) {
+      envRed.onclick = function () {
+        var tema = document.getElementById('tema').value.trim();
+        var marcados = qtdChk();
+        var txt = '📝 *Mentoria Promover ENEM — Redação para correção*\n👤 ' + s.perfil.nome + '\n📌 Tema: ' + (tema || '(não informado)') + '\n✅ Checklist: ' + marcados + ' de ' + TOTAL_CHECK + ' itens\n\nSegue a foto da minha redação 👇\nEnviado em ' + E.agoraBR();
+        s.redacao.enviadas = (s.redacao.enviadas || 0) + 1;
+        marcarTemaFeitoAuto(s, tema);
+        E.marcarFeito(s, 'red-livre'); E.garantirVolta(s); A.salvar();
+        window.open(E.whatsapp(txt), '_blank');
+        A.toast('Não esqueça de anexar a foto!');
+      };
+    }
   };
 
   function desenharGraficoRedacao(hist, meta) {
     var box = document.getElementById('boxGrafRed');
     if (!box) return;
     if (redChart) { try { redChart.destroy(); } catch (e) {} redChart = null; }
+    var c = A.chartCores ? A.chartCores() : { texto: '#4A5672', grade: 'rgba(29,42,68,0.1)', pontoFundo: '#FFFFFF' };
     var labels = hist.map(function (x) { return E.br(x.data).slice(0, 5); });
     A.comChart(function (ChartLib) {
       if (!box.isConnected) return;
@@ -612,7 +720,7 @@
               borderWidth: 3,
               tension: 0.2,
               pointRadius: 5,
-              pointBackgroundColor: '#fff',
+              pointBackgroundColor: c.pontoFundo,
               pointBorderColor: '#8E5BB5',
               pointBorderWidth: 2
             },
@@ -630,7 +738,11 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          scales: { y: { min: 0, max: 1000, ticks: { stepSize: 200 } } }
+          plugins: { legend: { labels: { color: c.texto } } },
+          scales: {
+            x: { ticks: { color: c.texto }, grid: { color: c.grade } },
+            y: { min: 0, max: 1000, ticks: { stepSize: 200, color: c.texto }, grid: { color: c.grade } }
+          }
         }
       });
     }, function () {
@@ -698,11 +810,26 @@
   };
 
   /* ---------- roteador ---------- */
+  var ORIGENS = {
+    '': { href: '#/', label: '← Início' },
+    ciclo: { href: '#/ciclo', label: '← Meu ciclo' },
+    biblioteca: { href: '#/biblioteca', label: '← Biblioteca' },
+    simulados: { href: '#/simulados', label: '← Simulados' },
+    erros: { href: '#/erros', label: '← Erros' },
+    redacao: { href: '#/redacao', label: '← Redação' }
+  };
+  var ultimaHash = location.hash || '#/';
   A.router = function () {
+    A.guardaSaida = null;
+    A.modoFoco = false;
+    ultimaHash = location.hash || '#/';
     A.fecharModal();
     if (A.limparTecladoQuestao) A.limparTecladoQuestao();
     A.app().onclick = null;
     var h = location.hash.replace(/^#\/?/, ''), partes = h.split('/'), v = partes[0], arg = partes[1];
+    if (v !== 'missao' && v !== 'perfil' && v !== 'teste') {
+      A.origemMissao = ORIGENS[v] || ORIGENS[''];
+    }
     if (!A.S || !A.S.perfil) return A.views.onboarding(false);
     switch (v) {
       case 'perfil': return A.views.onboarding(true);
@@ -717,7 +844,30 @@
       default: return A.views.painel();
     }
   };
-  window.addEventListener('hashchange', A.router);
+  window.addEventListener('hashchange', function () {
+    var novaHash = location.hash || '#/';
+    var msgSaida = A.guardaSaida ? A.guardaSaida() : null;
+    if (msgSaida && novaHash !== ultimaHash) {
+      history.replaceState(null, '', ultimaHash);
+      return A.confirmar({
+        olho: 'Sair sem concluir?',
+        titulo: 'Você tem uma atividade em andamento',
+        texto: msgSaida,
+        labelOk: 'Sair mesmo assim',
+        labelCancelar: 'Continuar aqui',
+        onConfirmar: function () {
+          A.guardaSaida = null;
+          A.modoFoco = false;
+          if (location.hash === novaHash) A.router(); else location.hash = novaHash;
+        }
+      });
+    }
+    A.router();
+  });
+  window.addEventListener('beforeunload', function (e) {
+    var msgSaida = A.guardaSaida ? A.guardaSaida() : null;
+    if (msgSaida) { e.preventDefault(); e.returnValue = msgSaida; return msgSaida; }
+  });
   A.router();
   if (A.lembretes && A.lembretes.iniciar) A.lembretes.iniciar();
   window.APP_OK = true;

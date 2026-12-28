@@ -138,6 +138,10 @@
   A.views.teste = function () {
     var qs = M.diagnostico.filter(function (q) { var m = E.materia(q.materia); return !m.lingua || m.lingua === E.lingua(A.S); });
     var i = 0, res = {};
+    A.guardaSaida = function () {
+      var resp = Object.keys(res).reduce(function (acc, k) { return acc + res[k][1]; }, 0);
+      return resp > 0 ? 'Você respondeu ' + resp + ' questão(ões) do teste diagnóstico. Se sair agora pelo menu, essas respostas não serão salvas (use "Parar o teste e usar o que já respondi" para aproveitar).' : null;
+    };
     function tela() {
       if (i >= qs.length) return fim();
       var q = qs[i], m = E.materia(q.materia), cor = E.area(m.area).cor;
@@ -147,11 +151,14 @@
       A.questao(document.getElementById('qbox'), q, {}, function (ok) {
         res[q.materia] = res[q.materia] || [0, 0]; res[q.materia][1]++; if (ok) res[q.materia][0]++;
         document.getElementById('qnext').innerHTML = '<div class="acoes"><button class="btn" id="nx">' + (i + 1 < qs.length ? 'Próxima →' : 'Ver resultado →') + '</button></div>';
-        document.getElementById('nx').onclick = function () { i++; tela(); };
+        var btnNx = document.getElementById('nx');
+        btnNx.onclick = function () { i++; tela(); };
+        if (A.teclaAvancar) A.teclaAvancar(btnNx);
       });
       document.getElementById('sair').onclick = fim;
     }
     function fim() {
+      A.guardaSaida = null;
       Object.keys(res).forEach(function (k) { A.S.teste[k] = res[k]; });
       E.recalcularVolta(A.S); A.salvar();
       var linhas = Object.keys(res).map(function (k) { var m = E.materia(k), r = res[k]; return '<div class="area-linha"><b>' + m.nome + '</b><div class="barra" style="--c:' + E.area(m.area).cor + '"><i style="width:' + Math.round(100 * r[0] / r[1]) + '%"></i></div><span>' + r[0] + '/' + r[1] + '</span></div>'; }).join('');

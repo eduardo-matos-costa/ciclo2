@@ -92,11 +92,25 @@
   }
 
   function atualizarBotaoTopo() {
-    var bt = document.getElementById('btnLembretes');
-    if (!bt || !A.S || !A.S.rotina) return;
+    if (!A.S || !A.S.rotina) return;
     var on = !!(A.S.rotina.ativo && statusPermissao() === 'granted');
-    bt.classList.toggle('on', on);
-    bt.title = on ? 'Lembretes ativos · Clique para editar horários' : 'Configurar horários de estudo, redação e notificações';
+    var bt = document.getElementById('btnLembretes');
+    if (bt) {
+      bt.classList.toggle('on', on);
+      bt.title = on ? 'Lembretes ativos · Clique para editar horários' : 'Configurar horários de estudo, redação e notificações';
+    }
+    var bm = document.getElementById('btnLembMob');
+    if (bm) {
+      bm.setAttribute('aria-label', on ? 'Lembretes ativos. Editar horários e notificações' : 'Configurar horários e notificações');
+      var dot = bm.querySelector('i');
+      if (on && !dot) {
+        dot = document.createElement('i');
+        dot.className = 'on-verde';
+        bm.appendChild(dot);
+      } else if (!on && dot) {
+        dot.remove();
+      }
+    }
   }
 
   function enviarNotificacao(titulo, corpo, rota, tag) {
