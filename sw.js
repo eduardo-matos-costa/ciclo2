@@ -1,5 +1,5 @@
 /* Service Worker leve (network-first com fallback em cache) para uso offline e instalação PWA */
-var CACHE = 'promover-enem-20261228prop';
+var CACHE = 'promover-enem-20261228sort';
 var CORE = [
   './',
   './index.html',
@@ -9,21 +9,21 @@ var CORE = [
   './img/icon-192.png',
   './img/icon-512.png',
   './img/apple-touch-icon.png',
-  './css/style.css?v=20261228prop',
-  './css/mobile.css?v=20261228prop',
-  './js/mapa.js?v=20261228prop',
-  './js/motor.js?v=20261228prop',
-  './js/vendor/chart.umd.min.js?v=20261228prop',
-  './js/ui.js?v=20261228prop',
-  './js/temas-redacao.js?v=20261228prop',
-  './js/lembretes.js?v=20261228prop',
-  './js/onboarding.js?v=20261228prop',
-  './js/painel.js?v=20261228prop',
-  './js/missao.js?v=20261228prop',
-  './js/simulados.js?v=20261228prop',
-  './js/mobile.js?v=20261228prop',
-  './js/app.js?v=20261228prop',
-  './js/professor.js?v=20261228prop'
+  './css/style.css?v=20261228sort',
+  './css/mobile.css?v=20261228sort',
+  './js/mapa.js?v=20261228sort',
+  './js/motor.js?v=20261228sort',
+  './js/vendor/chart.umd.min.js?v=20261228sort',
+  './js/ui.js?v=20261228sort',
+  './js/temas-redacao.js?v=20261228sort',
+  './js/lembretes.js?v=20261228sort',
+  './js/onboarding.js?v=20261228sort',
+  './js/painel.js?v=20261228sort',
+  './js/missao.js?v=20261228sort',
+  './js/simulados.js?v=20261228sort',
+  './js/mobile.js?v=20261228sort',
+  './js/app.js?v=20261228sort',
+  './js/professor.js?v=20261228sort'
 ];
 
 self.addEventListener('install', function (ev) {

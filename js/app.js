@@ -158,6 +158,7 @@
       '<span class="tag inc" style="margin-top:6px">ENEM ' + A.esc(temaEsc.ano) + ' · ' + A.esc(temaEsc.edicao) + '</span></div></div>' +
       '<div class="acoes" style="margin-top:0">' +
       '<button type="button" class="btn peq sec2" data-prop-abrir="' + A.esc(temaEsc.id) + '">📄 Abrir folha</button>' +
+      '<button type="button" class="btn peq sec2" data-tema-sortear>🎲 Sortear outro</button>' +
       '<button type="button" class="btn peq" data-tema-usar="' + A.esc(temaEsc.id) + '">Usar no envio/nota</button>' +
       '<button type="button" class="btn peq sec2" data-tema-limpar title="Remover proposta escolhida">✕ Limpar</button>' +
       '</div></div>'
@@ -215,7 +216,7 @@
       '<div class="card sec"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">' +
       '<div><div class="olho">Folhas oficiais do ENEM</div><h2 style="margin-bottom:2px">Propostas oficiais de redação do ENEM (2020–2026)</h2>' +
       '<p class="mute" style="margin:2px 0 0;font-size:.86rem"><b id="contTemasFeitos">' + feitosQtd + ' de ' + temas.length + '</b> feitas · Clique em qualquer folha para ler a proposta oficial completa exatamente como na prova.</p></div>' +
-      '<button type="button" class="btn peq" data-tema-sortear>🎲 Sortear proposta</button></div>' +
+      '<button type="button" class="btn peq" data-tema-sortear>🎲 Escolher tema aleatório</button></div>' +
       destaqueHtml +
       '<div class="busca-bib"><input class="campo" id="buscaTema" type="search" value="' + A.esc(buscaProp) + '" placeholder="🔎 Buscar por tema, ano ou aplicação (ex.: SUS, 2024, cuidado, rua)…"></div>' +
       '<div class="filtros" id="filtrosEdTema">' + filtrosStatus.map(function (f) {
@@ -284,6 +285,29 @@
       if (ct) ct.textContent = temas.filter(function (t) { return s.redacao.temasFeitos.indexOf(t.id) >= 0; }).length + ' de ' + temas.length;
     }
 
+    function sortearLocal() {
+      if (A.lembretes && A.lembretes.sortearProposta) return A.lembretes.sortearProposta(s);
+      if (!temas.length) return null;
+      var pend = temas.filter(function (t) { return s.redacao.temasFeitos.indexOf(t.id) < 0; });
+      var pool = pend.length ? pend : temas.slice();
+      if (pool.length > 1 && s.redacao.temaEscolhido) {
+        var sem = pool.filter(function (t) { return t.id !== s.redacao.temaEscolhido; });
+        if (sem.length) pool = sem;
+      }
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick) s.redacao.temaEscolhido = pick.id;
+      return pick;
+    }
+
+    function escolherAleatorio(abrirFolha) {
+      var pick = sortearLocal();
+      if (!pick) return;
+      A.salvar();
+      A.toast('🎲 Tema escolhido: ENEM ' + pick.ano + ' (' + pick.edicao + ')');
+      A.views.redacao();
+      if (abrirFolha !== false) abrirProposta(pick.id);
+    }
+
     function usarTema(id) {
       var t = temaPorId(id); if (!t) return;
       s.redacao.temaEscolhido = t.id;
@@ -300,6 +324,7 @@
       if (idx < 0) return;
       A.fecharProposta();
       var zoomIdx = 0;
+      var sorteouNoLeitor = false;
 
       var fundo = document.createElement('div');
       fundo.className = 'prop-fundo';
@@ -322,6 +347,7 @@
         '<div class="prop-rodape">' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
         '<button type="button" class="btn peq" id="pmUsar">✍️ Usar este tema</button>' +
+        '<button type="button" class="btn peq sec2" id="pmSortear">🎲 Sortear outro</button>' +
         '<button type="button" class="btn peq sec2" id="pmFeito"></button>' +
         '</div>' +
         '<a class="btn peq sec2" id="pmLinkImg" target="_blank" rel="noopener">↗ Abrir imagem</a>' +
@@ -329,6 +355,11 @@
 
       var imgEl = fundo.querySelector('#pmImg');
       var vpEl = fundo.querySelector('#pmViewport');
+
+      function fecharComSync() {
+        A.fecharProposta();
+        if (sorteouNoLeitor) A.views.redacao();
+      }
 
       function aplicarZoom() {
         var z = ZOOM_NIVEIS[zoomIdx];
@@ -355,8 +386,8 @@
         aplicarZoom();
       }
 
-      fundo.addEventListener('click', function (e) { if (e.target === fundo) A.fecharProposta(); });
-      fundo.querySelector('#pmFechar').onclick = A.fecharProposta;
+      fundo.addEventListener('click', function (e) { if (e.target === fundo) fecharComSync(); });
+      fundo.querySelector('#pmFechar').onclick = fecharComSync;
       fundo.querySelector('#pmAnt').onclick = function () { if (idx > 0) { idx--; zoomIdx = 0; renderFolha(); } };
       fundo.querySelector('#pmProx').onclick = function () { if (idx < temas.length - 1) { idx++; zoomIdx = 0; renderFolha(); } };
       fundo.querySelector('#pmZoomMenos').onclick = function () { if (zoomIdx > 0) { zoomIdx--; aplicarZoom(); } };
@@ -366,6 +397,21 @@
         var tid = temas[idx].id;
         A.fecharProposta();
         usarTema(tid);
+      };
+      fundo.querySelector('#pmSortear').onclick = function () {
+        var pick = sortearLocal();
+        if (!pick) return;
+        A.salvar();
+        sorteouNoLeitor = true;
+        for (var j = 0; j < temas.length; j++) { if (temas[j].id === pick.id) { idx = j; break; } }
+        zoomIdx = 0;
+        var inpEnv = document.getElementById('tema');
+        var inpReg = document.getElementById('rTema');
+        if (inpEnv) inpEnv.value = pick.titulo;
+        if (inpReg) inpReg.value = pick.titulo;
+        renderFolha();
+        atualizarListaTemas();
+        A.toast('🎲 Tema escolhido: ENEM ' + pick.ano + ' (' + pick.edicao + ')');
       };
       fundo.querySelector('#pmFeito').onclick = function () {
         var t = temas[idx];
@@ -378,7 +424,7 @@
       };
 
       propKeyFn = function (e) {
-        if (e.key === 'Escape') { e.preventDefault(); A.fecharProposta(); }
+        if (e.key === 'Escape') { e.preventDefault(); fecharComSync(); }
         else if (e.key === 'ArrowLeft' && idx > 0) { idx--; zoomIdx = 0; renderFolha(); }
         else if (e.key === 'ArrowRight' && idx < temas.length - 1) { idx++; zoomIdx = 0; renderFolha(); }
         else if ((e.key === '+' || e.key === '=') && zoomIdx < ZOOM_NIVEIS.length - 1) { zoomIdx++; aplicarZoom(); }
@@ -498,13 +544,8 @@
         A.toast('Seleção removida');
         return A.views.redacao();
       }
-      var btSort = e.target.closest('[data-tema-sortear]');
-      if (btSort) {
-        var pend = temas.filter(function (t) { return s.redacao.temasFeitos.indexOf(t.id) < 0; });
-        var pool = pend.length ? pend : temas;
-        if (!pool.length) return;
-        var pick = pool[Math.floor(Math.random() * pool.length)];
-        return abrirProposta(pick.id);
+      if (e.target.closest('[data-tema-sortear]')) {
+        return escolherAleatorio(true);
       }
       var btFiltro = e.target.closest('[data-tema-filtro]');
       if (btFiltro) {

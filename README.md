@@ -79,8 +79,8 @@ Recursos integrados ao player:
 - 5 missões por competência (iniciando pela **C2**, pois fuga ao tema zera a redação).
 - **13 propostas oficiais completas do ENEM (2020–2026)** — 1ª Aplicação, 2ª Aplicação e Aplicação Belém (PA) — exibidas exatamente como as páginas originais em imagem WebP (200 DPI) com miniaturas leves.
 - Leitor dedicado em tela ampla (tela cheia no celular) com zoom suave (`100%` a `210%`), clique na folha para ampliar/reduzir, navegação `←`/`→` entre as 13 provas, atalhos de teclado e link para abrir a imagem em aba separada.
-- Busca por título/ano/aplicação, filtros por status/aplicação/ano, sorteio aleatório que abre diretamente a folha oficial, marcação automática ou manual das propostas feitas e preenchimento rápido no envio pelo WhatsApp ou no registro de notas.
-- **Rotina semanal de redação**: escolha dos dia(s) da semana e horário para escrever, com lembretes e exportação `.ics`.
+- Busca por título/ano/aplicação, filtros por status/aplicação/ano, **escolha aleatória de tema** (entre pendentes sem repetir o atual, salvando e abrindo a folha oficial na hora — disponível na página de Redação, no leitor e no modal de lembretes), marcação automática ou manual das propostas feitas e preenchimento rápido no envio pelo WhatsApp ou no registro de notas.
+- **Rotina semanal de redação**: escolha dos dia(s) da semana e horário para escrever, com sugestão automática de proposta oficial nos lembretes e exportação `.ics`.
 - Registro de correções em degraus de **40 pontos** (`0` a `200` por competência), com meta semanal e meta de nota.
 - Destaque automático da **competência mais fraca** e gráfico de evolução frente à meta.
 - Checklist interativo de autocorreção (inclui critérios que zeram a prova), estratégia de **60 minutos**, banco de repertórios coringa e envio rápido da foto da redação pelo WhatsApp.
@@ -300,7 +300,7 @@ Saída esperada na versão atual:
   "totalGraf": 34,
   "totalImg": 44,
   "totalTemasRedacao": 13,
-  "versaoAssets": "20261228prop",
+  "versaoAssets": "20261228sort",
   "payloadV3_87Missoes_chars": 2284,
   "diasParaEnem": 314
 }

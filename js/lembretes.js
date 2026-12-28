@@ -47,6 +47,43 @@
     return null;
   }
 
+  function temaSugerido(s) {
+    var esc = temaEscolhido(s);
+    if (esc) return esc;
+    var lista = window.TEMAS_REDACAO || [];
+    if (!lista.length) return null;
+    var feitos = s && s.redacao && Array.isArray(s.redacao.temasFeitos) ? s.redacao.temasFeitos : [];
+    for (var i = 0; i < lista.length; i++) {
+      if (feitos.indexOf(lista[i].id) < 0) return lista[i];
+    }
+    return lista[0];
+  }
+
+  function propostaParaLembrete(s) {
+    var esc = temaEscolhido(s);
+    if (esc) return { tema: esc, escolhida: true };
+    var sug = temaSugerido(s);
+    if (sug) return { tema: sug, escolhida: false };
+    return null;
+  }
+
+  function sortearProposta(s) {
+    var lista = window.TEMAS_REDACAO || [];
+    if (!lista.length) return null;
+    var red = (s && s.redacao) || null;
+    var feitos = red && Array.isArray(red.temasFeitos) ? red.temasFeitos : [];
+    var pend = lista.filter(function (t) { return feitos.indexOf(t.id) < 0; });
+    var pool = pend.length ? pend : lista.slice();
+    var atualId = red ? red.temaEscolhido : null;
+    if (pool.length > 1 && atualId) {
+      var semAtual = pool.filter(function (t) { return t.id !== atualId; });
+      if (semAtual.length) pool = semAtual;
+    }
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    if (red && pick) red.temaEscolhido = pick.id;
+    return pick;
+  }
+
   function resumoCurto(s) {
     var rot = (s && s.rotina) || { ativo: false, estudoAtivo: true, estudoDias: [1, 2, 3, 4, 5], estudoHora: '19:00', redacaoAtiva: true, redacaoDias: [0], redacaoHora: '15:00' };
     var estudoTxt = rot.estudoAtivo ? (formatarDias(rot.estudoDias) + ' · ' + rot.estudoHora) : 'Desativado';
@@ -129,9 +166,9 @@
       if (redMin != null && !fezRedHoje && minAtual >= redMin && minAtual <= redMin + 180) {
         rot.ultimaRedacao = hoje;
         A.salvar();
-        var tema = temaEscolhido(A.S);
-        var corpoRed = tema
-          ? 'Hoje é seu dia de redação! Proposta escolhida: ENEM ' + tema.ano + ' — ' + tema.titulo
+        var infoRed = propostaParaLembrete(A.S);
+        var corpoRed = infoRed
+          ? 'Hoje é seu dia de redação! ' + (infoRed.escolhida ? 'Proposta escolhida: ' : 'Proposta sugerida: ') + 'ENEM ' + infoRed.tema.ano + ' — ' + infoRed.tema.titulo
           : 'Hoje é seu dia de redação! Abra as propostas oficiais do ENEM (2020–2026) no app e escreva suas 30 linhas.';
         enviarNotificacao('📝 Dia de Redação — Promover ENEM', corpoRed, '#/redacao', 'promover-redacao-' + hoje);
         disparou.redacao = true;
@@ -152,9 +189,9 @@
 
     var fezRedHoje = s.redacao && Array.isArray(s.redacao.historico) && s.redacao.historico.some(function (x) { return x && x.data === hoje; });
     if (rot.redacaoAtiva && Array.isArray(rot.redacaoDias) && rot.redacaoDias.indexOf(dow) >= 0 && !fezRedHoje) {
-      var tema = temaEscolhido(s);
+      var infoBan = propostaParaLembrete(s);
       html += '<div class="alerta-item warn"><b>📝 Hoje é seu dia de redação (às ' + A.esc(rot.redacaoHora) + ')!</b>' +
-        (tema ? '<br>Proposta escolhida: <b>ENEM ' + A.esc(tema.ano) + ' (' + A.esc(tema.edicao) + ')</b> — ' + A.esc(tema.titulo) : '<br>Abra as propostas oficiais do ENEM (2020–2026) e escreva suas 30 linhas.') +
+        (infoBan ? '<br>' + (infoBan.escolhida ? 'Proposta escolhida: ' : 'Proposta sugerida: ') + '<b>ENEM ' + A.esc(infoBan.tema.ano) + ' (' + A.esc(infoBan.tema.edicao) + ')</b> — ' + A.esc(infoBan.tema.titulo) : '<br>Abra as propostas oficiais do ENEM (2020–2026) e escreva suas 30 linhas.') +
         '<div class="acoes" style="margin-top:8px"><a class="btn peq" href="#/redacao">Abrir Redação →</a></div></div>';
     }
 
@@ -241,9 +278,9 @@
       if (iniRed) {
         var fimRed = new Date(iniRed.getTime() + 60 * 60000);
         var byDayRed = diasRedOrd.map(function (d) { return DIAS_ICS[d]; }).join(',');
-        var tema = temaEscolhido(s);
+        var infoIcs = propostaParaLembrete(s);
         var descRed = 'Separe 60 min: 10 min para ler a proposta, 40 min para escrever as 30 linhas no papel e 10 min para revisar com o checklist.' +
-          (tema ? '\nProposta escolhida: ENEM ' + tema.ano + ' (' + tema.edicao + ') - ' + tema.titulo : '');
+          (infoIcs ? '\n' + (infoIcs.escolhida ? 'Proposta escolhida: ' : 'Proposta sugerida: ') + 'ENEM ' + infoIcs.tema.ano + ' (' + infoIcs.tema.edicao + ') - ' + infoIcs.tema.titulo : '');
         linhas.push(
           'BEGIN:VEVENT',
           'UID:promover-redacao@ciclo-enem',
@@ -306,7 +343,7 @@
     var redDias = Array.isArray(rot.redacaoDias) ? rot.redacaoDias.slice() : [0];
     var perm = statusPermissao();
     var amb = A.ambiente ? A.ambiente() : {};
-    var tema = temaEscolhido(A.S);
+    var infoModal = propostaParaLembrete(A.S);
 
     var avisoIos = (amb.ios && !amb.standalone)
       ? '<div class="alerta-item warn" style="margin-top:10px"><b>No iPhone:</b> notificações web funcionam melhor depois de instalar o site na Tela de Início pelo Safari (<b>Compartilhar → Adicionar à Tela de Início</b>).</div>'
@@ -343,7 +380,8 @@
       '<div><small class="mute" style="font-weight:700">Dia(s) da semana</small>' + htmlChipsDias('lmrd', redDias) + '</div>' +
       '<label style="font-size:.78rem;font-weight:800;color:var(--tinta2)">Horário<input type="time" class="campo" id="lmRedHora" value="' + A.esc(rot.redacaoHora || '15:00') + '" style="margin-top:4px"></label>' +
       '</div>' +
-      (tema ? '<p class="mute" style="font-size:.82rem;margin:10px 0 0">Proposta escolhida: <b>ENEM ' + A.esc(tema.ano) + ' (' + A.esc(tema.edicao) + ')</b> — ' + A.esc(tema.titulo) + '</p>' : '') +
+      (infoModal ? '<p class="mute" style="font-size:.82rem;margin:10px 0 0">' + (infoModal.escolhida ? 'Proposta escolhida: ' : 'Proposta sugerida: ') + '<b>ENEM ' + A.esc(infoModal.tema.ano) + ' (' + A.esc(infoModal.tema.edicao) + ')</b> — ' + A.esc(infoModal.tema.titulo) + '</p>' : '') +
+      '<button type="button" class="btn peq sec2" id="lmSortearTema" style="margin-top:8px">🎲 Escolher tema aleatório</button>' +
       '</div>' +
       '<div class="alerta-item" style="margin-top:12px;font-size:.84rem"><b>Alarme garantido mesmo com o navegador fechado:</b> como este site funciona sem servidor externo, as notificações do navegador disparam quando o app/aba está aberto ou em segundo plano. Para receber alerta no celular até bloqueado, importe o arquivo abaixo no seu Calendário (Google Agenda / Apple Calendário).<div class="acoes" style="margin-top:8px"><button type="button" class="btn peq sec2" id="lmBaixarIcs">📅 Baixar agenda (.ics) para o celular</button></div></div>' +
       '<div class="acoes" style="justify-content:space-between"><button type="button" class="btn sec2" id="lmFechar">Fechar</button><button type="button" class="btn" id="lmSalvar">✓ Salvar horários</button></div>'
@@ -378,6 +416,17 @@
       });
     }
 
+    var btSortTema = box.querySelector('#lmSortearTema');
+    if (btSortTema) {
+      btSortTema.onclick = function () {
+        aplicarFormNoEstado();
+        var pick = sortearProposta(A.S);
+        A.salvar();
+        if (pick) A.toast('🎲 Tema sorteado: ENEM ' + pick.ano + ' (' + pick.edicao + ')');
+        abrirModal(onSalvar);
+      };
+    }
+
     var btPerm = box.querySelector('#lmPedirPerm');
     if (btPerm) {
       btPerm.onclick = function () {
@@ -403,7 +452,9 @@
     box.querySelector('#lmTestar').onclick = function () {
       var st = statusPermissao();
       if (st === 'granted') {
-        enviarNotificacao('🔔 Teste — Promover ENEM', 'Tudo certo! Você vai receber avisos nos horários de estudo e redação.', '#/redacao', 'promover-teste');
+        var infoTeste = propostaParaLembrete(A.S);
+        var sufixoTeste = infoTeste ? ' Proposta: ENEM ' + infoTeste.tema.ano + ' (' + infoTeste.tema.edicao + ').' : '';
+        enviarNotificacao('🔔 Teste — Promover ENEM', 'Tudo certo! Você vai receber avisos nos horários de estudo e redação.' + sufixoTeste, '#/redacao', 'promover-teste');
         A.toast('Notificação de teste enviada!');
       } else if (st === 'default') {
         Notification.requestPermission().then(function (res) {
@@ -471,7 +522,9 @@
     formatarDias: formatarDias,
     statusPermissao: statusPermissao,
     temaEscolhido: temaEscolhido,
-    temaSugerido: temaEscolhido,
+    temaSugerido: temaSugerido,
+    propostaParaLembrete: propostaParaLembrete,
+    sortearProposta: sortearProposta,
     resumoCurto: resumoCurto,
     atualizarBotaoTopo: atualizarBotaoTopo,
     enviarNotificacao: enviarNotificacao,
