@@ -119,7 +119,8 @@ html[data-theme="dark"] .m2-flash{animation-name:m2flashD}
   .btn{min-height:48px}
   .btn.peq{min-height:40px;padding:8px 12px}
   .linkbtn{min-height:44px;display:inline-flex;align-items:center}
-  .campo,.busca-bib input,.sim-grid input,.sim-grid select,.comp-grid select,input[type=text],input[type=number],input[type=search],input[type=date],select,textarea{font-size:16px}
+  .campo,.busca-bib input,.sim-grid input,.sim-grid select,.comp-grid select,input[type=text],input[type=number],input[type=search],input[type=date],input[type=time],select,textarea{font-size:16px}
+  .dia-chip{min-height:40px;padding:8px 10px}
   .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -14px 4px;padding:0 14px 4px}
   .filtros::-webkit-scrollbar{display:none}
   .filtro-btn{flex:0 0 auto;min-height:40px}

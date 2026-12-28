@@ -75,23 +75,31 @@ Recursos integrados ao player:
 - Os últimos **3 simulados** recalibram automaticamente as prioridades do ciclo.
 - **Mini-Simulado de Retenção**: **10 questões em 30 min** focadas em validar assuntos já concluídos (especialmente os marcados como *"Estudei por fora"*), enviando erros direto para o caderno.
 
-### 7. Redação C1–C5 (`js/app.js`)
+### 7. Redação C1–C5 e Banco de 26 temas oficiais (`js/app.js`, `js/temas-redacao.js`)
 - 5 missões por competência (iniciando pela **C2**, pois fuga ao tema zera a redação).
+- **26 temas oficiais do ENEM (2014–2026)** entre provas **Regular**, **PPL / Reaplicação**, **2ª Aplicação** e **Digital**, com busca, filtros por edição e eixo, sorteio de tema pendente, peças obrigatórias da C2, repertórios produtivos e alerta contra tangenciamento.
+- Marcação automática ou manual dos temas praticados, escolha do próximo tema e preenchimento rápido no envio pelo WhatsApp ou no registro de notas.
+- **Rotina semanal de redação**: escolha dos dia(s) da semana e horário para escrever, com lembretes e exportação `.ics`.
 - Registro de correções em degraus de **40 pontos** (`0` a `200` por competência), com meta semanal e meta de nota.
 - Destaque automático da **competência mais fraca** e gráfico de evolução frente à meta.
 - Checklist interativo de autocorreção (inclui critérios que zeram a prova), estratégia de **60 minutos**, banco de repertórios coringa e envio rápido da foto da redação pelo WhatsApp.
 
-### 8. Painel do professor (`professor.html`, `js/professor.js`)
+### 8. Horários de estudo, notificações e agenda `.ics` (`js/lembretes.js`)
+- Configuração de dias da semana e horário de estudo (além dos dia(s) e horário da redação), acessível pelo botão **🔔** no topo, pelo menu *Mais* no celular, pelo Painel e pela página de Redação.
+- **Notificações Web/PWA** com clique abrindo diretamente a rota correspondente via Service Worker (`notificationclick`), além de banner in-app no Painel.
+- Como o site é estático (sem servidor push), as notificações do navegador disparam com o app/aba aberto ou em segundo plano; para alerta garantido mesmo com o celular bloqueado/navegador fechado, há **exportação semanal em `.ics`** pronta para importar no Google Agenda ou Apple Calendário.
+
+### 9. Painel do professor (`professor.html`, `js/professor.js`)
 - Lê o link ou código compacto **v3** (`#c=...`) compartilhado pelo aluno via WhatsApp — **sem necessidade de servidor**.
 - **Carteira local de mentorados** (`promover_prof_v1`) com histórico de envios e indicador de dias sem envio.
 - **Diagnóstico automático com alertas**: ritmo abaixo da data do ENEM, erros vencidos acumulados (`>= 5`), alto volume concluído apenas *"por fora"*, causa dominante de erro e competência mais fraca na Redação.
 - Gráficos Chart.js e **exportação da carteira em CSV** (com BOM UTF-8, pronto para Excel/Planilhas).
 
-### 9. PWA, camada mobile e privacidade (`manifest.json`, `sw.js`, `js/mobile.js`, `css/mobile.css`)
+### 10. PWA, camada mobile e privacidade (`manifest.json`, `sw.js`, `js/mobile.js`, `css/mobile.css`)
 - **Instalável como app** no Android (Chrome) e iPhone (Safari), com aviso automático quando aberto em navegadores internos (WhatsApp/Instagram).
 - **Camada mobile dedicada** (`<= 760px`): barra de navegação inferior com contador de erros devidos, menu *"Mais"*, modais em formato *bottom sheet* (fecháveis por arraste para baixo), preservação da posição de rolagem e biblioteca otimizada para uso com o polegar.
 - **Tema claro/escuro** sincronizado entre o app do aluno e o painel do professor (`promover_tema`).
-- **Offline completo**: Service Worker `network-first` com fallback em cache; pré-cache do `CORE` (incluindo `css/mobile.css`, `js/mobile.js` e `js/vendor/chart.umd.min.js`) e cache dinâmico das missões e imagens conforme o acesso.
+- **Offline completo**: Service Worker `network-first` com fallback em cache; pré-cache do `CORE` (incluindo `css/mobile.css`, `js/mobile.js`, `js/vendor/chart.umd.min.js`, `js/temas-redacao.js` e `js/lembretes.js`) e cache dinâmico das missões e imagens conforme o acesso.
 - **Privacidade local-first**: todo progresso fica salvo apenas no navegador do dispositivo (`localStorage`), com **exportação e restauração de backup `.json`**.
 
 ---
@@ -133,6 +141,8 @@ Recursos integrados ao player:
 │   ├── vendor/
 │   │   └── chart.umd.min.js      # Chart.js 4.4.7 local (funcionamento offline)
 │   ├── ui.js                     # Shell, modal, zoom de imagem, Chart.js, questão e atalhos
+│   ├── temas-redacao.js          # Banco de 26 temas oficiais do ENEM (2014–2026)
+│   ├── lembretes.js              # Horários, notificações Web/PWA e exportação .ics
 │   ├── onboarding.js             # Questionário inicial (8 perguntas) e teste diagnóstico
 │   ├── painel.js                 # Início, Meu ciclo, Biblioteca, busca/filtros e formulários
 │   ├── missao.js                 # Player de 6 etapas e Caderno de erros
@@ -154,9 +164,9 @@ Recursos integrados ao player:
 ### Ordem de carregamento dos scripts (`index.html`)
 A ordem é importante para que cada camada estenda corretamente `window.APP`:
 1. `js/mapa.js` → `js/motor.js` → `js/vendor/chart.umd.min.js` (`defer`)
-2. `js/ui.js` → `js/onboarding.js` → `js/painel.js` → `js/missao.js` → `js/simulados.js`
+2. `js/ui.js` → `js/temas-redacao.js` → `js/lembretes.js` → `js/onboarding.js` → `js/painel.js` → `js/missao.js` → `js/simulados.js`
 3. `js/mobile.js` *(carrega **depois** de `painel.js` e `simulados.js`, e **antes** de `app.js`)*
-4. `js/app.js` *(inicializa o roteador e define `window.APP_OK = true`)*
+4. `js/app.js` *(inicializa o roteador, inicia `A.lembretes` e define `window.APP_OK = true`)*
 
 ### Chaves usadas no `localStorage`
 | Chave | Uso |
@@ -274,7 +284,8 @@ O script verifica automaticamente:
 2. **90 missões em sandbox VM** — presença e tamanho mínimo de `abertura.formulas`, `teoria` (`>= 3`), `dica` (`>= 4`), `resolvidos` (`>= 2`), `pegadinhas` (`>= 4`), `checagem` (`>= 4`), `praticar` (`>= 5`), alternativas/gabaritos e comentários, além de barrar textos residuais de figura adaptada.
 3. **Mídia e gráficos** — consistência de `x`/`y`/`series` em todos os `q.grafico` e existência em disco de todas as imagens (`q.imagem`, `t.imagem`, `t.imagens`).
 4. **Payload v3** — roundtrip completo de codificação/decodificação com carga cheia (**87 missões ativas**).
-5. **PWA e cache-bust** — igualdade do parâmetro `?v=` entre `index.html`, `professor.html` e `sw.js`, existência física de todos os arquivos listados em `CORE` e presença obrigatória de `css/mobile.css`, `js/mobile.js` e `js/vendor/chart.umd.min.js`.
+5. **PWA e cache-bust** — igualdade do parâmetro `?v=` entre `index.html`, `professor.html` e `sw.js`, existência física de todos os arquivos listados em `CORE` e presença obrigatória de `css/mobile.css`, `js/mobile.js`, `js/vendor/chart.umd.min.js`, `js/temas-redacao.js` e `js/lembretes.js`.
+6. **Banco de temas oficiais de redação (`js/temas-redacao.js`)** — ao menos 20 temas, IDs únicos, campos obrigatórios, `tipo` válido (`regular`, `ppl` ou `digital`), peças temáticas e repertórios sugeridos.
 
 Saída esperada na versão atual:
 
@@ -286,7 +297,8 @@ Saída esperada na versão atual:
   "totalPrat": 465,
   "totalGraf": 34,
   "totalImg": 44,
-  "versaoAssets": "20261228fix",
+  "totalTemasRedacao": 26,
+  "versaoAssets": "20261228rotina",
   "payloadV3_87Missoes_chars": 2284,
   "diasParaEnem": 314
 }

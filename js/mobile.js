@@ -80,11 +80,14 @@
   function abrirMais() {
     var amb = A.ambiente ? A.ambiente() : {};
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var resLemb = (A.lembretes && A.S) ? A.lembretes.resumoCurto(A.S) : null;
+    var descLemb = resLemb ? (resLemb.ativo ? 'Estudo: ' + resLemb.estudoTxt + ' · Redação: ' + resLemb.redacaoTxt : 'Defina horários e ative notificações') : 'Defina horários e lembretes';
     var box = A.modal('<div class="olho">Mais opções</div><h2>Outras seções</h2>' +
       opLink('#/simulados', '📊', 'Simulados', 'Registrar notas TRI e treinar retenção') +
-      opLink('#/redacao', '📝', 'Redação', 'Metas, notas C1 a C5 e checklist') +
+      opLink('#/redacao', '📝', 'Redação', 'Temas oficiais, metas, C1 a C5 e checklist') +
       opLink('#/enviar', '💬', 'Enviar ao professor', 'Progresso, plano e backup do seu progresso') +
       '<div class="m2-grupo">Ajustes</div>' +
+      op('lembretes', '🔔', 'Horários e notificações', descLemb) +
       op('tema', dark ? '☀️' : '🌙', dark ? 'Tema claro' : 'Tema escuro', 'Muda as cores do site neste aparelho') +
       (amb.standalone ? '' : op('instalar', '📲', 'Instalar no celular', 'Abre como aplicativo e protege seu progresso')) +
       opLink('#/perfil', '⚙️', 'Refazer questionário', 'Muda dias, blocos por dia e meta') +
@@ -95,6 +98,7 @@
       var b = e.target.closest('[data-x]'); if (!b) return;
       var x = b.getAttribute('data-x');
       if (x === 'fechar') return A.fecharModal();
+      if (x === 'lembretes') { A.fecharModal(); return A.lembretes && A.lembretes.abrirModal(); }
       if (x === 'tema') { A.alternarTema(); return A.fecharModal(); }
       if (x === 'instalar') { A.fecharModal(); return A.guiaInstalar(); }
     });

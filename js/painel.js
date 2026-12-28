@@ -103,18 +103,30 @@
     var redsOrd = (s.redacao && s.redacao.historico ? s.redacao.historico : []).slice().sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); });
     var ultRed = redsOrd.length ? redsOrd[redsOrd.length - 1] : null;
     var meta = E.metaNota(s);
-    var avisosHtml = A.avisoInApp();
+    var avisosHtml = A.avisoInApp() + (A.lembretes ? A.lembretes.bannerHoje(s) : '');
     if (ritmo && ritmo.atrasado) {
       avisosHtml += '<div class="alerta-item warn"><b>⚠ Ritmo de estudo:</b> no ritmo atual o conteúdo termina <b>' + ritmo.semanas + ' semana(s) após</b> a data estimada do ENEM (' + E.br(ritmo.dataEnem) + '). Considere +1 bloco/dia em <a href="#/perfil"><b>Refazer questionário</b></a> ou priorize assuntos Base TRI.</div>';
     }
     if (E.precisaBackup(s)) {
       avisosHtml += '<div class="alerta-item"><b>💾 Lembrete de segurança:</b> faz tempo desde o seu último backup. <a href="#/enviar"><b>Salve um backup (.json)</b></a> para não perder seu progresso.</div>';
     }
+    var lembResumo = A.lembretes ? A.lembretes.resumoCurto(s) : null;
+    var lembHtml = lembResumo ? (
+      '<div class="lemb-resumo">' +
+      '<div class="lemb-resumo-txt">' +
+      '<span>⏰ Estudo: <b>' + A.esc(lembResumo.estudoTxt) + '</b></span>' +
+      '<span>📝 Redação: <b>' + A.esc(lembResumo.redacaoTxt) + '</b></span>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+      '<span class="tag ' + (lembResumo.ativo ? 'ok' : '') + '">' + (lembResumo.ativo ? '🔔 Ativo' : '🔕 Desativado') + '</span>' +
+      '<button type="button" class="btn peq sec2" data-a="lembretes">🔔 Configurar horários</button>' +
+      '</div></div>'
+    ) : '';
     var cardRitmo = '<div class="grid g2 sec">' +
       '<div class="card"><h3>Constância desta semana</h3><p class="mute" style="font-size:.82rem;margin-top:-6px">' + constancia.feitosSemana + ' de ' + (s.perfil.dias || 5) + ' dias da meta semanal' + (constancia.sequencia >= 2 ? ' · 🔥 ' + constancia.sequencia + ' dias seguidos' : '') + '</p>' +
       '<div class="semana-bar">' + constancia.dias.map(function (d) {
         return '<div class="dia-dot' + (d.ok ? ' ok' : '') + (d.hoje ? ' hoje' : '') + '" title="' + E.br(d.iso) + '"><span>' + d.nome + '</span><span>' + (d.ok ? '✓' : '·') + '</span></div>';
-      }).join('') + '</div></div>' +
+      }).join('') + '</div>' + lembHtml + '</div>' +
       '<div class="card"><h3>Rumo à meta ' + meta + '+</h3>' +
       '<p style="margin:6px 0"><b>Último simulado:</b> ' + (ultSim ? ultSim.media + ' pts (' + (ultSim.media >= meta ? 'meta batida! 🎯' : 'faltam ' + (meta - ultSim.media) + ' pts') + ')' : '<span class="mute">nenhum registrado</span>') + '<br>' +
       '<b>Última redação:</b> ' + (ultRed ? ultRed.total + ' / 1000 (' + E.br(ultRed.data) + ')' : '<span class="mute">nenhuma corrigida ainda</span>') + '</p>' +
@@ -130,6 +142,7 @@
       '<div class="grid g2 sec"><div class="card"><h3>Progresso por área</h3><p class="mute" style="font-size:.82rem;margin-top:-6px">assuntos concluídos · acertos na 1ª tentativa (só onde você fez as questões)</p>' + areas + '</div>' +
       '<div class="card"><h3>Mantenha o professor por dentro</h3><p class="mute">Mande o seu plano quando montar ou mudar o ciclo, e o progresso quando terminar uma volta.</p><div class="acoes"><a class="btn zap" href="#/enviar/progresso">💬 Enviar progresso</a><a class="btn sec2" href="#/enviar/plano">Enviar plano</a>' + (!A.ambiente().standalone ? '<button type="button" class="btn sec2" data-a="instalar">📲 Instalar no celular</button>' : '') + '</div></div></div>', '');
     A.app().onclick = function (e) {
+      var lm = e.target.closest('[data-a=lembretes]'); if (lm) return A.lembretes && A.lembretes.abrirModal(A.views.painel);
       var inst = e.target.closest('[data-a=instalar]'); if (inst) return A.guiaInstalar();
       var b = e.target.closest('[data-a=externo]'); if (!b) return;
       A.estudeiFora(b.getAttribute('data-id'), A.views.painel);

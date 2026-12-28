@@ -82,8 +82,11 @@
     var nav = it.map(function (x) { return '<a href="#/' + x[0] + '" class="' + (ativo === x[0] ? 'on' : '') + '">' + x[2] + ' <span class="txt">' + x[1] + '</span></a>'; }).join('');
     nav += '<a href="#/enviar" class="zap">💬 <span class="txt">Enviar</span></a>';
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var lembOn = !!(A.S && A.S.rotina && A.S.rotina.ativo && A.lembretes && A.lembretes.statusPermissao() === 'granted');
+    nav += '<button type="button" class="tema-btn lemb-btn' + (lembOn ? ' on' : '') + '" id="btnLembretes" aria-label="Horários e notificações" title="' + (lembOn ? 'Lembretes ativos · Clique para editar horários' : 'Horários de estudo, redação e notificações') + '">🔔</button>';
     nav += '<button type="button" class="tema-btn" id="btnTema" aria-label="Alternar tema" title="' + (dark ? 'Mudar para tema claro' : 'Mudar para tema escuro') + '">' + (dark ? '☀️' : '🌙') + '</button>';
     A.app().innerHTML = '<header class="topo"><div class="wrap"><a class="marca" href="#/"><small>Mentoria Educacional</small><b><em>Promover</em> ENEM</b></a><nav class="nav">' + nav + '</nav></div></header><main class="wrap">' + html + '<p class="rodape">Mentoria Educacional Promover · ENEM ' + M.enem.ano + ' · Seu progresso fica salvo só neste aparelho.</p></main>';
+    var btL = document.getElementById('btnLembretes'); if (btL) btL.onclick = function () { if (A.lembretes) A.lembretes.abrirModal(); };
     var bt = document.getElementById('btnTema'); if (bt) bt.onclick = A.alternarTema;
     A.topo();
   };

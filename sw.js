@@ -1,5 +1,5 @@
 /* Service Worker leve (network-first com fallback em cache) para uso offline e instalação PWA */
-var CACHE = 'promover-enem-20261228fix';
+var CACHE = 'promover-enem-20261228rotina';
 var CORE = [
   './',
   './index.html',
@@ -9,19 +9,21 @@ var CORE = [
   './img/icon-192.png',
   './img/icon-512.png',
   './img/apple-touch-icon.png',
-  './css/style.css?v=20261228fix',
-  './css/mobile.css?v=20261228fix',
-  './js/mapa.js?v=20261228fix',
-  './js/motor.js?v=20261228fix',
-  './js/vendor/chart.umd.min.js?v=20261228fix',
-  './js/ui.js?v=20261228fix',
-  './js/onboarding.js?v=20261228fix',
-  './js/painel.js?v=20261228fix',
-  './js/missao.js?v=20261228fix',
-  './js/simulados.js?v=20261228fix',
-  './js/mobile.js?v=20261228fix',
-  './js/app.js?v=20261228fix',
-  './js/professor.js?v=20261228fix'
+  './css/style.css?v=20261228rotina',
+  './css/mobile.css?v=20261228rotina',
+  './js/mapa.js?v=20261228rotina',
+  './js/motor.js?v=20261228rotina',
+  './js/vendor/chart.umd.min.js?v=20261228rotina',
+  './js/ui.js?v=20261228rotina',
+  './js/temas-redacao.js?v=20261228rotina',
+  './js/lembretes.js?v=20261228rotina',
+  './js/onboarding.js?v=20261228rotina',
+  './js/painel.js?v=20261228rotina',
+  './js/missao.js?v=20261228rotina',
+  './js/simulados.js?v=20261228rotina',
+  './js/mobile.js?v=20261228rotina',
+  './js/app.js?v=20261228rotina',
+  './js/professor.js?v=20261228rotina'
 ];
 
 self.addEventListener('install', function (ev) {
@@ -51,6 +53,29 @@ self.addEventListener('fetch', function (ev) {
       return res;
     }).catch(function () {
       return caches.match(ev.request);
+    })
+  );
+});
+
+self.addEventListener('notificationclick', function (ev) {
+  ev.notification.close();
+  var target = (ev.notification.data && ev.notification.data.url) || './index.html#/';
+  var targetUrl = new URL(target, self.location.href).href;
+  ev.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (lista) {
+      for (var i = 0; i < lista.length; i++) {
+        var client = lista[i];
+        try {
+          if (new URL(client.url).origin === self.location.origin && 'focus' in client) {
+            return client.focus().then(function () {
+              if (client.url !== targetUrl && 'navigate' in client) {
+                return client.navigate(targetUrl).catch(function () {});
+              }
+            });
+          }
+        } catch (e) {}
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
     })
   );
 });

@@ -29,12 +29,43 @@
     s.erros = s.erros || {};
     s.envios = s.envios || {};
     if (s.perfil && !s.perfil.metaNota) s.perfil.metaNota = 780;
-    s.redacao = Object.assign({ enviadas: 0, metaSemanal: 1, metaNota: 920, historico: [] }, s.redacao || {});
+    s.redacao = Object.assign({ enviadas: 0, metaSemanal: 1, metaNota: 920, historico: [], temasFeitos: [], temaEscolhido: null }, s.redacao || {});
     if (!Array.isArray(s.redacao.historico)) s.redacao.historico = [];
+    if (!Array.isArray(s.redacao.temasFeitos)) s.redacao.temasFeitos = [];
+    if (s.redacao.temaEscolhido === undefined) s.redacao.temaEscolhido = null;
     if (!Array.isArray(s.simulados)) s.simulados = [];
     if (!Array.isArray(s.diasEstudo)) s.diasEstudo = [];
     if (s.ultimoBackup === undefined) s.ultimoBackup = null;
     s.motivos = Object.assign({ conteudo: 0, interpretacao: 0, desatencao: 0, tempo: 0 }, s.motivos || {});
+    var rotIn = (s.rotina && typeof s.rotina === 'object') ? s.rotina : {};
+    var normHora = function (v, def) {
+      var str = String(v || '');
+      if (!/^\d{2}:\d{2}$/.test(str)) return def;
+      var hh = +str.slice(0, 2), mm = +str.slice(3, 5);
+      return (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) ? str : def;
+    };
+    var normDias = function (arr, def) {
+      if (!Array.isArray(arr)) return def.slice();
+      var out = [];
+      arr.forEach(function (d) {
+        if (d === '' || d == null) return;
+        var n = Math.round(Number(d));
+        if (isFinite(n) && n >= 0 && n <= 6 && out.indexOf(n) < 0) out.push(n);
+      });
+      return out;
+    };
+    var redDiasPadrao = rotIn.redacaoDia != null ? [rotIn.redacaoDia] : [0];
+    s.rotina = {
+      ativo: !!rotIn.ativo,
+      estudoAtivo: rotIn.estudoAtivo !== false,
+      estudoHora: normHora(rotIn.estudoHora, '19:00'),
+      estudoDias: normDias(rotIn.estudoDias, [1, 2, 3, 4, 5]),
+      redacaoAtiva: rotIn.redacaoAtiva !== false,
+      redacaoDias: normDias(rotIn.redacaoDias, redDiasPadrao),
+      redacaoHora: normHora(rotIn.redacaoHora, '15:00'),
+      ultimoEstudo: /^\d{4}-\d{2}-\d{2}$/.test(String(rotIn.ultimoEstudo || '')) ? String(rotIn.ultimoEstudo) : '',
+      ultimaRedacao: /^\d{4}-\d{2}-\d{2}$/.test(String(rotIn.ultimaRedacao || '')) ? String(rotIn.ultimaRedacao) : ''
+    };
     s.versaoSchema = 2;
     return s;
   };
@@ -640,7 +671,7 @@
         return {
           id: 'p-red-' + i,
           data: isoDate(x[0]),
-          tema: String(x[1] || '').slice(0, 60),
+          tema: String(x[1] || '').slice(0, 120),
           total: Math.max(0, Math.min(1000, Math.round(num(x[2], 0)))),
           c1: Math.max(0, Math.min(200, Math.round(num(x[3], 0)))),
           c2: Math.max(0, Math.min(200, Math.round(num(x[4], 0)))),

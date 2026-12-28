@@ -54,9 +54,49 @@
     return pior;
   }
 
+  var filtroTema = 'todos';
+  var eixoTema = 'todos';
+  var buscaTema = '';
+  var mostrarTodosTemas = false;
+  var ACENTOS = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
+  function normTxt(t) { return String(t || '').normalize('NFD').replace(ACENTOS, '').toLowerCase(); }
+  function listaTemas() { return Array.isArray(window.TEMAS_REDACAO) ? window.TEMAS_REDACAO : []; }
+  function temaPorId(id) {
+    var ls = listaTemas();
+    for (var i = 0; i < ls.length; i++) if (ls[i].id === id) return ls[i];
+    return null;
+  }
+  function marcarTemaFeitoAuto(s, textoTema) {
+    if (!s || !s.redacao) return;
+    s.redacao.temasFeitos = Array.isArray(s.redacao.temasFeitos) ? s.redacao.temasFeitos : [];
+    var norm = normTxt(textoTema).trim();
+    var match = null;
+    if (norm) {
+      var ls = listaTemas();
+      for (var i = 0; i < ls.length; i++) {
+        if (normTxt(ls[i].titulo) === norm) { match = ls[i]; break; }
+      }
+    }
+    if (!match && s.redacao.temaEscolhido) {
+      var escT = temaPorId(s.redacao.temaEscolhido);
+      if (escT && (!norm || norm.indexOf(normTxt(escT.titulo).slice(0, 24)) >= 0)) match = escT;
+    }
+    if (match && s.redacao.temasFeitos.indexOf(match.id) < 0) {
+      s.redacao.temasFeitos.push(match.id);
+    }
+  }
+
   A.views.redacao = function () {
     if (redChart) { try { redChart.destroy(); } catch (e) {} redChart = null; }
     var s = A.S, m = E.materia('red');
+    s.redacao.temasFeitos = Array.isArray(s.redacao.temasFeitos) ? s.redacao.temasFeitos : [];
+    var temas = listaTemas();
+    var rot = s.rotina || { ativo: false, redacaoAtiva: true, redacaoDias: [0], redacaoHora: '15:00' };
+    var diasRed = Array.isArray(rot.redacaoDias) ? rot.redacaoDias.slice() : [0];
+    var nomesDias = (A.lembretes && A.lembretes.DIAS_CURTOS) || ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    var permNotif = A.lembretes ? A.lembretes.statusPermissao() : 'unsupported';
+    var notifOn = !!(rot.ativo && permNotif === 'granted');
+
     var hist = (s.redacao.historico || []).slice().sort(function (a, b) {
       return (a.data || '').localeCompare(b.data || '') || String(a.id || '').localeCompare(String(b.id || ''));
     });
@@ -86,11 +126,105 @@
         : '<p class="mute" style="margin:0">Registre abaixo suas redações corrigidas (C1 a C5) para o site destacar automaticamente qual competência mais puxa sua nota para baixo.</p>') +
       '</div></div></div>';
 
+    var agendaCard = '<div class="card sec"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">' +
+      '<div><div class="olho">Rotina semanal de Redação</div><h3 style="margin-bottom:2px">Dia(s) e horário para escrever</h3></div>' +
+      '<span class="tag ' + (notifOn && rot.redacaoAtiva ? 'ok' : '') + '" id="redNotifTag">' + (notifOn && rot.redacaoAtiva ? '🔔 Notificação ativa' : (rot.redacaoAtiva ? '⏰ Lembrete configurado' : '🔕 Lembrete pausado')) + '</span></div>' +
+      '<div class="red-ag-grid" style="margin-top:10px">' +
+      '<div><small class="mute" style="font-weight:700">Escolha o(s) dia(s) da semana</small>' +
+      '<div class="dias-sem">' + nomesDias.map(function (nome, idx) {
+        var on = diasRed.indexOf(idx) >= 0;
+        return '<button type="button" class="dia-chip' + (on ? ' on' : '') + '" data-red-dia="' + idx + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + nome + '</button>';
+      }).join('') + '</div></div>' +
+      '<label style="font-size:.78rem;font-weight:800;color:var(--tinta2)">Horário<input class="campo" type="time" id="redHoraIn" value="' + A.esc(rot.redacaoHora || '15:00') + '" style="margin-top:4px"></label>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px">' +
+      '<label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:.88rem;cursor:pointer"><input type="checkbox" id="redAtivaChk"' + (rot.redacaoAtiva !== false ? ' checked' : '') + ' style="width:18px;height:18px;accent-color:var(--red)"> Lembrar nos dias escolhidos</label>' +
+      '<div class="acoes" style="margin-top:0"><button type="button" class="btn peq" data-abrir-lembretes>🔔 ' + (notifOn ? 'Configurar notificações' : 'Ativar notificações') + '</button><button type="button" class="btn peq sec2" data-baixar-ics>📅 Exportar .ics</button></div>' +
+      '</div></div>';
+
+    var temaEsc = s.redacao.temaEscolhido ? temaPorId(s.redacao.temaEscolhido) : null;
+    var destaqueHtml = temaEsc ? (
+      '<div class="tema-destaque" id="temaDestaqueBox">' +
+      '<div><div class="olho" style="margin-bottom:2px">⭐ Próximo tema escolhido</div>' +
+      '<b>' + A.esc(temaEsc.titulo) + '</b><br>' +
+      '<span class="tag inc" style="margin-top:6px">ENEM ' + A.esc(temaEsc.ano) + ' · ' + A.esc(temaEsc.edicao) + '</span> ' +
+      '<span class="tag">' + A.esc(temaEsc.eixo) + '</span></div>' +
+      '<div class="acoes" style="margin-top:0">' +
+      '<button type="button" class="btn peq sec2" data-tema-ver="' + A.esc(temaEsc.id) + '">Ver proposta</button>' +
+      '<button type="button" class="btn peq" data-tema-usar="' + A.esc(temaEsc.id) + '">Usar no envio/nota</button>' +
+      '</div></div>'
+    ) : '';
+
+    var filtrosEd = [
+      ['todos', 'Todos'],
+      ['pendentes', 'Pendentes'],
+      ['feitos', 'Feitos'],
+      ['regular', 'ENEM Regular'],
+      ['ppl', 'PPL / Reaplicação'],
+      ['digital', 'Digital']
+    ];
+    var eixos = ['todos', 'Saúde', 'Sociedade', 'Cultura', 'Cidadania', 'Educação', 'Tecnologia'];
+    var feitosQtd = temas.filter(function (t) { return s.redacao.temasFeitos.indexOf(t.id) >= 0; }).length;
+
+    function renderTemas() {
+      var q = normTxt(buscaTema.trim());
+      var filtrados = temas.filter(function (t) {
+        var feito = s.redacao.temasFeitos.indexOf(t.id) >= 0;
+        if (filtroTema === 'pendentes' && feito) return false;
+        if (filtroTema === 'feitos' && !feito) return false;
+        if ((filtroTema === 'regular' || filtroTema === 'ppl' || filtroTema === 'digital') && t.tipo !== filtroTema) return false;
+        if (eixoTema !== 'todos' && t.eixo !== eixoTema) return false;
+        if (q) {
+          var alvo = normTxt(t.titulo + ' ' + t.ano + ' ' + t.edicao + ' ' + t.eixo + ' ' + (t.pecas || []).join(' '));
+          if (alvo.indexOf(q) < 0) return false;
+        }
+        return true;
+      });
+      if (!filtrados.length) return '<p class="mute" style="margin-top:12px">Nenhum tema encontrado com esse filtro ou busca.</p>';
+      var limitar = !q && !mostrarTodosTemas && filtrados.length > 6;
+      var exibidos = limitar ? filtrados.slice(0, 6) : filtrados;
+      var cards = exibidos.map(function (t) {
+        var feito = s.redacao.temasFeitos.indexOf(t.id) >= 0;
+        var sel = s.redacao.temaEscolhido === t.id;
+        return '<article class="tema-card' + (feito ? ' feito' : '') + (sel ? ' sel' : '') + '">' +
+          '<div class="tema-topo">' +
+          '<span class="tag ' + (t.tipo === 'regular' ? 'inc' : (t.tipo === 'digital' ? 'nucleo' : 'elite')) + '">ENEM ' + A.esc(t.ano) + ' · ' + A.esc(t.edicao) + '</span>' +
+          '<span class="tag">' + A.esc(t.eixo) + '</span>' +
+          (feito ? '<span class="tag ok">✓ feito</span>' : '') +
+          '</div>' +
+          '<div class="tema-titulo">' + A.esc(t.titulo) + '</div>' +
+          '<div class="tema-acoes">' +
+          '<button type="button" class="btn peq sec2" data-tema-ver="' + A.esc(t.id) + '">Ver proposta</button>' +
+          '<button type="button" class="btn peq" data-tema-usar="' + A.esc(t.id) + '">Usar tema</button>' +
+          '<button type="button" class="btn peq ' + (feito ? '' : 'sec2') + '" data-tema-feito="' + A.esc(t.id) + '" title="' + (feito ? 'Desmarcar como feito' : 'Marcar como feito') + '">' + (feito ? '✓ Feito' : '✓') + '</button>' +
+          '</div></article>';
+      }).join('');
+      var btMais = limitar ? '<div class="acoes" style="justify-content:center;margin-top:14px"><button type="button" class="btn sec2" data-tema-todos>Mostrar todos os ' + filtrados.length + ' temas</button></div>' :
+        (mostrarTodosTemas && !q && filtrados.length > 6 ? '<div class="acoes" style="justify-content:center;margin-top:14px"><button type="button" class="btn peq sec2" data-tema-menos>Mostrar menos</button></div>' : '');
+      return '<div class="tema-grid">' + cards + '</div>' + btMais;
+    }
+
+    var bancoTemasCard = temas.length ? (
+      '<div class="card sec"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">' +
+      '<div><div class="olho">Banco oficial · Regular, PPL/Reaplicação e Digital</div><h2 style="margin-bottom:2px">Temas oficiais de provas do ENEM (' + temas.length + ' propostas)</h2>' +
+      '<p class="mute" style="margin:2px 0 0;font-size:.86rem"><b id="contTemasFeitos">' + feitosQtd + ' de ' + temas.length + '</b> praticados · Escolha um tema para ver as peças da C2, repertórios e usar no envio ou registro.</p></div>' +
+      '<button type="button" class="btn peq" data-tema-sortear>🎲 Sortear tema pendente</button></div>' +
+      destaqueHtml +
+      '<div class="busca-bib"><input class="campo" id="buscaTema" type="search" value="' + A.esc(buscaTema) + '" placeholder="🔎 Buscar tema por palavra, ano ou eixo (ex.: SUS, 2023, racismo, cinema)…"></div>' +
+      '<div class="filtros" id="filtrosEdTema">' + filtrosEd.map(function (f) {
+        return '<button type="button" class="filtro-btn' + (filtroTema === f[0] ? ' on' : '') + '" data-tema-filtro="' + f[0] + '">' + f[1] + '</button>';
+      }).join('') + '</div>' +
+      '<div class="filtros" id="filtrosEixoTema" style="margin-top:6px">' + eixos.map(function (ex) {
+        return '<button type="button" class="filtro-btn' + (eixoTema === ex ? ' on' : '') + '" data-tema-eixo="' + ex + '">' + (ex === 'todos' ? 'Todos os eixos' : ex) + '</button>';
+      }).join('') + '</div>' +
+      '<div id="listaTemasRed">' + renderTemas() + '</div></div>'
+    ) : '';
+
     var regCard = '<div class="grid g2 sec">' +
       '<div class="card"><div class="olho">Notas corrigidas</div><h3>Registrar correção (C1 a C5)</h3>' +
       '<form id="redForm">' +
       '<div class="sim-grid">' +
-      '<label style="grid-column:span 2">Tema<input class="campo" id="rTema" required maxlength="60" placeholder="Ex.: Invisibilidade do trabalho de cuidado"></label>' +
+      '<label style="grid-column:span 2">Tema<input class="campo" id="rTema" required maxlength="120" value="' + A.esc(temaEsc ? temaEsc.titulo : '') + '" placeholder="Ex.: Invisibilidade do trabalho de cuidado"></label>' +
       '<label>Data<input class="campo" id="rData" type="date" value="' + E.hoje() + '" required></label>' +
       '<label>Tempo (min)<input class="campo" id="rTempo" type="number" min="0" max="240" placeholder="60"></label>' +
       '</div>' +
@@ -120,9 +254,11 @@
 
     A.shell('<div class="sec"><div class="olho">Redação</div><h1>Cinco notas que somam <span class="marca-texto">1.000 pontos</span></h1><p class="mute">Cada competência vale até 200 pontos e é corrigida em degraus de 40. A ordem de estudo começa pela C2 (tema), porque fugir do tema zera a prova inteira.</p></div>' +
       metasCard +
-      '<div class="grid g2"><div class="card"><h3>Competências</h3>' + comps + '<p class="mute" style="font-size:.84rem;margin-top:12px">Distribuição possível em 30 linhas: introdução 5 · desenvolvimento 1: 9 · desenvolvimento 2: 9 · conclusão 7.</p></div>' +
+      agendaCard +
+      bancoTemasCard +
+      '<div class="grid g2" id="blocoEnvioRed"><div class="card"><h3>Competências</h3>' + comps + '<p class="mute" style="font-size:.84rem;margin-top:12px">Distribuição possível em 30 linhas: introdução 5 · desenvolvimento 1: 9 · desenvolvimento 2: 9 · conclusão 7.</p></div>' +
       '<div class="card" style="--c:' + E.area('red').cor + '"><h3>Enviar uma redação completa</h3><p>Escreva no papel, como na prova. Depois tire uma foto bem iluminada e mande para o professor corrigir.</p>' +
-      '<label class="olho" for="tema">Tema da redação</label><input class="campo" id="tema" placeholder="Ex.: Desafios para a valorização da herança africana no Brasil" style="margin:6px 0 12px">' +
+      '<label class="olho" for="tema">Tema da redação</label><input class="campo" id="tema" maxlength="120" value="' + A.esc(temaEsc ? temaEsc.titulo : '') + '" placeholder="Ex.: Desafios para a valorização da herança africana no Brasil" style="margin:6px 0 12px">' +
       '<button class="btn zap full" id="envRed">💬 Abrir o WhatsApp do professor</button><p class="mute" style="font-size:.82rem;margin-top:8px">O WhatsApp abre com a mensagem pronta. Anexe a foto da redação antes de enviar.</p>' +
       (s.redacao.enviadas ? '<p><span class="tag ok">' + s.redacao.enviadas + ' redação(ões) enviada(s)</span></p>' : '') + '</div></div>' +
       regCard + histTabela +
@@ -134,6 +270,66 @@
       '<div class="card"><div class="olho">Banco de repertório</div><h2>Referências que servem a vários temas</h2><p class="mute" style="font-size:.86rem">Use só o que você entende: explique a referência e ligue ao tema. Não invente dado nem citação.</p>' +
       REPERT.map(function (r) { return '<div class="assunto"><span class="t">' + r[0] + '<br><span class="mute" style="font-weight:600;font-size:.84rem">' + r[1] + '</span></span></div>'; }).join('') + '</div></div>', 'redacao');
 
+    function atualizarListaTemas() {
+      var box = document.getElementById('listaTemasRed');
+      if (box) box.innerHTML = renderTemas();
+      var ct = document.getElementById('contTemasFeitos');
+      if (ct) ct.textContent = temas.filter(function (t) { return s.redacao.temasFeitos.indexOf(t.id) >= 0; }).length + ' de ' + temas.length;
+    }
+
+    function usarTema(id) {
+      var t = temaPorId(id); if (!t) return;
+      s.redacao.temaEscolhido = t.id;
+      A.salvar();
+      var inpEnv = document.getElementById('tema');
+      var inpReg = document.getElementById('rTema');
+      if (inpEnv) inpEnv.value = t.titulo;
+      if (inpReg) inpReg.value = t.titulo;
+      A.toast('✓ Tema aplicado: ENEM ' + t.ano + ' (' + t.edicao + ')');
+      A.views.redacao();
+      var alvo = document.getElementById('blocoEnvioRed');
+      if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function abrirModalProposta(id) {
+      var t = temaPorId(id); if (!t) return;
+      var feito = s.redacao.temasFeitos.indexOf(t.id) >= 0;
+      var escSel = s.redacao.temaEscolhido === t.id;
+      var pecasHtml = (t.pecas || []).map(function (p) { return '<span class="tema-peca">' + A.esc(p) + '</span>'; }).join('');
+      var repHtml = (t.repertorios || []).map(function (r) { return '<li>' + A.esc(r) + '</li>'; }).join('');
+      var box = A.modal(
+        '<div class="olho">ENEM ' + A.esc(t.ano) + ' · ' + A.esc(t.edicao) + ' · ' + A.esc(t.eixo) + '</div>' +
+        '<h2>' + A.esc(t.titulo) + '</h2>' +
+        '<p>' + A.esc(t.recorte) + '</p>' +
+        '<div style="margin-top:12px"><div class="olho">Peças obrigatórias do tema (C2)</div><div class="tema-pecas">' + pecasHtml + '</div></div>' +
+        '<div style="margin-top:14px"><div class="olho">Repertórios produtivos sugeridos</div><ul style="padding-left:20px;margin:6px 0 0">' + repHtml + '</ul></div>' +
+        '<div class="alerta" style="margin-top:14px"><b>Cuidado para não tangenciar (C2):</b> ' + A.esc(t.alertaC2) + '</div>' +
+        '<div class="acoes">' +
+        '<button type="button" class="btn peq" id="tmUsar">✍️ Usar tema agora</button>' +
+        '<button type="button" class="btn peq sec2" id="tmEsc">' + (escSel ? '⭐ Já é seu próximo tema' : '⭐ Escolher como próximo') + '</button>' +
+        '<button type="button" class="btn peq sec2" id="tmFeito">' + (feito ? '↺ Desmarcar feito' : '✓ Marcar como feito') + '</button>' +
+        '</div>' +
+        '<div class="acoes"><button type="button" class="linkbtn" id="tmFechar">Fechar</button></div>'
+      );
+      box.querySelector('#tmFechar').onclick = A.fecharModal;
+      box.querySelector('#tmUsar').onclick = function () { A.fecharModal(); usarTema(t.id); };
+      box.querySelector('#tmEsc').onclick = function () {
+        s.redacao.temaEscolhido = t.id;
+        A.salvar();
+        A.fecharModal();
+        A.toast('⭐ Tema salvo como próximo treino!');
+        A.views.redacao();
+      };
+      box.querySelector('#tmFeito').onclick = function () {
+        var pos = s.redacao.temasFeitos.indexOf(t.id);
+        if (pos >= 0) s.redacao.temasFeitos.splice(pos, 1); else s.redacao.temasFeitos.push(t.id);
+        A.salvar();
+        A.fecharModal();
+        atualizarListaTemas();
+        A.toast(pos >= 0 ? 'Tema desmarcado' : '✓ Tema marcado como feito!');
+      };
+    }
+
     // metas
     document.getElementById('metaSemRed').addEventListener('change', function (e) {
       s.redacao.metaSemanal = +e.target.value; A.salvar(); A.toast('Meta semanal atualizada');
@@ -142,6 +338,41 @@
       s.redacao.metaNota = +e.target.value; A.salvar(); A.toast('Meta de nota atualizada');
       if (hist.length) desenharGraficoRedacao(hist, s.redacao.metaNota);
     });
+
+    // agendamento inline de redação
+    var inpHoraRed = document.getElementById('redHoraIn');
+    if (inpHoraRed) {
+      inpHoraRed.addEventListener('change', function (e) {
+        var val = e.target.value;
+        if (A.lembretes && A.lembretes.parseMin(val) == null) return;
+        s.rotina.redacaoHora = val;
+        A.salvar();
+        A.toast('✓ Horário da redação salvo (' + val + ')');
+      });
+    }
+    var chkRedAtiva = document.getElementById('redAtivaChk');
+    if (chkRedAtiva) {
+      chkRedAtiva.addEventListener('change', function (e) {
+        s.rotina.redacaoAtiva = !!e.target.checked;
+        A.salvar();
+        A.toast(s.rotina.redacaoAtiva ? 'Lembrete da redação ativado' : 'Lembrete da redação pausado');
+        var tg = document.getElementById('redNotifTag');
+        if (tg) {
+          var onNow = !!(s.rotina.ativo && permNotif === 'granted' && s.rotina.redacaoAtiva);
+          tg.className = 'tag ' + (onNow ? 'ok' : '');
+          tg.textContent = onNow ? '🔔 Notificação ativa' : (s.rotina.redacaoAtiva ? '⏰ Lembrete configurado' : '🔕 Lembrete pausado');
+        }
+      });
+    }
+
+    // busca do banco de temas
+    var inpBuscaTema = document.getElementById('buscaTema');
+    if (inpBuscaTema) {
+      inpBuscaTema.addEventListener('input', function () {
+        buscaTema = inpBuscaTema.value;
+        atualizarListaTemas();
+      });
+    }
 
     // preview total C1..C5
     function atuTotal() {
@@ -166,18 +397,78 @@
       };
       reg.total = reg.c1 + reg.c2 + reg.c3 + reg.c4 + reg.c5;
       s.redacao.historico.push(reg);
+      marcarTemaFeitoAuto(s, reg.tema);
       E.marcarFeito(s, 'red-livre'); E.registrarEstudo(s); E.garantirVolta(s);
       A.salvar();
       A.toast('✓ Nota de redação salva (' + reg.total + ' pts)');
       A.views.redacao();
     });
 
+    // delegação única de cliques da tela de Redação
     A.app().onclick = function (e) {
       var d = e.target.closest('[data-delred]');
-      if (!d) return;
-      var id = d.getAttribute('data-delred');
-      s.redacao.historico = s.redacao.historico.filter(function (x) { return x.id !== id; });
-      A.salvar(); A.toast('Correção removida'); A.views.redacao();
+      if (d) {
+        var id = d.getAttribute('data-delred');
+        s.redacao.historico = s.redacao.historico.filter(function (x) { return x.id !== id; });
+        A.salvar(); A.toast('Correção removida'); return A.views.redacao();
+      }
+      var btDia = e.target.closest('[data-red-dia]');
+      if (btDia) {
+        var dia = +btDia.getAttribute('data-red-dia');
+        var arr = Array.isArray(s.rotina.redacaoDias) ? s.rotina.redacaoDias : [];
+        var pos = arr.indexOf(dia);
+        if (pos >= 0) arr.splice(pos, 1); else arr.push(dia);
+        arr.sort(function (a, b) { return a - b; });
+        s.rotina.redacaoDias = arr;
+        A.salvar();
+        var on = arr.indexOf(dia) >= 0;
+        btDia.classList.toggle('on', on);
+        btDia.setAttribute('aria-pressed', on ? 'true' : 'false');
+        return A.toast(arr.length ? 'Dia(s) da redação: ' + A.lembretes.formatarDias(arr) : 'Selecione ao menos um dia para a redação');
+      }
+      if (e.target.closest('[data-abrir-lembretes]')) {
+        return A.lembretes && A.lembretes.abrirModal(A.views.redacao);
+      }
+      if (e.target.closest('[data-baixar-ics]')) {
+        return A.lembretes && A.lembretes.baixarICS(s);
+      }
+      var btSort = e.target.closest('[data-tema-sortear]');
+      if (btSort) {
+        var pend = temas.filter(function (t) { return s.redacao.temasFeitos.indexOf(t.id) < 0; });
+        var pool = pend.length ? pend : temas;
+        if (!pool.length) return;
+        var pick = pool[Math.floor(Math.random() * pool.length)];
+        s.redacao.temaEscolhido = pick.id;
+        A.salvar();
+        return abrirModalProposta(pick.id);
+      }
+      var btFiltro = e.target.closest('[data-tema-filtro]');
+      if (btFiltro) {
+        filtroTema = btFiltro.getAttribute('data-tema-filtro');
+        Array.prototype.forEach.call(document.querySelectorAll('#filtrosEdTema [data-tema-filtro]'), function (x) { x.classList.toggle('on', x === btFiltro); });
+        return atualizarListaTemas();
+      }
+      var btEixo = e.target.closest('[data-tema-eixo]');
+      if (btEixo) {
+        eixoTema = btEixo.getAttribute('data-tema-eixo');
+        Array.prototype.forEach.call(document.querySelectorAll('#filtrosEixoTema [data-tema-eixo]'), function (x) { x.classList.toggle('on', x === btEixo); });
+        return atualizarListaTemas();
+      }
+      if (e.target.closest('[data-tema-todos]')) { mostrarTodosTemas = true; return atualizarListaTemas(); }
+      if (e.target.closest('[data-tema-menos]')) { mostrarTodosTemas = false; return atualizarListaTemas(); }
+      var btVer = e.target.closest('[data-tema-ver]');
+      if (btVer) return abrirModalProposta(btVer.getAttribute('data-tema-ver'));
+      var btUsar = e.target.closest('[data-tema-usar]');
+      if (btUsar) return usarTema(btUsar.getAttribute('data-tema-usar'));
+      var btFeito = e.target.closest('[data-tema-feito]');
+      if (btFeito) {
+        var tid = btFeito.getAttribute('data-tema-feito');
+        var idxF = s.redacao.temasFeitos.indexOf(tid);
+        if (idxF >= 0) s.redacao.temasFeitos.splice(idxF, 1); else s.redacao.temasFeitos.push(tid);
+        A.salvar();
+        A.toast(idxF >= 0 ? 'Tema desmarcado' : '✓ Tema marcado como praticado!');
+        return atualizarListaTemas();
+      }
     };
 
     if (hist.length) desenharGraficoRedacao(hist, s.redacao.metaNota || 920);
@@ -189,6 +480,7 @@
       var marcados = A.app().querySelectorAll('.checklist input:checked').length, total = A.app().querySelectorAll('.checklist input').length;
       var txt = '📝 *Mentoria Promover ENEM — Redação para correção*\n👤 ' + s.perfil.nome + '\n📌 Tema: ' + (tema || '(não informado)') + '\n✅ Checklist: ' + marcados + ' de ' + total + ' itens\n\nSegue a foto da minha redação 👇\nEnviado em ' + E.agoraBR();
       s.redacao.enviadas = (s.redacao.enviadas || 0) + 1;
+      marcarTemaFeitoAuto(s, tema);
       E.marcarFeito(s, 'red-livre'); E.garantirVolta(s); A.salvar();
       window.open(E.whatsapp(txt), '_blank');
       A.toast('Não esqueça de anexar a foto!');
@@ -324,5 +616,6 @@
   };
   window.addEventListener('hashchange', A.router);
   A.router();
+  if (A.lembretes && A.lembretes.iniciar) A.lembretes.iniciar();
   window.APP_OK = true;
 })();

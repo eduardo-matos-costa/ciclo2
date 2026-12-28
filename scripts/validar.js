@@ -119,8 +119,29 @@ if (!coreMatch) {
     const clean = e.split('?')[0].replace(/^\.\//, '');
     if (clean && !fs.existsSync(path.join(root, clean))) fail('sw.js CORE ausente em disco: ' + clean);
   });
-  ['css/mobile.css', 'js/mobile.js', 'js/vendor/chart.umd.min.js'].forEach(req => {
+  ['css/mobile.css', 'js/mobile.js', 'js/vendor/chart.umd.min.js', 'js/temas-redacao.js', 'js/lembretes.js'].forEach(req => {
     if (!entries.some(e => e.includes(req))) fail('sw.js CORE sem ' + req);
+  });
+}
+
+// 5. Validar banco de temas oficiais de redação
+const tsb = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(root, 'js/temas-redacao.js'), 'utf8'), tsb);
+const temas = tsb.window.TEMAS_REDACAO;
+let totalTemasRedacao = 0;
+if (!Array.isArray(temas) || temas.length < 20) {
+  fail('temas-redacao.js: esperado ao menos 20 temas oficiais');
+} else {
+  totalTemasRedacao = temas.length;
+  const idsTemas = new Set();
+  temas.forEach((t, idx) => {
+    const reqCampos = ['id', 'ano', 'edicao', 'tipo', 'eixo', 'titulo', 'pecas', 'recorte', 'repertorios', 'alertaC2'];
+    reqCampos.forEach(c => { if (t[c] == null || t[c] === '') fail('temas-redacao[' + idx + ']: campo ausente ' + c); });
+    if (idsTemas.has(t.id)) fail('temas-redacao: id duplicado ' + t.id);
+    idsTemas.add(t.id);
+    if (!['regular', 'ppl', 'digital'].includes(t.tipo)) fail('temas-redacao[' + t.id + ']: tipo invalido ' + t.tipo);
+    if (!Array.isArray(t.pecas) || t.pecas.length < 2) fail('temas-redacao[' + t.id + ']: pecas invalidas');
+    if (!Array.isArray(t.repertorios) || t.repertorios.length < 2) fail('temas-redacao[' + t.id + ']: repertorios invalidos');
   });
 }
 
@@ -131,6 +152,7 @@ console.log(JSON.stringify({
   totalPrat,
   totalGraf,
   totalImg,
+  totalTemasRedacao,
   versaoAssets: vIdx[0] || null,
   payloadV3_87Missoes_chars: codeMax.length,
   diasParaEnem: E.diasParaEnem()
