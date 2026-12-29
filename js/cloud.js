@@ -517,6 +517,13 @@
     });
   }
 
+  function baixarVersaoRemota() {
+    if (!sessaoAtual || !sessaoAtual.user) return Promise.resolve(null);
+    return client.rest('/estados_alunos?user_id=eq.' + encodeURIComponent(sessaoAtual.user.id) + '&select=versao,updated_at').then(function (rows) {
+      return (rows && rows[0]) || null;
+    });
+  }
+
   function agendarSync(s, opts) {
     if (!ATIVO || modoVisitanteAtivo || !sessaoAtual || !perfilAtual || !acessoValido(perfilAtual)) return;
     if (!s || !s.perfil) return;
@@ -685,24 +692,36 @@
       if (jaMostrouCache) {
         atualizarBadgeTopo();
         if (syncMeta.dirty) return sincronizarAgora({ silencioso: true });
-        return baixarEstadoRemoto().then(function (rem) {
-          if (!rem) return;
-          if (rem.versao > syncMeta.versao && rem.estado_json) {
-            if (!syncMeta.dirty) {
-              var estRem = E.migrar(rem.estado_json);
-              window.APP.S = estRem;
-              E.save(estRem);
-              syncMeta = { versao: rem.versao, hash: E.hashConteudo(estRem), dirty: false, lastSyncAt: rem.updated_at || new Date().toISOString() };
-              salvarMeta();
-              setStatus('synced');
-              if (window.APP.router) window.APP.router();
-            } else {
-              setStatus('conflict');
-              abrirModalConflito(window.APP.S, { versao_atual: rem.versao, updated_at: rem.updated_at });
-            }
-          } else {
+        var podeChecarSoVersao = !!(estLocal && estLocal.perfil) || syncMeta.versao === 0;
+        var aplicarRemoto = function (rem) {
+          if (!rem || !rem.estado_json) { setStatus('synced'); return; }
+          if (!syncMeta.dirty) {
+            var estRem = E.migrar(rem.estado_json);
+            window.APP.S = estRem;
+            E.save(estRem);
+            syncMeta = { versao: Number(rem.versao) || 0, hash: E.hashConteudo(estRem), dirty: false, lastSyncAt: rem.updated_at || new Date().toISOString() };
+            salvarMeta();
             setStatus('synced');
+            if (window.APP.router) window.APP.router();
+          } else {
+            setStatus('conflict');
+            abrirModalConflito(window.APP.S, { versao_atual: rem.versao, updated_at: rem.updated_at });
           }
+        };
+        if (!podeChecarSoVersao) {
+          return baixarEstadoRemoto().then(aplicarRemoto).catch(function () { setStatus('offline'); });
+        }
+        return baixarVersaoRemota().then(function (metaRem) {
+          if (!metaRem || !(Number(metaRem.versao) > syncMeta.versao)) {
+            setStatus('synced');
+            return;
+          }
+          if (syncMeta.dirty) {
+            setStatus('conflict');
+            abrirModalConflito(window.APP.S, { versao_atual: metaRem.versao, updated_at: metaRem.updated_at });
+            return;
+          }
+          return baixarEstadoRemoto().then(aplicarRemoto);
         }).catch(function () { setStatus('offline'); });
       }
 
