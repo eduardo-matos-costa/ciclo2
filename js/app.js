@@ -687,7 +687,7 @@
       envRed.onclick = function () {
         var tema = document.getElementById('tema').value.trim();
         var marcados = qtdChk();
-        var txt = '📝 *Mentoria Promover ENEM — Redação para correção*\n👤 ' + s.perfil.nome + '\n📌 Tema: ' + (tema || '(não informado)') + '\n✅ Checklist: ' + marcados + ' de ' + TOTAL_CHECK + ' itens\n\nSegue a foto da minha redação 👇\nEnviado em ' + E.agoraBR();
+        var txt = '📝 *Promover ENEM — Redação para correção*\n👤 ' + s.perfil.nome + '\n📌 Tema: ' + (tema || '(não informado)') + '\n✅ Checklist: ' + marcados + ' de ' + TOTAL_CHECK + ' itens\n\nSegue a foto da minha redação 👇\nEnviado em ' + E.agoraBR();
         s.redacao.enviadas = (s.redacao.enviadas || 0) + 1;
         marcarTemaFeitoAuto(s, tema);
         E.marcarFeito(s, 'red-livre'); E.garantirVolta(s); A.salvar();

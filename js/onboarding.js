@@ -29,7 +29,7 @@
     var k = PASSOS[passo], h = '';
     var prog = '<div class="ob-prog">' + PASSOS.slice(1).map(function (_, i) { return '<i class="' + (i < passo ? 'on' : '') + '"></i>'; }).join('') + '</div>';
     if (k === 'boas') {
-      h = A.avisoInApp() + A.ICON.inicio + '<div class="olho" style="text-align:center">Mentoria Educacional Promover</div><h1 style="text-align:center">Oi! Vamos montar o <span class="marca-texto">seu</span> ciclo de estudos para o ENEM.</h1>' +
+      h = A.avisoInApp() + A.ICON.inicio + '<div class="olho" style="text-align:center">Promover ENEM</div><h1 style="text-align:center">Oi! Vamos montar o <span class="marca-texto">seu</span> ciclo de estudos para o ENEM.</h1>' +
         '<p class="mute" style="text-align:center">São 8 perguntas rápidas. Com elas o site decide o que você estuda primeiro, calibra os pesos pela TRI e organiza suas revisões.</p>' +
         '<div class="acoes" style="justify-content:center"><button class="btn" data-a="prox">Começar →</button></div>' +
         (!A.ambiente().standalone ? '<p style="text-align:center;margin-top:14px"><button type="button" class="linkbtn" data-a="instalar">📲 Está no celular? Veja como instalar como app (evita perder o progresso)</button></p>' : '');

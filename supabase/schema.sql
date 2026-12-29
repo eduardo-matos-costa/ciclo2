@@ -1,4 +1,4 @@
--- Mentoria Educacional Promover | ENEM (ciclo2)
+-- Promover ENEM (ciclo2)
 -- Schema Supabase (Postgres) — Idempotente
 -- Modelo: Pré-liberação + Fila de aprovação + Sincronização otimista (pronto para pagamentos futuros)
 --

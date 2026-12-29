@@ -159,7 +159,7 @@
     var obj;
     try { obj = JSON.parse(jsonStr); } catch (e) { throw new Error('O arquivo não é um backup válido.'); }
     var s = obj && obj.app === 'promover_enem' ? obj.dados : obj;
-    if (!s || typeof s !== 'object' || !s.ciclo || !s.perfil) throw new Error('Este arquivo não parece ser um backup da Mentoria Promover.');
+    if (!s || typeof s !== 'object' || !s.ciclo || !s.perfil) throw new Error('Este arquivo não parece ser um backup do Promover ENEM.');
     s = E.migrar(s);
     E.save(s);
     return s;
@@ -996,7 +996,7 @@
   E.textoPlano = function (s) {
     var p = s.perfil, pr = E.prioridades(s), v = s.ciclo.volta, est = E.estimativa(s), lk = E.linkProfessor(s);
     var L = [];
-    L.push('📚 *Mentoria Promover ENEM — Meu plano*');
+    L.push('📚 *Promover ENEM — Meu plano*');
     L.push('👤 ' + (p.nome || '(sem nome)'));
     L.push('🌎 ' + (p.lingua === 'esp' ? 'Espanhol' : 'Inglês') + ' · 🎯 Meta ' + E.metaNota(s) + '+ · 🗓️ ' + p.dias + ' dias/semana · ⏱ ' + TEMPO[p.tempo]);
     L.push('');
@@ -1017,7 +1017,7 @@
   };
   E.textoProgresso = function (s) {
     var p = s.perfil, st = E.stats(s), lk = E.linkProfessor(s), L = [];
-    L.push('📈 *Mentoria Promover ENEM — Meu progresso*');
+    L.push('📈 *Promover ENEM — Meu progresso*');
     L.push('👤 ' + (p.nome || '(sem nome)'));
     L.push('✅ Assuntos concluídos: ' + st.feitas + ' de ' + st.total + (st.externas ? ' (' + st.externas + ' estudados por fora)' : ''));
     L.push('');

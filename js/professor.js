@@ -648,7 +648,7 @@
   }
 
   function renderModalSenhaTemp(res) {
-    var msg = 'Olá, ' + (res.nome || '') + '! Sua senha temporária na plataforma Mentoria Promover ENEM é:\n\n' + res.senha_temporaria + '\n\nE-mail: ' + res.email + '\nAo entrar, o site vai pedir para você criar uma nova senha pessoal.';
+    var msg = 'Olá, ' + (res.nome || '') + '! Sua senha temporária na plataforma Promover ENEM é:\n\n' + res.senha_temporaria + '\n\nE-mail: ' + res.email + '\nAo entrar, o site vai pedir para você criar uma nova senha pessoal.';
     var m = abrirModalProf(
       '<div class="olho">Senha temporária gerada</div>' +
       '<h2>' + esc(res.nome || res.email) + '</h2>' +

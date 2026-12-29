@@ -1,4 +1,4 @@
-/* Mentoria Educacional Promover · ENEM
+/* Promover ENEM
    Mapa de conteúdo: áreas, matérias, assuntos (Dossiê ENEM 2025) e teste diagnóstico.
    - "parte": quanto a matéria pesa dentro da área (aproximação pelo nº típico de questões no ENEM).
    - "inc": incidência percentual real do assunto na disciplina (Dossiê ENEM 2025).

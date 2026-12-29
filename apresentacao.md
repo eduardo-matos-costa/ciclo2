@@ -1,7 +1,7 @@
-# Apresentação Completa — Mentoria Educacional Promover | ENEM (`ciclo2`)
+# Apresentação Completa — Promover ENEM (`ciclo2`)
 
 > **Guia técnico, pedagógico e funcional integral da plataforma.**
-> Este documento explica absolutamente tudo o que existe na plataforma **Mentoria Educacional Promover | ENEM**: proposta pedagógica, arquitetura, código, algoritmos matemáticos, mapa curricular completo (90 missões), diagnóstico adaptativo, mapa de domínio, simulados e curva TRI, redação oficial (2020–2026), rotina com notificações, tutorial, sistema de 7 temas (incluindo **All Black · Alto Contraste**), painel do professor e guias práticos de uso.
+> Este documento explica absolutamente tudo o que existe na plataforma **Promover ENEM**: proposta pedagógica, arquitetura, código, algoritmos matemáticos, mapa curricular completo (90 missões), diagnóstico adaptativo, mapa de domínio, simulados e curva TRI, redação oficial (2020–2026), rotina com notificações, tutorial, sistema de 7 temas (incluindo **All Black · Alto Contraste**), painel do professor e guias práticos de uso.
 
 **Versão de assets atual:** `20261229temas1` · **Data de referência ENEM no mapa:** `2027-11-07` (estimada, ENEM 2027) · **Tamanho total do projeto:** ~11 MB (incluindo todas as folhas oficiais WebP em alta resolução) · **Licença / Operação:** 100% client-side, zero servidor, zero build, privacidade local-first.
 
@@ -28,7 +28,7 @@
 
 ## 1. Visão Geral, Proposta Pedagógica e Números Oficiais
 
-A **Mentoria Educacional Promover | ENEM** (`ciclo2`) é uma aplicação web estática progressiva (**PWA**) construída em HTML5, CSS3 e JavaScript puro (com `Chart.js 4.4.7` empacotado localmente), projetada para substituir planilhas genéricas e cronogramas rígidos por um **ciclo de estudos adaptativo orientado à Teoria de Resposta ao Item (TRI)**.
+A **Promover ENEM** (`ciclo2`) é uma aplicação web estática progressiva (**PWA**) construída em HTML5, CSS3 e JavaScript puro (com `Chart.js 4.4.7` empacotado localmente), projetada para substituir planilhas genéricas e cronogramas rígidos por um **ciclo de estudos adaptativo orientado à Teoria de Resposta ao Item (TRI)**.
 
 ### Pilares pedagógicos
 

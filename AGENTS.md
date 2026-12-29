@@ -1,6 +1,6 @@
 # Instruções para Agentes de IA
 
-Antes de explorar, editar ou executar tarefas neste repositório (`ciclo2` — **Mentoria Educacional Promover | ENEM**), leia obrigatoriamente [agente.md](./agente.md).
+Antes de explorar, editar ou executar tarefas neste repositório (`ciclo2` — **Promover ENEM**), leia obrigatoriamente [agente.md](./agente.md).
 
 Pontos essenciais:
 - **Nunca** altere a visibilidade/privacidade do repositório no GitHub.

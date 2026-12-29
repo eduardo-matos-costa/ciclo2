@@ -1,4 +1,4 @@
-# Guia para Agentes de IA — Mentoria Educacional Promover | ENEM (`ciclo2`)
+# Guia para Agentes de IA — Promover ENEM (`ciclo2`)
 
 > **Leia este arquivo inteiro antes de alterar qualquer código.** Ele reúne a arquitetura, as regras invioláveis, os contratos de dados e o fluxo de QA deste repositório para que qualquer IA ou desenvolvedor continue o trabalho sem quebrar o aplicativo.
 
@@ -6,7 +6,7 @@
 
 ## 1. Produto e Restrições Críticas
 
-- **Nome:** Mentoria Educacional Promover | ENEM (`ciclo2`).
+- **Nome:** Promover ENEM (`ciclo2`).
 - **Idioma da UI e da comunicação:** Português do Brasil (`pt-BR`).
 - **Privacidade do repositório:** **NUNCA** altere a visibilidade/privacidade do repositório no GitHub.
 - **Git seguro:** A branch `main` no commit `88afdd0` possui a tag anotada **`v1.0-local`** (última versão 100% local antes da camada de nuvem). Alterações da camada Supabase ficam em **`feat/supabase-login`** até aprovação explícita do dono do projeto para commit/merge/push.
@@ -158,7 +158,7 @@
 4. **7 temas + All Black:** `allblack`, `light`, `sepia`, `menta`, `dark`, `oceano`, `roxo`. Sempre use `data-theme="<id>"` + `data-mode="light"|"dark"` (e CSS variables). Novas telas/modais devem ser validadas tanto em modo claro quanto em **All Black · Alto Contraste** (`#000`, bordas brancas/amarelo `#FFE600`, foco visível).
 5. **Segurança RLS + Trigger:** nunca remova `public.is_mentor()` (`SECURITY DEFINER`), `public.aluno_tem_acesso(uid)` ou o trigger `proteger_colunas_perfil()`. Nunca use `service_role` no cliente.
 6. **Lock otimista `versao`:** toda escrita em `estados_alunos` pelo cliente aluno deve passar pela RPC `salvar_estado_aluno`.
-7. **Sincronização de `?v=` nos 3 arquivos:** `index.html`, `professor.html` e `sw.js` **devem** compartilhar exatamente a mesma string `?v=<versao>` (atual: `20261229cloud3`). Sempre que alterar CSS/JS — **e obrigatoriamente depois de preencher `js/config-cloud.js`** — troque `?v=` nos 3 arquivos e no `CACHE` de `sw.js` e rode `node scripts/validar.js`. Como o `sw.js` serve URLs com `?v=` em modo *cache-first*, navegadores que já abriram o site continuarão usando a configuração vazia ou código antigo se a versão não mudar.
+7. **Sincronização de `?v=` nos 3 arquivos:** `index.html`, `professor.html` e `sw.js` **devem** compartilhar exatamente a mesma string `?v=<versao>` (atual: `20261229cloud4`). Sempre que alterar CSS/JS — **e obrigatoriamente depois de preencher `js/config-cloud.js`** — troque `?v=` nos 3 arquivos e no `CACHE` de `sw.js` e rode `node scripts/validar.js`. Como o `sw.js` serve URLs com `?v=` em modo *cache-first*, navegadores que já abriram o site continuarão usando a configuração vazia ou código antigo se a versão não mudar.
 8. **Estratégia do `sw.js`:** ignore `/api/`; use `cache-first` para URLs com `?v=` ou `/img/`; use `network-first` para HTML/raiz/manifest.
 9. **Terminações de linha CRLF:** `css/mobile.css` e `js/mobile.js` usam `\r\n`. Preserve CRLF ao editá-los para evitar diffs ruidosos.
 10. **Propostas de redação:** `js/temas-redacao.js` deve manter exatamente as 13 propostas oficiais do PDF, **sem** campos opinativos (`repertorios`, `alertaC2`, `recorte`, `pecas`, `eixo`). O validador falha se eles existirem.

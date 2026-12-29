@@ -249,7 +249,7 @@
     var linhas = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Mentoria Promover ENEM//Rotina//PT',
+      'PRODID:-//Promover ENEM//Rotina//PT',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH'
     ];

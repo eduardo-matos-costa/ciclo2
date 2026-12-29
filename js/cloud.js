@@ -208,7 +208,7 @@
     el.innerHTML =
       '<div class="auth-wrap">' +
         '<div class="auth-topo">' +
-          '<div class="marca"><small>Mentoria Educacional</small><b><em>Promover</em> ENEM</b></div>' +
+          '<div class="marca"><b><em>Promover</em> ENEM</b></div>' +
           btnTemaHtml() +
         '</div>' +
         '<div class="card auth-card">' + innerHtml + '</div>' +
@@ -259,7 +259,7 @@
     renderCascaAuth(
       (msgInfo ? '<div class="alerta-item ok" style="margin-bottom:12px">' + esc(msgInfo) + '</div>' : '') +
       '<div class="olho">Acesso do aluno</div>' +
-      '<h1 style="font-size:1.55rem;margin-bottom:6px">' + (aba === 'criar' ? 'Criar sua conta' : 'Entrar na mentoria') + '</h1>' +
+      '<h1 style="font-size:1.55rem;margin-bottom:6px">' + (aba === 'criar' ? 'Criar sua conta' : 'Entrar no Promover ENEM') + '</h1>' +
       '<div class="auth-tabs" role="tablist">' +
         '<button type="button" role="tab" aria-selected="' + (aba === 'entrar') + '" class="auth-tab' + (aba === 'entrar' ? ' on' : '') + '" data-auth-tab="entrar">Entrar</button>' +
         '<button type="button" role="tab" aria-selected="' + (aba === 'criar') + '" class="auth-tab' + (aba === 'criar' ? ' on' : '') + '" data-auth-tab="criar">Criar conta (1º acesso)</button>' +

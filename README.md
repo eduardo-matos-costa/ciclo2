@@ -1,4 +1,4 @@
-# Mentoria Educacional Promover | ENEM (`ciclo2`)
+# Promover ENEM (`ciclo2`)
 
 Aplicação web estática (**PWA**) 100% client-side para organizar um ciclo de estudos individual e adaptativo para o **ENEM**. Construída com HTML5, CSS3, JavaScript vanilla e `Chart.js 4.4.7` empacotado localmente — **zero dependências de build, zero backend e ~4,3 MB no total**.
 

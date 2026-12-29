@@ -1,4 +1,4 @@
-/* Script permanente de QA — Mentoria Educacional Promover ENEM
+/* Script permanente de QA — Promover ENEM
    Uso: node scripts/validar.js */
 const fs = require('fs');
 const path = require('path');
