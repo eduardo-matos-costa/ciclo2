@@ -139,6 +139,56 @@ window.MISSOES['bio-06'] = {
         'Converter nitrato em N₂ gasoso (C) seria desnitrificação, que empobrece o solo.'
       ],
       atalho: 'Leguminosa + rotação de culturas / adubação verde no ENEM quase sempre aponta para fixação biológica de N₂ por bactérias mutualísticas (Rhizobium).'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2024",
+        "enunciado": "<p>Metabolismo de procariontes. O esquema representa a ação de organismos no ciclo do nitrogênio e no ciclo do carbono. Os números correspondem a algumas etapas dos dois ciclos distintos.</p><p class=\"q-fonte\">Disponível em: https://pt.khanacademy.org. Acesso em: 27 jun. 2024 (adaptado).</p><p>Em qual etapa numerada ocorre uma transformação redox como a que ocorre nos procariontes nitrificantes?</p>",
+        "imagem": {
+          "src": "img/missoes/bio-06/ciclos-n-c.webp",
+          "alt": "Esquema comparando o ciclo do nitrogênio (etapa 1 fixação, etapa 2 nitrificação) e o ciclo do carbono (etapas 3 e 4 fixação/fotossíntese, etapa 5 decomposição)",
+          "legenda": "Compare o sentido de oxidação na etapa 2 com as demais etapas numeradas."
+        },
+        "alternativas": {
+          "A": "1",
+          "B": "2",
+          "C": "3",
+          "D": "4",
+          "E": "5"
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "Na nitrificação (etapa 2), ocorre <b>oxidação</b>: NH₃ perde elétrons ao ser oxidado a nitrito (NO₂⁻) e depois a nitrato (NO₃⁻).",
+        "As etapas 1, 3 e 4 são fixações/reduções (incorporam N₂ ou CO₂ em formas orgânicas/amônia).",
+        "Na etapa <b>5</b> (decomposição), os procariontes decompositores oxidam o carbono orgânico de volta a CO₂ — transformação redox equivalente (E)."
+      ],
+      "atalho": "Nitrificação = oxidação de amônia. Decomposição/respiração = oxidação de carbono orgânico a CO₂."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2024",
+        "enunciado": "<p>A fitorremediação é uma técnica que utiliza plantas para a remediação de ambientes contaminados. A descontaminação de solos pode ocorrer por descarte, absorção e metabolização, imobilização, extração ou volatilização do poluente, conforme representado na figura.</p><p class=\"q-fonte\">LUIZ, E. P. Avaliação dos métodos de fitorremediação [...] na remoção de chumbo, cobre e zinco. São Paulo: UFABC, 2016 (adaptado).</p><p>O método que retira o mercúrio de uma área contaminada, impedindo sua entrada na cadeia alimentar, é a</p>",
+        "imagem": {
+          "src": "img/missoes/bio-06/fitorremediacao.webp",
+          "alt": "Diagrama dos cinco mecanismos de fitorremediação: 1 fitoestabilização, 2 fitovolatilização, 3 fitodegradação, 4 fitoestimulação e 5 fitoextração",
+          "legenda": "Escolha o processo que remove fisicamente um metal pesado (não degradável) do ambiente."
+        },
+        "alternativas": {
+          "A": "fitoestabilização, ficando o mercúrio disponível sob a superfície das raízes das plantas.",
+          "B": "fitovolatilização, permitindo a retirada do mercúrio por plantas e a sua transferência para uma forma volátil.",
+          "C": "fitodegradação, com a degradação do mercúrio promovida por enzimas, contidas nas raízes, formando espécies menos tóxicas.",
+          "D": "fitoestimulação, com a remoção do mercúrio pela ação de microrganismos presentes nas raízes que absorvem e imobilizam o metal.",
+          "E": "fitoextração, em que as plantas que acumulam o mercúrio são cultivadas nesses locais, e a biomassa rica no metal é retirada após o crescimento."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "O mercúrio é um <b>metal pesado</b> (elemento químico), portanto não é degradado por enzimas nem por microrganismos (eliminando C e D).",
+        "Fitoestabilização mantém o mercúrio no solo (A) e fitovolatilização o lança na atmosfera (B), ainda podendo entrar em cadeias alimentares.",
+        "Apenas a <b>fitoextração</b> (E) retira definitivamente o metal do ambiente ao acumular o mercúrio na biomassa aérea e colher/descartar adequadamente a planta."
+      ],
+      "atalho": "Metal pesado não se \"degrada\" quimicamente: para sumir da cadeia alimentar, precisa ser extraído e colhido (fitoextração)."
     }
   ],
 
@@ -237,6 +287,58 @@ window.MISSOES['bio-06'] = {
       },
       correta: 'D',
       comentario: 'Calculando a Produtividade Primária Líquida (PPL = PPB − R): Estágio I = 2.500 − 1.000 = 1.500; Estágio II = 6.200 − 3.800 = 2.400; Estágio III (clímax) = 8.400 − 8.100 = 300 kcal·m⁻²·ano⁻¹. Apesar de o clímax ter a maior PPB (8.400), a enorme biomassa acumulada exige altíssimo gasto respiratório (R = 8.100), fazendo a PPL cair drasticamente (PPB ≈ R) e estabilizando o estoque de biomassa. Isso refuta A e C. No estágio I, PPB > R, logo fixa mais CO₂ do que libera (refuta B). Como a área era floresta desmatada (com solo prévio), trata-se de sucessão secundária (refuta E).'
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>A fragmentação dos hábitats é caracterizada pela formação de ilhas da paisagem original, circundadas por áreas transformadas. Imagine que uma população de onças foi isolada em uma mata pequena. Elas se extinguiriam mesmo sem terem sido abatidas. Diversos componentes da ilha de hábitat, como tamanho, heterogeneidade, entorno, conectividade e efeito de borda são determinantes para a persistência das espécies.</p><p>Uma medida que auxilia na conservação da biodiversidade nas ilhas mencionadas compreende a</p>",
+      "alternativas": {
+        "A": "formação de micro-hábitats.",
+        "B": "ampliação do efeito de borda.",
+        "C": "construção de corredores ecológicos.",
+        "D": "promoção da sucessão ecológica.",
+        "E": "introdução de novas espécies de animais e vegetais."
+      },
+      "correta": "C",
+      "comentario": "Corredores ecológicos reconectam fragmentos isolados de mata, permitindo o deslocamento e o fluxo gênico entre populações (como onças) e reduzindo o risco de extinção (C)."
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<p>O bioma Cerrado é caracterizado por apresentar ampla e natural diversidade de espécies vegetais. Nos últimos tempos, o homem vem modificando esse cenário pela inserção de plantas exóticas, como o cultivo do capim-gordura, nativo do continente africano e utilizado como forma de pastagem. Essa espécie vegetal é capaz de se espalhar por grandes áreas, devido à sua agressividade e poder competitivo.</p><p class=\"q-fonte\">CARLOS JR., L. A.; BARBOSA, N. P. U.; FERNANDES, G. W. O capim-gordura e as invasões no Cerrado brasileiro. Jornal do Biólogo, mar.-jun. 2008 (adaptado).</p><p>Em longo prazo, essa ação do homem pode gerar qual consequência?</p>",
+      "alternativas": {
+        "A": "Diversificar nichos ecológicos.",
+        "B": "Assorear as nascentes do bioma.",
+        "C": "Dificultar a infiltração de água na terra.",
+        "D": "Diminuir as espécies nativas do bioma.",
+        "E": "Contribuir com a redução das queimadas."
+      },
+      "correta": "D",
+      "comentario": "Espécies exóticas invasoras agressivas (como o capim-gordura) competem por espaço, luz e nutrientes e tendem a deslocar e diminuir as espécies nativas do bioma (D)."
+    },
+    {
+      "ano": "ENEM 2021",
+      "enunciado": "<p>Nas angiospermas, além da fertilização da oosfera, existe uma segunda fertilização que resulta num tecido triploide.</p><p>Essa segunda fertilização foi importante evolutivamente, pois viabilizou a formação de um tecido de</p>",
+      "alternativas": {
+        "A": "nutrição para o fruto.",
+        "B": "reserva para o embrião.",
+        "C": "revestimento para a semente.",
+        "D": "proteção para o megagametófito.",
+        "E": "vascularização para a planta jovem."
+      },
+      "correta": "B",
+      "comentario": "A dupla fecundação das angiospermas forma o zigoto diploide (2n) e o endosperma triploide (3n), que atua como tecido nutritivo de reserva para o embrião (B)."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p>Barbatimão é o nome popular de uma árvore cuja casca é utilizada para fins medicinais. Essa casca é constituída principalmente de dois tecidos vegetais, periderme e floema. A extração da casca tem levado à morte muitos indivíduos dessa espécie, quando o corte retira um anel completo ao longo da circunferência do tronco. Aqueles que têm parte da casca retirada sem completar essa circunferência podem sobreviver.</p><p>A morte desses indivíduos, decorrente da retirada do anel completo da casca, é provocada pela interrupção da</p>",
+      "alternativas": {
+        "A": "fotossíntese.",
+        "B": "transpiração.",
+        "C": "troca de gases.",
+        "D": "formação de brotos.",
+        "E": "nutrição das raízes."
+      },
+      "correta": "E",
+      "comentario": "O anelamento completo (anel de Malpighi) remove o floema, interrompendo o transporte descendente de seiva elaborada (açúcares) das folhas para as raízes. Sem alimento, as raízes morrem e, em seguida, toda a árvore — interrupção da nutrição das raízes (E)."
     }
   ]
 };

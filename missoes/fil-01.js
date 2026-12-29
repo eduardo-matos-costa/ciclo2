@@ -119,6 +119,47 @@ window.MISSOES['fil-01'] = {
         'Cuidado com o distrator C: sacrificar minorias pelo bem da maioria é justamente a crítica que Rawls faz ao utilitarismo.'
       ],
       atalho: 'Véu da ignorância = decidir a regra do jogo sem saber com quais cartas você vai jogar.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2019",
+        "enunciado": "<p>Essa atmosfera de loucura e irrealidade, criada pela aparente ausência de propósitos, é a verdadeira cortina de ferro que esconde dos olhos do mundo todas as formas de campos de concentração. Vistos de fora, os campos e o que neles acontece só podem ser descritos com imagens extraterrenas, como se a vida fosse neles separada das finalidades deste mundo. Mais que o arame farpado, é a irrealidade dos detentos que ele confina que provoca uma crueldade tão incrível que termina levando à aceitação do extermínio como solução perfeitamente normal.</p><p class=\"q-fonte\">ARENDT, H. Origens do totalitarismo. São Paulo: Cia. das Letras, 1989 (adaptado).</p><p>A partir da análise da autora, no encontro das temporalidades históricas, evidencia-se uma crítica à naturalização do(a)</p>",
+        "alternativas": {
+          "A": "ideário nacional, que legitima as desigualdades sociais.",
+          "B": "alienação ideológica, que justifica as ações individuais.",
+          "C": "cosmologia religiosa, que sustenta as tradições hierárquicas.",
+          "D": "segregação humana, que fundamenta os projetos biopolíticos.",
+          "E": "enquadramento cultural, que favorece os comportamentos punitivos."
+        },
+        "correta": "D"
+      },
+      "passos": [
+        "Identifique a autora e a obra: Hannah Arendt, em <i>Origens do totalitarismo</i>, analisa os campos de concentração dos regimes totalitários do século XX.",
+        "Observe a expressão-chave \"aparente ausência de propósitos\": o campo não opera como prisão punitiva convencional (o que descarta E), mas separa a vida dos detentos das finalidades deste mundo.",
+        "Essa irrealidade leva à aceitação do extermínio como algo normal — ou seja, a naturalização da <b>segregação humana</b> que fundamenta projetos de administração política da vida e da morte (projetos biopolíticos).",
+        "As alternativas A, B e C trazem ideário nacional, alienação ideológica e cosmologia religiosa, sem apoio no trecho."
+      ],
+      "atalho": "Quando Arendt trata de campos de concentração e aceitação do extermínio, o núcleo da crítica é a segregação e desumanização de grupos inteiros (biopolítica)."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2019",
+        "enunciado": "<p>A hospitalidade pura consiste em acolher aquele que chega antes de lhe impor condições, antes de saber e indagar o que quer que seja, ainda que seja um nome ou um \"documento\" de identidade. Mas ela também supõe que se dirija a ele, de maneira singular, chamando-o portanto e reconhecendo-lhe um nome próprio: \"Como você se chama?\" A hospitalidade consiste em fazer tudo para se dirigir ao outro, em lhe conceder, até mesmo perguntar seu nome, evitando que essa pergunta se torne uma \"condição\", um inquérito policial, um fichamento ou um simples controle das fronteiras. Uma arte e uma poética, mas também toda uma política dependem disso, toda uma ética se decide aí.</p><p class=\"q-fonte\">DERRIDA, J. Papel-máquina. São Paulo: Estação Liberdade, 2004 (adaptado).</p><p>Associado ao contexto migratório contemporâneo, o conceito de hospitalidade proposto pelo autor impõe a necessidade de</p>",
+        "alternativas": {
+          "A": "anulação da diferença.",
+          "B": "cristalização da biografia.",
+          "C": "incorporação da alteridade.",
+          "D": "supressão da comunicação.",
+          "E": "verificação da proveniência."
+        },
+        "correta": "C"
+      },
+      "passos": [
+        "Derrida recusa explicitamente transformar o acolhimento em \"condição\", \"inquérito policial\", \"fichamento\" ou \"controle das fronteiras\" — o que derruba imediatamente E (verificação da proveniência).",
+        "O texto também pede para dirigir-se ao outro e chamá-lo pelo nome próprio, o que contradiz D (supressão da comunicação) e não trata de B (cristalização da biografia).",
+        "Entre A e C: a hospitalidade pura não apaga a diferença do recém-chegado (A); ela acolhe o outro preservando sua singularidade — isto é, a <b>incorporação da alteridade</b> (C)."
+      ],
+      "atalho": "Na ética contemporânea, \"alteridade\" significa reconhecer e acolher o outro justamente enquanto diferente, sem impor assimilação nem fichamento."
     }
   ],
 
@@ -201,6 +242,58 @@ window.MISSOES['fil-01'] = {
       },
       correta: 'E',
       comentario: 'Para Adorno e Horkheimer, o paradoxo do Esclarecimento está em a razão libertadora converter-se em razão instrumental — eficiência técnica sem crítica dos fins, a serviço da dominação e da indústria cultural. O distrator D é clássico: a Teoria Crítica não propõe voltar ao mito, mas resgatar uma razão efetivamente crítica.'
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<p>Os direitos do homem constituem uma classe variável, como a história destes últimos séculos demonstra suficientemente. O elenco dos direitos do homem se modificou, e continua a se modificar, com a mudança das condições históricas, ou seja, dos carecimentos e dos interesses, das classes no poder, dos meios disponíveis para a realização dos mesmos, das transformações técnicas. Direitos que foram declarados absolutos no final do século XVIII foram submetidos a radicais limitações nas declarações contemporâneas; direitos que as declarações do século XVIII nem sequer mencionavam, como os direitos sociais, são agora proclamados com grande ostentação nas recentes declarações.</p><p class=\"q-fonte\">BOBBIO, N. A era dos direitos. Rio de Janeiro: Elsevier, 2004.</p><p>Os argumentos apresentados no texto sustentam que os direitos humanos são variáveis porque os considera como</p>",
+      "alternativas": {
+        "A": "fenômenos espontâneos.",
+        "B": "conquistas atemporais.",
+        "C": "convenções coletivas.",
+        "D": "resquícios religiosos.",
+        "E": "imposições políticas."
+      },
+      "correta": "C",
+      "comentario": "Bobbio trata os direitos humanos como construção histórica pactuada conforme carecimentos, interesses e transformações técnicas — ou seja, convenções coletivas (C), e não essências imutáveis (B) nem fenômenos espontâneos (A)."
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<p>Independência de pensamento, autonomia e direito à oposição política estão perdendo sua função crítica básica numa sociedade que parece cada vez mais capaz de atender às necessidades dos indivíduos através da forma pela qual é organizada. Nas condições de um padrão de vida crescente, o não conformismo com o próprio sistema parece socialmente inútil, principalmente quando acarreta desvantagens econômicas e políticas tangíveis e ameaça o funcionamento suave do todo.</p><p class=\"q-fonte\">MARCUSE, H. Ideologia da sociedade industrial. Rio de Janeiro: Zahar, 1969.</p><p>Qual é a característica da sociedade industrial do século XX apresentada no texto?</p>",
+      "alternativas": {
+        "A": "Gestão integrada.",
+        "B": "Relativismo moral.",
+        "C": "Desobediência civil.",
+        "D": "Realidade unidimensional.",
+        "E": "Desenvolvimento tecnológico."
+      },
+      "correta": "D",
+      "comentario": "Marcuse descreve a chamada realidade unidimensional: ao satisfazer necessidades materiais, a sociedade industrial absorve a oposição e elimina a dimensão crítica do pensamento, tornando o não conformismo aparentemente inútil."
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>A sociedade como um sistema justo de cooperação social consiste em uma das ideias familiares fundamentais, que dá estrutura e organização à justiça como equidade. A cooperação social guia-se por regras e procedimentos publicamente reconhecidos e aceitos por aqueles que cooperam como sendo apropriados para regular a sua conduta. Diz-se que a cooperação é justa porque seus termos são tais que todos os participantes podem razoavelmente aceitar, desde que todos os demais também o aceitem.</p><p class=\"q-fonte\">FERES JR., J.; POGREBINSCHI, T. Teoria política contemporânea: uma introdução. Rio de Janeiro: Elsevier, 2010.</p><p>No contexto do pensamento político, a ideia apresentada mostra-se consoante o(a)</p>",
+      "alternativas": {
+        "A": "ideal republicano de governo.",
+        "B": "corrente tripartite dos poderes.",
+        "C": "posicionamento crítico do socialismo.",
+        "D": "legitimidade do absolutismo monárquico.",
+        "E": "entendimento do contratualismo moderno."
+      },
+      "correta": "E",
+      "comentario": "A \"justiça como equidade\" de John Rawls retoma a tradição do contratualismo moderno: a sociedade justa se funda em regras publicamente aceitas por todos os participantes racionais como termos de cooperação."
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<p>O leproso é visto dentro de uma prática da rejeição, do exílio-cerca; deixa-se que se perca lá dentro como numa massa que não tem muita importância diferenciar; os pestilentos são considerados num policiamento tático meticuloso onde as diferenciações individuais são os efeitos limitantes de um poder que se multiplica, se articula e se subdivide. O grande fechamento por um lado; o bom treinamento por outro. A lepra e sua divisão; a peste e seus recortes. Uma é marcada; a outra, analisada e repartida. O exílio do leproso e a prisão da peste não trazem consigo o mesmo sonho político.</p><p class=\"q-fonte\">FOUCAULT, M. Vigiar e punir: nascimento da prisão. Petrópolis: Vozes, 1987.</p><p>Os modelos autoritários descritos no texto apontam para um sistema de controle que se baseia no(a)</p>",
+      "alternativas": {
+        "A": "Formação de sociedade disciplinar.",
+        "B": "Flexibilização do regramento social.",
+        "C": "Banimento da autoridade repressora.",
+        "D": "Condenação da degradação humana.",
+        "E": "Hierarquização da burocracia estatal."
+      },
+      "correta": "A",
+      "comentario": "Foucault descreve a passagem da simples exclusão (modelo da lepra) para o policiamento individualizante e treinamento dos corpos (modelo da peste), marca central da sociedade disciplinar."
     }
   ]
 };

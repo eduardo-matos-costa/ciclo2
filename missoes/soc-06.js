@@ -112,6 +112,46 @@ window.MISSOES['soc-06'] = {
         'Os algoritmos não são neutros nem imparciais (elimina C e E), tampouco estimulam automaticamente o contraditório (A) ou a alfabetização midiática (D). Gabarito: <b>B</b>.'
       ],
       atalho: 'Algoritmo + tempo de tela + apelo emocional = bolha informacional + câmara de eco + pós-verdade.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2021",
+        "enunciado": "<p>A categoria de refugiado carrega em si as noções de transitoriedade, provisoriedade e temporalidade. Os refugiados situam-se entre o país de origem e o país de destino. Ao transitarem entre os dois universos, ocupam posição marginal, tanto em termos identitários — assentada na falta de pertencimento pleno enquanto membros da comunidade receptora e nos vínculos introjetados por códigos partilhados com a comunidade de origem — quanto em termos jurídicos, ao deixarem de exercitar, ao menos em caráter temporário, o status de cidadãos no país de origem e portar o status de refugiados no país receptor.</p><p class=\"q-fonte\">MOREIRA, J. B. Refugiados no Brasil: reflexões acerca do processo de integração local. REMHU, n. 43, jul.-dez. 2014 (adaptado).</p><p>A condição de transitoriedade dos refugiados no Brasil, conforme abordada no texto, é provocada pela associação entre</p>",
+        "alternativas": {
+          "A": "ascensão social e burocracia estatal.",
+          "B": "miscigenação étnica e limites fronteiriços.",
+          "C": "desqualificação profissional e ação policial.",
+          "D": "instabilidade financeira e crises econômicas.",
+          "E": "desenraizamento cultural e insegurança legal."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "O texto estrutura a marginalidade dos refugiados em dois eixos explícitos: \"em termos identitários\" e \"em termos jurídicos\".",
+        "Falta de pertencimento pleno e vínculos com o país de origem = <b>desenraizamento cultural</b>.",
+        "Status provisório dependente de reconhecimento e perda temporária da cidadania plena = <b>insegurança legal</b>. Resposta: E."
+      ],
+      "atalho": "Em alternativas em pares, valide cada metade no texto: só E cobre tanto o eixo identitário quanto o jurídico."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2022",
+        "enunciado": "<p>Nascidas no Líbano, as duas irmãs não puderam ser registradas no país, porque lá é exigido que os nascidos sejam filhos de pais e mães libaneses. Seus pais, de nacionalidade síria, também não puderam registrá-las no país de origem. Na Síria, crianças só são registradas por pais oficialmente casados, o que não era o caso deles.</p><p class=\"q-fonte\">Disponível em: https://agenciabrasil.ebc.com.br. Acesso em: 7 nov. 2021.</p><p>Em situações como a apresentada no texto, as pessoas ao nascerem já se encontram na condição sociopolítica de</p>",
+        "alternativas": {
+          "A": "exiladas.",
+          "B": "apátridas.",
+          "C": "foragidas.",
+          "D": "clandestinas.",
+          "E": "refugiadas."
+        },
+        "correta": "B"
+      },
+      "passos": [
+        "Note a expressão decisiva: \"ao nascerem já se encontram\". Não houve fuga, expulsão ou travessia ilegal.",
+        "Pela lacuna entre a lei libanesa e a lei síria, nenhum Estado reconhece as irmãs como suas cidadãs.",
+        "A ausência de nacionalidade reconhecida por qualquer Estado define a condição de <b>apátridas</b> (B)."
+      ],
+      "atalho": "Sem pátria/nacionalidade reconhecida desde o nascimento = apátrida. Refugiado e exilado tinham país e precisaram sair."
     }
   ],
 
@@ -203,6 +243,58 @@ window.MISSOES['soc-06'] = {
       },
       correta: 'B',
       comentario: 'Para Byung-Chul Han, o enxame digital não forma um "nós" político estável: trata-se de indivíduos isolados e hiperconectados que disparam ondas fugazes de indignação sem compromisso duradouro nem deliberação coletiva. A internet acelera a circulação (elimina A) e estimula a hiperexposição (elimina D), mas fragmenta o espaço comum em vez de gerar consenso racional (elimina E).'
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p>Elas foram as pioneiras dos direitos das mulheres no Afeganistão. Defensoras ferrenhas da lei, buscaram justiça para os mais marginalizados. Mas, agora, mais de 220 juízas afegãs estão escondidas por medo de retaliação sob o regime do Talibã. Uma delas condenou centenas de homens por violência contra as mulheres, incluindo estupro, assassinato e tortura. Mas poucos dias depois que o Talibã assumiu o controle de sua cidade e milhares de criminosos condenados foram libertados da prisão, as ameaças de morte começaram. O país sempre foi considerado um dos lugares mais difíceis e perigosos do mundo para as mulheres. De acordo com estudos de organizações não governamentais, cerca de 87% das mulheres e meninas serão vítimas de abuso durante a vida.</p><p class=\"q-fonte\">Disponível em: https://g1.globo.com. Acesso em: 12 out. 2021 (adaptado).</p><p>O texto evidencia situação representativa de</p>",
+      "alternativas": {
+        "A": "afronta às estruturas sociais.",
+        "B": "desprezo aos valores religiosos.",
+        "C": "transgressão às normas morais.",
+        "D": "desrespeito à dignidade humana.",
+        "E": "oposição aos princípios hierárquicos."
+      },
+      "correta": "D",
+      "comentario": "A perseguição sistemática a juízas e os altos índices de estupro, assassinato, tortura e abuso contra mulheres e meninas configuram grave desrespeito à dignidade humana (D)."
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p>Era uma vez um país, uma cidade, uma praça, algumas mães... Las Madres de Plaza de Mayo! Silenciosas, com lenços brancos na cabeça, rondavam a Praça de Maio. Incansáveis, caminharam por dias, meses, anos. Foram chamadas de loucas. Em silêncio, criaram um fato político, escancararam as entranhas da repressão, desafiaram o aparato militar e suas dores ecoaram pelo mundo. Como observou Oliveira, \"à luz do dia, sob as janelas do ditador, sob chuva, sob sol, no silêncio entrecortado de gritos, faziam ouvir como que a alucinação de uma litania, que ecoou no país, na América Latina e além-mar\". Era impossível ignorá-las, estavam lá, sempre em silêncio, mas estavam lá.</p><p class=\"q-fonte\">GONÇALVES, R. De antigas e novas loucas: Madres e Mães de Maio contra a violência de Estado. Lutas Sociais, n. 29, jul.-dez. 2012.</p><p>Qual problema de âmbito nacional argentino o movimento social mencionado expôs ao mundo?</p>",
+      "alternativas": {
+        "A": "Violação dos direitos humanos.",
+        "B": "Insegurança da juventude periférica.",
+        "C": "Naturalização da violência doméstica.",
+        "D": "Ampliação das desigualdades sociais.",
+        "E": "Relativização dos princípios democráticos."
+      },
+      "correta": "A",
+      "comentario": "As Madres de Plaza de Mayo denunciaram publicamente o desaparecimento forçado de filhos e a repressão violenta da ditadura militar argentina, expondo ao mundo a violação dos direitos humanos (A)."
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<p>Os povos indígenas têm o direito de manter, controlar, proteger e desenvolver seu patrimônio cultural, seus conhecimentos do passado, suas expressões culturais e as manifestações de suas ciências, tecnologias e culturas, compreendidos os recursos humanos e genéticos, as sementes, os medicamentos, o conhecimento das propriedades da fauna e da flora, as transmissões orais, as literaturas, os desenhos, os esportes, os jogos e as artes visuais e interpretativas.</p><p class=\"q-fonte\">Declaração das Nações Unidas sobre os Direitos dos Povos Indígenas. 107ª Sessão Plenária, 13 de setembro de 2007. Disponível em: www.un.org. Acesso em: 18 abr. 2015 (adaptado).</p><p>Os direitos reconhecidos no texto representam a</p>",
+      "alternativas": {
+        "A": "multiplicidade dos troncos linguísticos.",
+        "B": "ampliação das influências externas.",
+        "C": "complexidade dos saberes tradicionais.",
+        "D": "sofisticação das práticas de sobrevivência.",
+        "E": "diversificação da economia de subsistência."
+      },
+      "correta": "C",
+      "comentario": "Ao enumerar ciências, tecnologias, conhecimentos genéticos, medicamentos, literaturas orais e artes dos povos indígenas, o texto reconhece a amplitude e a complexidade dos saberes tradicionais (C)."
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<p>O Ministério do Trabalho e Emprego (MTE) realizou 248 ações fiscais e resgatou um total de 1 590 trabalhadores da situação análoga à de escravo, em 2014, em todo o país. A análise do enfrentamento do trabalho em condições análogas às de escravo materializa a efetivação de parcerias inéditas no trato da questão, podendo ser referenciadas ações fiscais realizadas com o Ministério da Defesa, Exército Brasileiro, Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (Ibama) e Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio).</p><p class=\"q-fonte\">Disponível em: http://portal.mte.gov.br. Acesso em: 4 fev. 2015 (adaptado).</p><p>A estratégia defendida no texto para reduzir o problema social apontado consiste em:</p>",
+      "alternativas": {
+        "A": "Articular os órgãos públicos.",
+        "B": "Pressionar o Poder Legislativo.",
+        "C": "Ampliar a emissão das multas.",
+        "D": "Limitar a autonomia das empresas.",
+        "E": "Financiar as pesquisas acadêmicas."
+      },
+      "correta": "A",
+      "comentario": "O enfrentamento descrito baseia-se em parcerias entre MTE, Ministério da Defesa, Exército, Ibama e ICMBio — ou seja, articular os órgãos públicos (A) em fiscalização conjunta."
     }
   ]
 };

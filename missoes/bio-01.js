@@ -127,6 +127,46 @@ window.MISSOES['bio-01'] = {
         'Proteínas de exportação são sintetizadas nos ribossomos aderidos ao <b>Retículo Endoplasmático Rugoso (RER)</b>, enviadas ao <b>Complexo de Golgi</b> (modificação e empacotamento) e transportadas em <b>vesículas de secreção</b> até a membrana (exocitose).'
       ],
       atalho: 'Aminoácido marcado + proteína secretada = sempre RER → Golgi → Vesículas secretoras.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2022",
+        "enunciado": "<p>As células da epiderme da folha da <i>Tradescantia pallida purpurea</i>, uma herbácea popularmente conhecida como trapoeraba-roxa, contêm um vacúolo onde se encontra um pigmento que dá a coloração arroxeada a esse tecido. Em um experimento, um corte da epiderme de uma folha da trapoeraba-roxa foi imerso em ambiente hipotônico e, logo em seguida, foi colocado em uma lâmina e observado em microscópio óptico.</p><p>Durante a observação desse corte, foi possível identificar o(a)</p>",
+        "alternativas": {
+          "A": "acúmulo do solvente com fragmentação da organela.",
+          "B": "rompimento da membrana celular com liberação do citosol.",
+          "C": "aumento do vacúolo com diluição do pigmento no seu interior.",
+          "D": "quebra da parede celular com extravasamento do pigmento.",
+          "E": "murchamento da célula com expulsão do pigmento do vacúolo."
+        },
+        "correta": "C"
+      },
+      "passos": [
+        "Ambiente <b>hipotônico</b> tem menor concentração de soluto que o interior da célula — logo, a água entra por osmose.",
+        "Em células vegetais, a parede celular rígida impede o rompimento (descartando B e D).",
+        "Com a entrada de água, ocorre o <b>aumento do vacúolo com diluição do pigmento no seu interior</b> (C)."
+      ],
+      "atalho": "Meio hipotônico = água entra. Célula animal sofre lise; célula vegetal fica túrgida (vacúolo cheio e pigmento diluído)."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2019",
+        "enunciado": "<p>O 2,4-dinitrofenol (DNP) é conhecido como desacoplador da cadeia de elétrons na mitocôndria e apresenta um efeito emagrecedor. Contudo, por ser perigoso e pela ocorrência de casos letais, seu uso como medicamento é proibido em diversos países, inclusive no Brasil. Na mitocôndria, essa substância captura, no espaço intermembranas, prótons (H⁺) provenientes da atividade das proteínas da cadeia respiratória, retornando-os à matriz mitocondrial. Assim, esses prótons não passam pelo transporte enzimático na membrana interna.</p><p class=\"q-fonte\">GRUNDLINGH, J. et al. 2,4-Dinitrophenol (DNP): a Weight Loss Agent with Significant Acute Toxicity and Risk of Death. Journal of Medical Toxicology, v. 7, 2011 (adaptado).</p><p>O efeito emagrecedor desse composto está relacionado ao(à)</p>",
+        "alternativas": {
+          "A": "obstrução da cadeia respiratória, resultando em maior consumo celular de ácidos graxos.",
+          "B": "bloqueio das reações do ciclo de Krebs, resultando em maior gasto celular de energia.",
+          "C": "diminuição da produção de acetil CoA, resultando em maior gasto celular de piruvato.",
+          "D": "inibição da glicólise, resultando em maior absorção celular da glicose sanguínea.",
+          "E": "redução da produção de ATP, resultando em maior gasto celular de nutrientes."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "O gradiente de prótons (H⁺) entre o espaço intermembranas e a matriz é o motor que faz a ATP sintetase fabricar ATP.",
+        "O DNP desvia esses prótons de volta para a matriz sem passar pela ATP sintetase, dissipando o gradiente na forma de calor.",
+        "Com menor síntese de ATP, a célula precisa oxidar mais nutrientes para suprir sua demanda energética — <b>redução da produção de ATP, resultando em maior gasto celular de nutrientes</b> (E)."
+      ],
+      "atalho": "Desacoplador mitocondrial = menos ATP gerado por nutriente oxidado + mais calor liberado (perigosa hipertermia)."
     }
   ],
 
@@ -216,6 +256,63 @@ window.MISSOES['bio-01'] = {
       },
       correta: 'C',
       comentario: 'O tecido cartilaginoso é uma variedade especializada de tecido conjuntivo rica em matriz extracelular (colágeno e proteoglicanos), porém excepcionalmente <b>avascular</b> e não inervada. Seus condrócitos recebem oxigênio e nutrientes lentamente por difusão (via pericôndrio ou líquido sinovial) e mantêm taxa metabólica e proliferativa muito baixa, dificultando o reparo de lesões. A alternativa A descreve o tecido epitelial; a B confunde com tecido muscular; a D descreve a epiderme; a E descreve o tecido nervoso.'
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p>O esquema representa um experimento feito com células do protozoário <i>Amoeba proteus</i>. Nele, um grupo de células foi tratado com a droga citocalasina B, enquanto outro grupo não foi tratado, servindo como controle. O formato e o movimento das células tratadas foram comprometidos.</p><p class=\"q-fonte\">SADAVA, D. et al. Vida: a ciência da biologia, volume I, célula e hereditariedade. Porto Alegre: Artmed, 2009 (adaptado).</p><p>Qual componente celular foi afetado pela droga utilizada no experimento?</p>",
+      "imagem": {
+        "src": "img/missoes/bio-01/experimento-ameba.webp",
+        "alt": "Esquema comparando ameba controle com pseudópodes e movimento preservado e ameba tratada com citocalasina B arredondada e sem pseudópodes",
+        "legenda": "A perda de pseudópodes indica dano direto no citoesqueleto responsável pela motilidade."
+      },
+      "alternativas": {
+        "A": "Vacúolos.",
+        "B": "Mitocôndrias.",
+        "C": "Microfilamentos.",
+        "D": "Material genético.",
+        "E": "Membrana plasmática."
+      },
+      "correta": "C",
+      "comentario": "A citocalasina B atua nos microfilamentos de actina do citoesqueleto, responsáveis pela emissão de pseudópodes, sustentação da forma e movimento ameboide (C)."
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<p>Os ursos, por não apresentarem uma hibernação verdadeira, acordam por causa da presença de termogenina, uma proteína mitocondrial que impede a chegada dos prótons até a ATP sintetase, gerando calor. Esse calor é importante para aquecer o organismo, permitindo seu despertar.</p><p class=\"q-fonte\">SADAVA, D. et al. Vida: a ciência da biologia. Porto Alegre: Artmed, 2009 (adaptado).</p><p>Em qual etapa do metabolismo energético celular a termogenina interfere?</p>",
+      "alternativas": {
+        "A": "Glicólise.",
+        "B": "Fermentação lática.",
+        "C": "Ciclo do ácido cítrico.",
+        "D": "Oxidação do piruvato.",
+        "E": "Fosforilação oxidativa."
+      },
+      "correta": "E",
+      "comentario": "A ATP sintetase e o fluxo de prótons na membrana interna da mitocôndria fazem parte da fosforilação oxidativa (E). Ao desviar prótons, a termogenina gera calor em vez de ATP."
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<p>Em uma aula prática de bioquímica, para medir a atividade catalítica da enzima catalase, foram realizados seis ensaios independentes, nas mesmas condições, variando-se apenas a temperatura. A catalase decompõe o peróxido de hidrogênio (H₂O₂), produzindo água e oxigênio. Os resultados dos ensaios estão apresentados no quadro.</p><table class=\"tab\"><tr><th>Ensaio</th><th>Temperatura (°C)</th><th>Decomposição de H₂O₂ (10⁻¹² mol/min)</th></tr><tr><td>1</td><td>10</td><td>8,0</td></tr><tr><td>2</td><td>15</td><td>10,5</td></tr><tr><td>3</td><td>20</td><td>9,5</td></tr><tr><td>4</td><td>25</td><td>5,0</td></tr><tr><td>5</td><td>30</td><td>3,6</td></tr><tr><td>6</td><td>35</td><td>3,1</td></tr></table><p>Os diferentes resultados dos ensaios justificam-se pelo(a)</p>",
+      "alternativas": {
+        "A": "variação do pH do meio.",
+        "B": "aumento da energia de ativação.",
+        "C": "consumo da enzima durante o ensaio.",
+        "D": "diminuição da concentração do substrato.",
+        "E": "modificação da estrutura tridimensional da enzima."
+      },
+      "correta": "E",
+      "comentario": "Após atingir o pico de atividade em 15 °C (10,5), a taxa cai bruscamente com o aumento da temperatura porque o calor provoca desnaturação — modificação da estrutura tridimensional da enzima (E), comprometendo o sítio ativo."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p>Avaliação de substâncias genotóxicas. O ensaio de micronúcleos é um teste de avaliação de genotoxicidade que associa a presença de micronúcleos (pequenos núcleos que aparecem próximo aos núcleos das células) com lesões genéticas. Os micronúcleos são fragmentos de DNA encapsulados, provenientes do fuso mitótico durante a divisão celular.</p><p class=\"q-fonte\">DIAS, V. M. Micronúcleos em células tumorais: biologia e implicações para a tumorigênese. Dissertação de Mestrado. USP, 2006 (adaptado).</p><p>Os micronúcleos se originam dos(as)</p>",
+      "alternativas": {
+        "A": "nucléolos.",
+        "B": "lisossomos.",
+        "C": "ribossomos.",
+        "D": "mitocôndrias.",
+        "E": "cromossomos."
+      },
+      "correta": "E",
+      "comentario": "Micronúcleos são fragmentos de cromossomos (DNA nuclear) que não conseguiram migrar corretamente pelo fuso mitótico para os polos durante a divisão celular (E)."
     }
   ]
 };

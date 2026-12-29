@@ -186,6 +186,25 @@ window.MISSOES['fis-02'] = {
       },
       correta: 'B',
       comentario: 'Como o volume do cilindro é constante (transformação isovolumétrica), vale P₁/T₁ = P₂/T₂ com temperatura obrigatória em kelvin: T₁ = 27 + 273 = 300 K e T₂ = 77 + 273 = 350 K. Assim, P₂ = 180 × (350/300) = 210 atm. Como 210 atm supera o limite de 200 atm, a válvula abre. A alternativa E é a pegadinha clássica de calcular 180 × (77/27) ≈ 513 atm usando graus Celsius.'
+    },
+    {
+      ano: 'ENEM 2023',
+      enunciado: '<p>O manual de um automóvel alerta sobre os cuidados em relação à pressão do ar no interior dos pneus. Recomenda-se que a pressão seja verificada com os pneus frios (à temperatura ambiente). Um motorista, desatento a essa informação, realizou uma viagem longa sobre o asfalto quente e, em seguida, verificou que a pressão P₀ no interior dos pneus não era a recomendada pelo fabricante. Na ocasião, a temperatura dos pneus era T₀. Após um longo período em repouso, os pneus do carro atingiram a temperatura ambiente T. Durante o resfriamento, não há alteração no volume dos pneus e na quantidade de ar no seu interior. Considere o ar dos pneus um gás perfeito (também denominado gás ideal).</p>' +
+        '<p>Durante o processo de resfriamento, os valores de pressão em relação à temperatura (P × T) são representados pelo gráfico:</p>',
+      imagem: {
+        src: 'img/missoes/fis-02/pressao-pneus-resfriamento.webp',
+        alt: 'Cinco gráficos P(Pa) versus T(K) para o resfriamento do ar nos pneus de T0 até T (A a E)',
+        legenda: 'Observe o ponto inicial (T0, P0) e o sentido da seta durante o resfriamento.'
+      },
+      alternativas: {
+        A: 'Gráfico A (pressão constante até T e depois queda vertical).',
+        B: 'Gráfico B (pressão constante igual a P₀ enquanto T diminui).',
+        C: 'Gráfico C (curva crescente na direção de menor temperatura).',
+        D: 'Gráfico D (reta crescente na direção de menor temperatura).',
+        E: 'Gráfico E (reta saindo de P₀ em T₀ e descendo proporcionalmente até uma pressão menor em T).'
+      },
+      correta: 'E',
+      comentario: 'Como o volume e a quantidade de gás são constantes (transformação isovolumétrica), pela lei dos gases ideais P/T = constante. Assim, pressão e temperatura em kelvin são diretamente proporcionais: durante o resfriamento (de T₀ para T menor), a pressão cai linearmente seguindo uma reta que aponta da direita-acima (T₀, P₀) para a esquerda-abaixo (T, P), representada no gráfico E.'
     }
   ]
 };

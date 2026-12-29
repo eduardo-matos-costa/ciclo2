@@ -111,6 +111,51 @@ window.MISSOES['soc-01'] = {
         'Assim, o mito operava ideologicamente para <b>invisibilizar/mascarar o racismo</b> e bloquear demandas por justiça racial — o que derruba A, C e D. Gabarito: <b>B</b>.'
       ],
       atalho: 'Mito da democracia racial no ENEM = discurso que nega o conflito racial e encobre a desigualdade real.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2022",
+        "enunciado": "<p>Eu estava pagando o sapateiro e conversando com um preto que estava lendo um jornal. Ele estava revoltado com um guarda civil que espancou um preto e amarrou numa árvore. O guarda civil é branco. E há certos brancos que transforma preto em bode expiatório. Quem sabe se guarda civil ignora que já foi extinta a escravidão e ainda estamos no regime da chibata?</p><p class=\"q-fonte\">JESUS, C. M. Quarto de despejo: diário de uma favelada. São Paulo: Ática, 2014.</p><p>O texto, que guarda a grafia original da autora, expõe uma característica da sociedade brasileira, que é o(a):</p>",
+        "alternativas": {
+          "A": "Racismo estrutural.",
+          "B": "Desemprego latente.",
+          "C": "Concentração de renda.",
+          "D": "Exclusão informacional.",
+          "E": "Precariedade da educação."
+        },
+        "correta": "A"
+      },
+      "passos": [
+        "Identifique o agente da violência: um guarda civil (agente público) agredindo um homem negro e amarrando-o a uma árvore.",
+        "Observe a continuidade histórica apontada por Carolina Maria de Jesus: \"ainda estamos no regime da chibata\" e a transformação sistemática da população negra em bode expiatório.",
+        "Um padrão histórico de discriminação e violência reproduzido em instituições públicas caracteriza o <b>racismo estrutural</b> (A). As demais alternativas não têm apoio na cena."
+      ],
+      "atalho": "Violência praticada por agente do Estado + comparação com a escravidão = continuidade histórica do racismo estrutural."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2022",
+        "enunciado": "<p><b>TEXTO I</b><br>Interseccionalidade: intercruzamento de desigualdades que gera padrões complexos de discriminação.</p><p><b>TEXTO II</b><br>Proporção de pessoas abaixo da linha de pobreza — Por arranjo domiciliar no Brasil (2017):</p><table class=\"tab\"><tr><th>Arranjo domiciliar</th><th>Proporção (%)</th></tr><tr><td>Mulher sem cônjuge e com filho(s) até 14 anos</td><td>56,9%</td></tr><tr><td>&nbsp;&nbsp;↳ Mulher preta ou parda (mesmo arranjo)</td><td><b>64,4%</b></td></tr><tr><td>&nbsp;&nbsp;↳ Mulher branca (mesmo arranjo)</td><td>41,5%</td></tr><tr><td>Casal com filho(s)</td><td>30,4%</td></tr><tr><td>Outros</td><td>21,0%</td></tr><tr><td>Unipessoal</td><td>11,6%</td></tr><tr><td>Casal sem filho</td><td>10,0%</td></tr></table><p class=\"q-fonte\">IBGE. Disponível em: www.agenciadenoticias.ibge.gov.br. Acesso em: 2 dez. 2018.</p><p>Considerando o conceito apresentado no Texto I e os dados apresentados no Texto II, no Brasil, são fatores que intensificam o fenômeno da discriminação:</p>",
+        "imagem": {
+          "src": "img/missoes/soc-01/ibge-pobreza-arranjo.webp",
+          "alt": "Gráfico de barras do IBGE sobre proporção de pessoas abaixo da linha de pobreza por arranjo domiciliar no Brasil em 2017",
+          "legenda": "Observe o desdobramento da categoria de mulher sem cônjuge com filhos por raça/cor."
+        },
+        "alternativas": {
+          "A": "Raça e gênero.",
+          "B": "Etnia e habitação.",
+          "C": "Idade e nupcialidade.",
+          "D": "Profissão e sexualidade.",
+          "E": "Escolaridade e fecundidade."
+        },
+        "correta": "A"
+      },
+      "passos": [
+        "O Texto I define interseccionalidade como o cruzamento de desigualdades.",
+        "No gráfico do IBGE, a única categoria desdobrada é \"mulher sem cônjuge e com filho(s) até 14 anos\" (<b>gênero</b>), que já apresenta o maior índice geral (56,9%).",
+        "Dentro desse mesmo arranjo familiar, a pobreza salta de 41,5% (mulher branca) para 64,4% (mulher preta ou parda) — evidenciando o eixo de <b>raça</b>. Portanto, os fatores são <b>raça e gênero</b> (A)."
+      ],
+      "atalho": "Em tabelas/gráficos sobre interseccionalidade, repare sempre qual categoria foi aberta em subgrupos: é ela que entrega o segundo eixo."
     }
   ],
 
@@ -202,6 +247,58 @@ window.MISSOES['soc-01'] = {
       },
       correta: 'D',
       comentario: 'O gráfico evidencia o cruzamento de dois eixos de desigualdade: dentro do mesmo grupo racial, mulheres ganham menos que homens (R$ 3.350 vs. R$ 4.200 entre brancos; R$ 1.950 vs. R$ 2.450 entre negros); dentro do mesmo sexo, negros ganham menos que brancos. No ponto de interseção estão as mulheres negras (R$ 1.950), menos da metade da média dos homens brancos — retrato clássico da interseccionalidade (Kimberlé Crenshaw / Lélia Gonzalez).'
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<p>A maior parte das agressões e manifestações discriminatórias contra as religiões de matrizes africanas ocorrem em locais públicos (57%). É na rua, na via pública, que tiveram lugar mais de 2/3 das agressões, geralmente em locais próximos às casas de culto dessas religiões. O transporte público também é apontado como um local em que os adeptos das religiões de matrizes africanas são discriminados, geralmente quando se encontram paramentados por conta dos preceitos religiosos.</p><p class=\"q-fonte\">REGO, L. F.; FONSECA, D. P. R.; GIACOMINI, S. M. Cartografia social de terreiros no Rio de Janeiro. Rio de Janeiro: PUC-Rio, 2014.</p><p>As práticas descritas no texto são incompatíveis com a dinâmica de uma sociedade laica e democrática porque</p>",
+      "alternativas": {
+        "A": "asseguram as expressões multiculturais.",
+        "B": "promovem a diversidade de etnias.",
+        "C": "falseiam os dogmas teológicos.",
+        "D": "estimulam os rituais sincréticos.",
+        "E": "restringem a liberdade de credo."
+      },
+      "correta": "E",
+      "comentario": "Agressões contra adeptos de religiões de matrizes africanas atingem diretamente o direito constitucional ao livre exercício da fé, restringindo a liberdade de credo garantida por um Estado laico e democrático (E)."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p>Negar o pedido por dinheiro indispensável para necessidades pessoais ou comprar bens usando o nome da pessoa sem o consentimento dela. Ameaçar o corte de recursos dependendo de atitudes pessoais, esconder documentos ou trocar senhas do banco sem avisar. Ou, ainda, proibir a pessoa de trabalhar ou destruir seus pertences. As histórias são comuns, mas às vezes não são reconhecidas como abuso. Mas é uma das cinco formas de conduta contra a mulher previstas na Lei Maria da Penha.</p><p class=\"q-fonte\">LEWGOY, J. Conduta quase invisível destrói a vida de mulheres. Disponível em: https://valorinveste.globo.com. Acesso em: 23 out. 2021 (adaptado).</p><p>O texto apresenta tipos de conduta sujeitos a punição, conforme previsto na Lei Maria da Penha, porque consistem em formas de</p>",
+      "alternativas": {
+        "A": "ação difamatória.",
+        "B": "desvio comportamental.",
+        "C": "expressão preconceituosa.",
+        "D": "violência patrimonial.",
+        "E": "desentendimento matrimonial."
+      },
+      "correta": "D",
+      "comentario": "Negar dinheiro essencial, esconder documentos, trocar senhas bancárias ou destruir pertences configura violência patrimonial, uma das cinco formas de violência doméstica tipificadas pela Lei Maria da Penha."
+    },
+    {
+      "ano": "ENEM 2021",
+      "enunciado": "<p>Houve crescimento de 74% da população brasileira encarcerada entre 2005 e 2012. As análises possibilitaram identificar o perfil da população que está nas prisões do país: homens, jovens (abaixo de 29 anos), negros, com ensino fundamental incompleto, acusados de crimes patrimoniais e, no caso dos presos adultos, condenados e cumprindo regime fechado e, majoritariamente, com penas de quatro até oito anos.</p><p class=\"q-fonte\">BRASIL. Mapa do encarceramento: os jovens do Brasil. Brasília: Presidência da República, 2015.</p><p>Nesse contexto, as políticas públicas para minimizar a problemática descrita devem privilegiar a</p>",
+      "alternativas": {
+        "A": "flexibilização do Código Civil.",
+        "B": "promoção da inclusão social.",
+        "C": "redução da maioridade penal.",
+        "D": "contenção da corrupção política.",
+        "E": "expansão do período de reclusão."
+      },
+      "correta": "B",
+      "comentario": "O perfil descrito (jovens, negros, baixa escolaridade) evidencia vulnerabilidade estrutural. Medidas para enfrentar essa causa passam pela promoção da inclusão social (educação, renda, oportunidades), e não por aumento da punição (C e E)."
+    },
+    {
+      "ano": "ENEM 2021",
+      "enunciado": "<p>Mulheres naturalistas raramente figuraram na corrida por conhecer terras exóticas. No século XIX, mulheres como Lady Charlotte Canning eventualmente coletavam espécimes botânicos, mas quase sempre no papel de esposas coloniais, viajando para locais onde seus maridos as levavam e não em busca de seus próprios projetos científicos.</p><p class=\"q-fonte\">SOMBRIO, M. M. O. Em busca pelo campo — Mulheres em expedições científicas no Brasil em meados do século XX. Cadernos Pagu, n. 48, 2016.</p><p>No contexto do século XIX, a relação das mulheres com o campo científico, descrita no texto, é representativa da</p>",
+      "alternativas": {
+        "A": "afirmação da igualdade de gênero.",
+        "B": "transformação dos espaços de lazer.",
+        "C": "superação do pensamento patriarcal.",
+        "D": "incorporação das estratificações sociais.",
+        "E": "substituição das atividades domésticas."
+      },
+      "correta": "D",
+      "comentario": "Mesmo atuando na coleta científica, as mulheres ficavam subordinadas ao papel de acompanhantes dos maridos — reproduzindo dentro da ciência as hierarquias de gênero da sociedade (incorporação das estratificações sociais)."
     }
   ]
 };

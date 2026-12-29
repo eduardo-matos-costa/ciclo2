@@ -108,6 +108,46 @@ window.MISSOES['fil-05'] = {
         'Elimine: A é anarquismo; B pertence a Montesquieu; C remete ao direito de resistência de Locke; E pertence à crítica de Rousseau à desigualdade.'
       ],
       atalho: 'Guerra de todos contra todos + medo da morte = Hobbes justificando um soberano forte para garantir ordem.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2019",
+        "enunciado": "<p><b>TEXTO I</b><br>Duas coisas enchem o ânimo de admiração e veneração sempre crescentes: o céu estrelado sobre mim e a lei moral em mim.</p><p class=\"q-fonte\">KANT, I. Crítica da razão prática. Lisboa: Edições 70, s/d (adaptado).</p><p><b>TEXTO II</b><br>Duas coisas admiro: a dura lei cobrindo-me e o estrelado céu dentro de mim.</p><p class=\"q-fonte\">FONTELA, O. Kant (relido). In: Poesia completa. São Paulo: Hedra, 2015.</p><p>A releitura realizada pela poeta inverte as seguintes ideias centrais do pensamento kantiano:</p>",
+        "alternativas": {
+          "A": "Possibilidade da liberdade e obrigação da ação.",
+          "B": "Aprioridade do juízo e importância da natureza.",
+          "C": "Necessidade da boa vontade e crítica da metafísica.",
+          "D": "Prescindibilidade do empírico e autoridade da razão.",
+          "E": "Interioridade da norma e fenomenalidade do mundo."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "Compare a posição de cada elemento: em Kant, o céu (mundo externo/fenômeno) está <i>sobre</i> mim e a lei moral está <i>em</i> mim (autonomia).",
+        "No poema de Orides Fontela, ocorre a inversão exata: a \"dura lei\" passa a cobrir de fora, e o \"estrelado céu\" vai para dentro.",
+        "Essas duas ideias invertidas são, respectivamente, a <b>interioridade da norma</b> e a <b>fenomenalidade do mundo</b> (E)."
+      ],
+      "atalho": "Em Kant, a lei moral vem de dentro (autonomia racional) e o mundo natural é fenômeno externo. Trocar os dois de lugar entrega a alternativa E."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2019",
+        "enunciado": "<p>Para Maquiavel, quando um homem decide dizer a verdade pondo em risco a própria integridade física, tal resolução diz respeito apenas a sua pessoa. Mas se esse mesmo homem é um chefe de Estado, os critérios pessoais não são mais adequados para decidir sobre ações cujas consequências se tornam tão amplas, já que o prejuízo não será apenas individual, mas coletivo. Nesse caso, conforme as circunstâncias e os fins a serem atingidos, pode-se decidir que o melhor para o bem comum seja mentir.</p><p class=\"q-fonte\">ARANHA, M. L. Maquiavel: a lógica da força. São Paulo: Moderna, 2006 (adaptado).</p><p>O texto aponta uma inovação na teoria política na época moderna expressa na distinção entre</p>",
+        "alternativas": {
+          "A": "idealidade e efetividade da moral.",
+          "B": "nulidade e preservabilidade da liberdade.",
+          "C": "ilegalidade e legitimidade do governante.",
+          "D": "verificabilidade e possibilidade da verdade.",
+          "E": "objetividade e subjetividade do conhecimento."
+        },
+        "correta": "A"
+      },
+      "passos": [
+        "O texto compara o critério moral do indivíduo privado (agir segundo um princípio ideal pessoal) com o do chefe de Estado (avaliar as consequências práticas para a coletividade).",
+        "Trata-se de uma distinção moral, não jurídica (descartando C), nem epistemológica (descartando D e E).",
+        "A inovação moderna de Maquiavel é separar a <b>idealidade</b> e a <b>efetividade</b> da moral (A)."
+      ],
+      "atalho": "Em Maquiavel, a política ganha ética própria medida pelo resultado efetivo para a manutenção do bem comum/Estado."
     }
   ],
 
@@ -190,6 +230,58 @@ window.MISSOES['fil-05'] = {
       },
       correta: 'D',
       comentario: 'O Modelo I descreve Hobbes: estado de conflito generalizado (guerra de todos contra todos) superado pela transferência plena de poder ao soberano absoluto (absolutismo). O Modelo II descreve Locke: direitos naturais sem juiz neutro, pacto condicional por consentimento e direito de deposição (liberalismo político). O Modelo III descreve Rousseau: corrupção pela propriedade desigual, pacto pela vontade geral e soberania inalienável do povo (soberania popular).'
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<p>Adam Smith via o açougueiro e o padeiro não só como indivíduos buscando seus interesses financeiros, mas como pessoas moralmente motivadas dentro de uma sociedade. A base da moral era a empatia e o julgamento, instaurando uma distinção entre o que queremos fazer e o que sentimos que devemos fazer.</p><p class=\"q-fonte\">COLLIER, P. O futuro do capitalismo. Porto Alegre: LP&M, 2019.</p><p>O texto defende uma motivação capitalista para o campo dos negócios, na qual o lucro se mostra associado à</p>",
+      "alternativas": {
+        "A": "consolidação do poder político.",
+        "B": "procura de satisfação subjetiva.",
+        "C": "estruturação do monopólio comercial.",
+        "D": "percepção de responsabilidade ética.",
+        "E": "conquista do reconhecimento público."
+      },
+      "correta": "D",
+      "comentario": "O texto destaca que, segundo Adam Smith, o açougueiro e o padeiro agem também por empatia e pelo senso de dever (distinção entre querer e dever), associando a atividade econômica à percepção de responsabilidade ética (D)."
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<p>A missão dos governantes consiste em promover a felicidade da sociedade, punindo e recompensando. A parte da missão de governo que consiste em punir constitui mais particularmente o objeto da lei penal. A obrigatoriedade ou necessidade de punir uma ação é proporcional à medida que tal ação tende a perturbar a felicidade e à medida que a tendência do referido ato é perniciosa. A felicidade consiste naquilo que já vimos, ou seja, em desfrutar prazeres e em estar isento de dores.</p><p class=\"q-fonte\">BENTHAM, J. Uma introdução aos princípios da moral e da legislação. São Paulo: Abril Cultural, 1974 (adaptado).</p><p>Qual perspectiva de justiça emerge da relação, estabelecida no texto, entre punição e felicidade?</p>",
+      "alternativas": {
+        "A": "Aplicação de meios para atingir um fim.",
+        "B": "Imposição de regras para estabelecer um dever.",
+        "C": "Sobreposição de princípios para fundamentar um direito.",
+        "D": "Criação de parâmetros para reconhecer uma prescrição.",
+        "E": "Elaboração de convenções para referendar um costume."
+      },
+      "correta": "A",
+      "comentario": "No utilitarismo consequencialista de Jeremy Bentham, a punição não é um fim em si mesma, mas um instrumento (meio) calculado para reduzir dores e maximizar a felicidade coletiva (fim)."
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<p>O princípio básico do Estado de direito é o da eliminação do arbítrio no exercício dos poderes públicos, com a consequente garantia de direitos dos indivíduos perante esses poderes. Estado de direito significa que nenhum indivíduo, presidente ou cidadão comum está acima da lei. Os governos democráticos exercem a autoridade por meio da lei e estão eles próprios sujeitos aos constrangimentos impostos pela lei.</p><p class=\"q-fonte\">CANOTILHO, J. J. G. Estado de direito. Lisboa: Gradiva, 1999 (adaptado).</p><p>Nas sociedades contemporâneas, consiste em violação do princípio básico enunciado no texto:</p>",
+      "alternativas": {
+        "A": "Supressão de eleições de representantes políticos.",
+        "B": "Intervenção em áreas de vulnerabilidade pela Igreja.",
+        "C": "Disseminação de projetos sociais em universidades.",
+        "D": "Ampliação dos processos de concentração de renda.",
+        "E": "Regulamentação das relações de trabalho pelo Legislativo."
+      },
+      "correta": "A",
+      "comentario": "Suprimir eleições ataca a base da legitimidade democrática e permite o exercício arbitrário do poder fora dos limites da lei, violando diretamente o princípio do Estado de direito descrito por Canotilho."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p>Havia já muito tempo que a Europa desfrutava os benefícios da vacina e arrancava à morte milhares de inocentes, condenados a serem vítimas do terrível flagelo das bexigas, e o governo de Portugal nunca se lembrara de transmitir ao Brasil a mais útil das descobertas humanas, quando aliás nenhum país mais do que ele carecia deste salutar invento ou se atendesse às vantagens da população ou ao perdimento de imensas somas na mortandade contínua de escravos, que este flagelo devorava. O certo é que mais ocupado de seu ouro que de seus habitantes, Portugal, como em outros muitos casos, esperou que o Brasil por seu próprio impulso remediasse a este mal.</p><p class=\"q-fonte\">PEREIRA, J. C. 12 jan. 1828 apud LOPES, M. B.; POLITO, R. Para uma história da vacina no Brasil: um manuscrito inédito de Norberto e Macedo. História, Ciências, Saúde — Manguinhos, n. 2, abr.-jun. 2007 (adaptado).</p><p>Escrito em 1828, o texto expressa a seguinte ideia de origem iluminista:</p>",
+      "alternativas": {
+        "A": "As leis observáveis regem o mundo material.",
+        "B": "O monarca racional promove a sociedade justa.",
+        "C": "O direito natural justifica a liberdade dos homens.",
+        "D": "A produção da terra garante a riqueza das nações.",
+        "E": "A responsabilidade dos governantes assegura a saúde dos povos."
+      },
+      "correta": "E",
+      "comentario": "Ao criticar Portugal por estar \"mais ocupado de seu ouro que de seus habitantes\" e omitir a vacina contra a varíola, o autor mobiliza a ideia iluminista de que cabe ao Estado/governante zelar pelo bem-estar e saúde da população (E)."
     }
   ]
 };

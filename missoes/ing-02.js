@@ -123,6 +123,26 @@ window.MISSOES['ing-02'] = {
         'As alternativas A, B, C e E leem o elogio ao pé da letra — exatamente o distrator padrão das questões de ironia.'
       ],
       atalho: 'Elogio grandioso ("remarkable triumph") aplicado a uma repetição banal ("fourth luxury coffee chain on the same block") = crítica sarcástica garantida.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2022",
+        "enunciado": "<blockquote><p>Two hundred years ago, Jane Austen lived in a world where single men boasted vast estates; single ladies were expected to speak several languages, sing and play the piano. In both cases, it was, of course, advantageous if you looked good too. So, how much has — or hasn't — changed? Dating apps opaquely outline the demands of today's relationship market; users ruminate long and hard over their choice of pictures and what they write in their biographies to hook in potential lovers, and that's just your own profile. What do you look for in a future partner's profile — potential signifiers of a popular personality, a good job, a nice car? These apps are a poignant reminder of the often classist attitudes we still adopt, as well as the financial and aesthetic expectations we demand from potential partners.</p></blockquote><p class=\"q-fonte\">GALER, S. Disponível em: www.bbc.com. Acesso em: 8 dez. 2017 (adaptado).</p><p>O texto aborda relações interpessoais com o objetivo de</p>",
+        "alternativas": {
+          "A": "problematizar o papel de gênero em casamentos modernos.",
+          "B": "apontar a relevância da educação formal na escolha de parceiros.",
+          "C": "comparar a expectativa de parceiros amorosos em épocas distintas.",
+          "D": "discutir o uso de aplicativos para proporcionar encontros românticos.",
+          "E": "valorizar a importância da aparência física na seleção de pretendentes."
+        },
+        "correta": "C"
+      },
+      "passos": [
+        "Identifique a pergunta central que divide o texto ao meio: <i>\"So, how much has — or hasn't — changed?\"</i> (O quanto mudou — ou não mudou?).",
+        "Antes dela, o passado de Jane Austen (grandes propriedades, idiomas, piano, boa aparência). Depois dela, o presente dos aplicativos (fotos, bom emprego, carro bom, beleza).",
+        "O objetivo do texto é <b>comparar a expectativa de parceiros amorosos em épocas distintas</b> (C). A alternativa E inverte o tom crítico do autor."
+      ],
+      "atalho": "Quando o texto apresenta duas épocas separadas por \"how much has changed?\", o objetivo quase sempre é compará-las."
     }
   ],
 
@@ -259,6 +279,32 @@ window.MISSOES['ing-02'] = {
       },
       correta: 'A',
       comentario: 'Quanto maior o copo de café, menos horas de sono são indicadas — até chegar ao maior, que pergunta “What is sleep?” (“O que é dormir?”), satirizando a escassez de sono.'
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<blockquote><p><b>A Teen's View of Social Media</b><br>Instagram is made up of all photos and videos. (...) It has some downsides though. It is known to make many people feel insecure or down about themselves because the platform showcases the highlights of everyone's lives, while rarely showing the negatives. (...) There is an underlying desire for acceptance through the number of likes or followers one has.</p></blockquote><p class=\"q-fonte\">Disponível em: https://cyberbullying.org. Acesso em: 29 out. 2021.</p><p>O termo \"downsides\" introduz a ideia de que o Instagram é responsável por</p>",
+      "alternativas": {
+        "A": "oferecer recursos de fotografia.",
+        "B": "divulgar problemas dos usuários.",
+        "C": "estimular aceitação dos seguidores.",
+        "D": "provocar ansiedade nos adolescentes.",
+        "E": "aproximar pessoas ao redor do mundo."
+      },
+      "correta": "D",
+      "comentario": "\"Downsides\" significa pontos negativos/desvantagens. Logo depois, o texto explica que a plataforma faz muitos se sentirem inseguros e para baixo ao expor só os melhores momentos da vida alheia — provocar ansiedade nos adolescentes (D)."
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<blockquote><p>I tend the mobile now / like an injured bird // We text, text, text / our significant words. (...) Nothing my thumbs press / will ever be heard.</p></blockquote><p class=\"q-fonte\">DUFFY, C. Disponível em: www.independent.co.uk. Acesso em: 27 out. 2021. Versos selecionados.</p><p>Nesse poema, o eu lírico evidencia um sentimento de</p>",
+      "alternativas": {
+        "A": "contentamento com a interação virtual.",
+        "B": "zelo com o envio de mensagens.",
+        "C": "preocupação com a composição de textos.",
+        "D": "mágoa com o comportamento de alguém.",
+        "E": "insatisfação com uma forma de comunicação."
+      },
+      "correta": "E",
+      "comentario": "A repetição exaustiva \"text, text, text\" e o desfecho \"Nothing my thumbs press will ever be heard\" (nada do que meus polegares digitam será realmente ouvido) revelam insatisfação com essa forma de comunicação digital (E)."
     }
   ]
 };

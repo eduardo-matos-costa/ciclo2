@@ -113,6 +113,46 @@ window.MISSOES['soc-03'] = {
         'Elimine: A, C e E afirmam exatamente o oposto da crítica do texto (dizem que a escola elimina ou neutraliza desigualdades); B mistura conceitos de Durkheim sem relação com o enunciado.'
       ],
       atalho: 'Escola cobrando cultura familiar da elite como se fosse mérito natural = capital cultural + reprodução de desigualdades (Bourdieu).'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2021",
+        "enunciado": "<p>Ao mesmo tempo, graças às amplas possibilidades que tive de observar a classe média, vossa adversária, rapidamente concluí que vós tendes razão, inteira razão, em não esperar dela qualquer ajuda. Seus interesses são diametralmente opostos aos vossos, mesmo que ela procure incessantemente afirmar o contrário e vos queira persuadir que sente a maior simpatia por vossa sorte. Mas seus atos desmentem suas palavras.</p><p class=\"q-fonte\">ENGELS, F. A situação da classe trabalhadora na Inglaterra. São Paulo: Boitempo, 2010.</p><p>No texto, o autor apresenta delineamentos éticos que correspondem ao(s)</p>",
+        "alternativas": {
+          "A": "conceito de luta de classes.",
+          "B": "alicerce da ideia de mais-valia.",
+          "C": "fundamentos do método científico.",
+          "D": "paradigmas do processo indagativo.",
+          "E": "domínios do fetichismo da mercadoria."
+        },
+        "correta": "A"
+      },
+      "passos": [
+        "Engels dirige-se diretamente à classe trabalhadora inglesa e apresenta a classe média (burguesia) como \"vossa adversária\", com interesses \"diametralmente opostos\".",
+        "O antagonismo estrutural de interesses entre classes sociais opostas define o <b>conceito de luta de classes</b> (A).",
+        "Não há discussão sobre jornada/salário (mais-valia, B) nem sobre autonomia aparente da mercadoria (fetichismo, E)."
+      ],
+      "atalho": "Classes com interesses opostos + crítica ao discurso conciliador = luta de classes (Marx e Engels)."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2021",
+        "enunciado": "<p>Nos setores mais altamente desenvolvidos da sociedade contemporânea, o transplante de necessidades sociais para individuais é de tal modo eficaz que a diferença entre elas parece puramente teórica. As criaturas se reconhecem em suas mercadorias; encontram sua alma em seu automóvel, casa em patamares, utensílios de cozinha.</p><p class=\"q-fonte\">MARCUSE, H. A ideologia da sociedade industrial: o homem unidimensional. Rio de Janeiro: Zahar, 1979.</p><p>O texto indica que, no capitalismo, a satisfação dos desejos pessoais é influenciada por</p>",
+        "alternativas": {
+          "A": "políticas estatais de divulgação.",
+          "B": "incentivos controlados de consumo.",
+          "C": "prescrições coletivas de organização.",
+          "D": "mecanismos subjetivos de identificação.",
+          "E": "repressões racionalizadas do narcisismo."
+        },
+        "correta": "D"
+      },
+      "passos": [
+        "Observe a frase central: \"As criaturas se reconhecem em suas mercadorias; encontram sua alma em seu automóvel\".",
+        "Não é uma ordem estatal nem uma imposição externa direta (descartando A, B e C): o desejo do sistema é vivido internamente como identidade própria.",
+        "Esse processo íntimo de reconhecer-se no objeto consumido corresponde a <b>mecanismos subjetivos de identificação</b> (D)."
+      ],
+      "atalho": "Marcuse analisa como as \"falsas necessidades\" operam por dentro da subjetividade — a pessoa se identifica com o que compra."
     }
   ],
 
@@ -195,6 +235,58 @@ window.MISSOES['soc-03'] = {
       },
       correta: 'D',
       comentario: 'A grande contribuição de Norbert Elias em A sociedade dos indivíduos é superar a dicotomia entre determinismo estrutural (que anula o sujeito, como em B) e individualismo isolado (como em C), mostrando que indivíduos e sociedade constituem-se mutuamente em redes dinâmicas de interdependência (figurações). A atribui a Elias um reducionismo econômico; E inverte O processo civilizador, que trata justamente do aumento do autocontrole das emoções e impulsos.'
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<p>Para que a utopia nasça, é preciso duas condições. A primeira é a forte sensação de que o mundo não está funcionando adequadamente e deve ter seus fundamentos revistos para que se reajuste. A segunda condição é a existência de uma confiança no potencial humano à altura da tarefa de reformar o mundo, a crença de que nós, seres humanos, podemos fazê-lo, sendo capazes de perceber o que está errado com o mundo, o que precisa ser modificado, quais são os pontos problemáticos, e ter força e coragem para extirpá-los.</p><p class=\"q-fonte\">BAUMAN, Z. apud OLIVEIRA, D. Bauman: para que a utopia renasça, é preciso confiar no potencial humano. Revista Cult, jan. 2017.</p><p>De acordo com o autor, qual é a função da utopia no contexto das transformações sociais?</p>",
+      "alternativas": {
+        "A": "Habilitar memórias afetivas.",
+        "B": "Apontar alternativas possíveis.",
+        "C": "Legitimar experiências pretéritas.",
+        "D": "Perpetuar paradigmas científicos.",
+        "E": "Empreender soluções conclusivas."
+      },
+      "correta": "B",
+      "comentario": "Para Bauman, a utopia nasce da insatisfação com o presente somada à confiança de que os seres humanos podem reformá-lo — ou seja, apontar alternativas possíveis (B), sem se pretender definitiva (E)."
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<p>Uma nova economia surgiu em escala global no último quartel do século XX. Chamo-a de informacional, global e em rede para identificar suas características fundamentais e diferenciadas e enfatizar sua interligação. É informacional porque depende basicamente de sua capacidade de gerar, processar e aplicar de forma eficiente a informação baseada em conhecimentos. É global porque seus componentes estão organizados em escala global, diretamente ou mediante uma rede de conexões entre agentes econômicos. É rede porque é feita em uma rede global de interação entre redes empresariais.</p><p class=\"q-fonte\">CASTELLS, M. A sociedade em rede — a era da informação: economia, sociedade e cultura. São Paulo: Paz e Terra, 1999 (adaptado).</p><p>Qual mudança estrutural é resultado da forma de organização econômica descrita no texto?</p>",
+      "alternativas": {
+        "A": "Fabricação em série.",
+        "B": "Ampliação de estoques.",
+        "C": "Fragilização dos cartéis.",
+        "D": "Padronização de mercadorias.",
+        "E": "Desterritorialização da produção."
+      },
+      "correta": "E",
+      "comentario": "A economia informacional e em rede descrita por Manuel Castells organiza fluxos produtivos em escala planetária, promovendo a desterritorialização da produção (E) — em contraste com a rígida fabricação fordista (A, B, D)."
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>A principal característica da situação social dos anglo-americanos é seu caráter eminentemente democrático. Afirmei anteriormente que reinava uma igualdade muito grande entre os emigrantes que foram se estabelecer na Nova Inglaterra. Para isso contribuiu a influência das leis de sucessão. Estabelecidas de uma maneira, as leis de sucessão reúnem, concentram e agrupam em um só a propriedade e o poder. Estabelecidas por outros princípios, produzem o oposto: dividem, partilham e disseminam os bens e o poder.</p><p class=\"q-fonte\">TOCQUEVILLE, A. A democracia na América. Belo Horizonte: Itatiaia; São Paulo: Edusp, 1977 (adaptado).</p><p>O texto tematiza o papel desempenhado por uma norma na criação de um ambiente propício ao(à)</p>",
+      "alternativas": {
+        "A": "emprego do trabalho escravo.",
+        "B": "consolidação dos valores burgueses.",
+        "C": "banimento das dissidências religiosas.",
+        "D": "contenção da identificação nacionalista.",
+        "E": "hierarquização dos agentes econômicos."
+      },
+      "correta": "B",
+      "comentario": "Tocqueville mostra que leis de sucessão que partilham a herança impedem a concentração aristocrática de terra e poder, estimulando a igualdade entre proprietários e a consolidação dos valores burgueses (B)."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p>A economia das ilegalidades se reestruturou com o desenvolvimento da sociedade capitalista. A ilegalidade dos bens foi separada da ilegalidade dos direitos. Divisão que corresponde a uma oposição de classes, pois, de um lado, a ilegalidade mais acessível às classes populares será a dos bens — transferência violenta das propriedades; de outro, à burguesia, então, se reservará a ilegalidade dos direitos: a possibilidade de desviar seus próprios regulamentos e suas próprias leis; e essa grande redistribuição das ilegalidades se traduzirá até por uma especialização dos circuitos judiciários; para as ilegalidades de bens — para o roubo — os tribunais ordinários e os castigos; para as ilegalidades de direitos — fraudes, evasões fiscais, operações comerciais irregulares — jurisdições especiais com transações, acomodações, multas atenuadas etc.</p><p class=\"q-fonte\">FOUCAULT, M. Vigiar e punir: nascimento da prisão. Petrópolis: Vozes, 1987.</p><p>O texto apresenta uma relação de cálculo político-econômico que caracteriza o poder punitivo por meio da</p>",
+      "alternativas": {
+        "A": "gestão das ilicitudes pelo sistema judicial.",
+        "B": "aplicação das sanções pelo modelo equânime.",
+        "C": "supressão dos crimes pela penalização severa.",
+        "D": "regulamentação dos privilégios pela justiça social.",
+        "E": "repartição de vantagens pela hierarquização cultural."
+      },
+      "correta": "A",
+      "comentario": "Foucault mostra que o sistema judiciário não pune todos de forma igual (eliminando B): ele administra seletivamente cada tipo de ilegalidade conforme a classe social — gestão das ilicitudes pelo sistema judicial (A)."
     }
   ]
 };

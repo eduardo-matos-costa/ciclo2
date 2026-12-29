@@ -110,6 +110,46 @@ window.MISSOES['soc-04'] = {
         'Elimine: A, C, D e E afirmam benefícios (formalização, propriedade, estabilidade fordista, autonomia plena) que o próprio texto desmente.'
       ],
       atalho: 'Aplicativo que define preço e pune recusa sem pagar custos nem previdência = subordinação algorítmica + transferência de riscos.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2021",
+        "enunciado": "<p>O uso de novas tecnologias envolve a assimilação de uma cultura empresarial na qual haja a integração entre as propostas de modernização tecnológica e a racionalização. Nem sempre o uso de novas tecnologias é apenas um processo técnico na medida em que pressupõe uma nova orientação no controle do capital, no processo produtivo e na qualificação da mão de obra. Dos diversos efeitos que derivaram dessa orientação, a terceirização, a precarização e a flexibilização aparecem com constância como características do paradigma flexível, em substituição ao modelo taylorista-fordista.</p><p class=\"q-fonte\">HERÉDIA, V. Novas tecnologias nos processos de trabalho: efeitos da reestruturação produtiva. Scripta Nova, n. 170, ago. 2004 (adaptado).</p><p>O uso de novas tecnologias relacionado ao controle empresarial é criticado no texto em razão da</p>",
+        "alternativas": {
+          "A": "operacionalização da tarefa laboral.",
+          "B": "capacitação de profissionais liberais.",
+          "C": "fragilização das relações de trabalho.",
+          "D": "hierarquização dos cargos executivos.",
+          "E": "aplicação dos conhecimentos da ciência."
+        },
+        "correta": "C"
+      },
+      "passos": [
+        "O comando pergunta a razão da <i>crítica</i> no texto — procure efeitos negativos.",
+        "A última frase cita três efeitos centrais do paradigma flexível: \"terceirização, precarização e flexibilização\".",
+        "Todos esses fenômenos convergem para a <b>fragilização das relações de trabalho</b> (C)."
+      ],
+      "atalho": "Terceirização + precarização + flexibilização = fragilização dos vínculos trabalhistas (acumulação flexível)."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2020",
+        "enunciado": "<p>O toyotismo, a partir dos anos 1970, teve grande impacto no mundo ocidental, quando se mostrou para os países avançados como uma opção possível para a superação de uma crise de acumulação.</p><p class=\"q-fonte\">ANTUNES, R. Os sentidos do trabalho: ensaio sobre a afirmação e a negação do trabalho. São Paulo: Boitempo, 2009 (adaptado).</p><p>A característica organizacional do modelo em questão, requerida no contexto de crise, foi o(a)</p>",
+        "alternativas": {
+          "A": "expansão dos grandes estoques.",
+          "B": "incremento da fabricação em massa.",
+          "C": "adequação da produção à demanda.",
+          "D": "aumento da mecanização do trabalho.",
+          "E": "centralização das etapas de planejamento."
+        },
+        "correta": "C"
+      },
+      "passos": [
+        "O toyotismo nasceu para substituir o modelo fordista rígido numa crise de superprodução/acumulação.",
+        "Sua marca principal é o sistema <i>just in time</i>: estoque mínimo e <b>adequação da produção à demanda</b> (C).",
+        "Grandes estoques (A) e fabricação em massa (B) são marcas opostas (fordismo), e planejamento centralizado (E) é típico do taylorismo."
+      ],
+      "atalho": "Fordismo = produção em massa + estoque grande. Toyotismo = produção sob demanda (just in time) + estoque mínimo."
     }
   ],
 
@@ -192,6 +232,58 @@ window.MISSOES['soc-04'] = {
       },
       correta: 'D',
       comentario: 'O conceito sociológico (trabalhado por autores como Ricardo Antunes, Giovanni Alves e Byung-Chul Han / Ludmila Abílio) mostra que a gestão por metas gamificadas somada à ideologia do "empreendedor de si mesmo" captura a subjetividade do trabalhador: ele se submete a jornadas exaustivas e se culpa pelo cansaço ou baixa renda (autoexploração), ocultando a relação de subordinação sob a aparência de liberdade. A, B, C e E descrevem ilusões desmentidas pela análise crítica.'
+    },
+    {
+      "ano": "ENEM 2021",
+      "enunciado": "<p>Seu turno de trabalho acabou, você já está em casa e é hora do jantar da família. Mas, em vez de relaxar, você começa a pensar na possibilidade de ter recebido alguma mensagem importante no e-mail profissional ou no grupo de WhatsApp da empresa. Imediatamente, você fica distante. Momentos depois, com alguns toques na tela do celular, você está de volta ao ambiente de trabalho. O jantar e a família ficaram em segundo plano.</p><p class=\"q-fonte\">A simples vontade de checar mensagens do trabalho pós-expediente prejudica sua saúde e a de sua família. Disponível em: www.bbc.com. Acesso em: 4 dez. 2018.</p><p>O texto indica práticas nas relações cotidianas do trabalho que causam para o indivíduo a</p>",
+      "alternativas": {
+        "A": "proteção da vida privada.",
+        "B": "ampliação de atividades extras.",
+        "C": "elevação de etapas burocráticas.",
+        "D": "diversificação do lazer recreativo.",
+        "E": "desobrigação de afazeres domésticos."
+      },
+      "correta": "B",
+      "comentario": "Ao checar e-mails e grupos profissionais fora do expediente, o trabalhador estende informalmente sua jornada dentro de casa — ampliando suas atividades extras de trabalho (B) e prejudicando o descanso."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p>Por trás da \"mágica\" do Google Assistant de sua capacidade de interpretar 26 idiomas está uma enorme equipe de linguistas distribuídos globalmente, trabalhando como subcontratados, que devem rotular tediosamente os dados de treinamento para que funcione. Eles ganham baixos salários e são rotineiramente forçados a trabalhar horas extras não remuneradas. A inteligência artificial não funciona com um pozinho mágico. Ela funciona por meio de trabalhadores que treinam algoritmos incansavelmente até que eles automatizem seus próprios trabalhos.</p><p class=\"q-fonte\">A Inteligência Artificial (IA) da economia freelancer está vindo atrás de você. Disponível em: https://mittechreview.com.br. Acesso em: 6 out. 2021 (adaptado).</p><p>O texto critica a mudança tecnológica em razão da seguinte consequência:</p>",
+      "alternativas": {
+        "A": "Diversificação da função.",
+        "B": "Mobilidade da população.",
+        "C": "Autonomia do empregado.",
+        "D": "Concentração da produção.",
+        "E": "Invisibilidade do profissional."
+      },
+      "correta": "E",
+      "comentario": "A aparência de \"mágica\" automática da IA oculta o trabalho humano mal remunerado e subcontratado que treina os algoritmos, produzindo a invisibilidade do profissional (E)."
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>Nas últimas décadas, uma acentuada feminização no mundo do trabalho vem ocorrendo. Se a participação masculina pouco cresceu no período pós-1970, a intensificação da inserção das mulheres foi o traço marcante. Entretanto, essa presença feminina se dá mais no espaço dos empregos precários, onde a exploração, em grande medida, se encontra mais acentuada.</p><p class=\"q-fonte\">NOGUEIRA, C. M. As trabalhadoras do telemarketing: uma nova divisão sexual do trabalho? In: ANTUNES, R. et al. Infoproletários: degradação real do trabalho virtual. São Paulo: Boitempo, 2009.</p><p>A transformação descrita no texto tem sido insuficiente para o estabelecimento de uma condição de igualdade de oportunidade em virtude da(s)</p>",
+      "alternativas": {
+        "A": "estagnação de direitos adquiridos e do anacronismo da legislação vigente.",
+        "B": "manutenção do status quo gerencial e dos padrões de socialização familiar.",
+        "C": "desestruturação da herança patriarcal e das mudanças do perfil ocupacional.",
+        "D": "disputas na composição sindical e da presença na esfera político-partidária.",
+        "E": "exigências de aperfeiçoamento profissional e de habilidades na competência diretiva."
+      },
+      "correta": "B",
+      "comentario": "Apesar do aumento da entrada feminina no mercado, a concentração em cargos precários persiste pela manutenção da hierarquia gerencial tradicional e dos papéis familiares desiguais (status quo gerencial e socialização familiar, B)."
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<p>No sistema capitalista, as muitas manifestações de crise criam condições que forçam a algum tipo de racionalização. Em geral, essas crises periódicas têm o efeito de expandir a capacidade produtiva e de renovar as condições de acumulação. Podemos conceber cada crise como uma mudança do processo de acumulação para um nível novo e superior.</p><p class=\"q-fonte\">HARVEY, D. A produção capitalista do espaço. São Paulo: Annablume, 2005 (adaptado).</p><p>A condição para a inclusão dos trabalhadores no novo processo produtivo descrito no texto é a</p>",
+      "alternativas": {
+        "A": "associação sindical.",
+        "B": "participação eleitoral.",
+        "C": "migração internacional.",
+        "D": "qualificação profissional.",
+        "E": "regulamentação funcional."
+      },
+      "correta": "D",
+      "comentario": "Cada reestruturação pós-crise eleva o patamar tecnológico e produtivo; para manter-se inserido nesse novo nível, o trabalhador precisa atender às exigências de qualificação profissional (D)."
     }
   ]
 };

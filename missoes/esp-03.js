@@ -127,6 +127,46 @@ window.MISSOES['esp-03'] = {
         'Apenas a alternativa C traz as duas equivalências idiomáticas corretas.'
       ],
       atalho: 'Nunca aceite a tradução literal de uma expressão idiomática ("pilhas", "jogar fora"): leia a situação prática do diálogo e o sentido aparece.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2020",
+        "enunciado": "<p><i>Pablo Pueblo</i>, canção de Rubén Blades. Versos selecionados. A canção narra um homem cansado (\"Pablo Pueblo\") que volta do trabalho em silêncio, sem pressa, para o mesmo bairro de sempre, poste na esquina, lixo à frente, barulho de cantina. Ele chega ao zaguão escuro e revê nas paredes os velhos panfletos políticos que prometiam futuro.</p><blockquote><p>\"Regresa un hombre en silencio<br>De su trabajo cansado (...)<br>Y en su cara se dibuja<br>la decepción de la espera.\"</p></blockquote><p class=\"q-fonte\">BLADES, R. Disponível em: http://rubenblades.com. Acesso em: 26 jun. 2012 (fragmento).</p><p>Rubén Blades é um compositor panamenho de canções socialmente engajadas. O título <i>Pablo Pueblo</i>, associado ao conteúdo da letra da canção, revela uma crítica social ao</p>",
+        "alternativas": {
+          "A": "contrapor a individualidade de um sujeito a uma estrutura social marcada pela decepção na atuação política.",
+          "B": "demonstrar que o problema sofrido pelo indivíduo atinge toda a comunidade.",
+          "C": "relativizar a importância que se dá ao sofrimento individual em uma estrutura social baseada na exploração.",
+          "D": "descrever a vida de um sujeito que nunca resolve suas inquietações e, por isso, mantém-se silencioso.",
+          "E": "usar um apelido jocoso para designar a atuação de um indivíduo em seu próprio bairro."
+        },
+        "correta": "A"
+      },
+      "passos": [
+        "Repare no título simbólico: \"Pablo\" (nome individual comum) + \"Pueblo\" (povo). Ele une o drama pessoal à realidade coletiva.",
+        "Os panfletos eleitorais velhos nas paredes e \"la decepción de la espera\" revelam promessas políticas frustradas.",
+        "A crítica se constrói ao <b>contrapor a individualidade de um sujeito a uma estrutura social marcada pela decepção na atuação política</b> (A)."
+      ],
+      "atalho": "Nome genérico + \"Pueblo\" em canção de protesto latino-americana = um rosto individual representando a frustração política coletiva."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2023",
+        "enunciado": "<p><i>Que quede claro</i>, canção da banda cubana Orishas. Versos selecionados. A canção narra um episódio real de racismo no metrô de Barcelona: um homem branco agride verbalmente e fisicamente uma mulher negra, e o crime fica impune.</p><blockquote><p>\"Cómo es posible que se cierren<br>tantas bocas, tantos ojos,<br>tantas puertas, muchas mentes ante un<br>acto xenofóbico sin precedentes.\" (...)<br>\"Y aún anda suelto, aún anda suelto...\"</p></blockquote><p class=\"q-fonte\">ORISHAS. In: Cosita buena. Delaware: Suerte Publishing LLC, 2008.</p><p>A letra da canção <i>Que quede claro</i>, da banda cubana Orishas, revela o(a)</p>",
+        "alternativas": {
+          "A": "indignação diante do desrespeito à diversidade.",
+          "B": "violência característica das grandes metrópoles.",
+          "C": "preconceito da sociedade com relação ao misticismo.",
+          "D": "descuido da população com os sonhos dos imigrantes.",
+          "E": "falta de segurança existente no transporte público urbano."
+        },
+        "correta": "A"
+      },
+      "passos": [
+        "A pergunta retórica inicial expressa revolta contra o silêncio coletivo diante de um ato xenofóbico e racista no metrô.",
+        "O refrão \"Y aún anda suelto\" reforça a denúncia de impunidade.",
+        "Reduzir o caso a violência urbana genérica (B) ou segurança no metrô (E) apaga o racismo/xenofobia denunciado; a resposta correta é <b>indignação diante do desrespeito à diversidade</b> (A)."
+      ],
+      "atalho": "Em letras de denúncia de racismo/xenofobia, descarte alternativas que generalizam o crime como simples \"violência urbana\"."
     }
   ],
 
@@ -227,6 +267,45 @@ window.MISSOES['esp-03'] = {
       },
       correta: 'A',
       comentario: 'O cartaz mostra compreensão e acolhimento, e a sinopse mostra que o olhar interessado do professor de arte transforma a vida de Ishaan — juntos, confirmam que um olhar diferenciado gera mudanças.'
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<blockquote><p><b>Que hay de cierto en la fábula de la cigarra y la hormiga</b></p><p>Cuenta una conocida fábula que (...) una cigarra se encontró sin alimento y decidió pedir a su vecina, la hormiga, algo que llevarse a la boca. Esta le ofreció granos de arroz acompañados de una moraleja: más vale prevenir que lamentar. (...) En cuanto a las cigarras, no se les puede acusar de perezosas.</p></blockquote><p class=\"q-fonte\">Disponível em: www.muyinteresante.es. Acesso em: 31 out. 2012 (adaptado).</p><p>A fábula é um gênero de ampla divulgação frequentemente revisitado com diversos objetivos. No texto, a fábula <i>A cigarra e a formiga</i> é retomada para</p>",
+      "alternativas": {
+        "A": "apresentar ao leitor um ensinamento moral.",
+        "B": "reforçar o estereótipo associado às cigarras.",
+        "C": "descrever o comportamento dos insetos na natureza.",
+        "D": "expor a superioridade das formigas em relação às cigarras.",
+        "E": "descrever a relação social entre formigas e cigarras na natureza."
+      },
+      "correta": "C",
+      "comentario": "O texto de divulgação científica retoma a fábula apenas como gancho inicial para contrastá-la com fatos biológicos reais sobre formigas e cigarras — descrevendo o comportamento dos insetos na natureza (C) e rejeitando o rótulo de preguiçosas (B)."
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<p><i>Los niños de nuestro olvido</i>, canção de Mercedes Sosa. Versos selecionados. A canção descreve crianças em situação de rua: um menino inventa um lar com cola, outro foge de balas, outra pede esmola em bar.</p><blockquote><p>\"Si las flores del futuro<br>crecen con tanto dolor<br>seguramente mañana<br>será un mañana sin sol.\"</p></blockquote><p class=\"q-fonte\">SOSA, M. In: Corazón libre. Argentina: E.D.G.E., 2004 (fragmento).</p><p>No texto, a expressão \"un mañana sin sol\" é usada para concluir uma crítica ao(à)</p>",
+      "alternativas": {
+        "A": "descaso diante da problemática de crianças em situação de rua.",
+        "B": "violência característica do cotidiano das grandes metrópoles.",
+        "C": "estímulo à mendicância nos centros urbanos.",
+        "D": "tendência de informalização do trabalho.",
+        "E": "falta de serviços de saúde adequados."
+      },
+      "correta": "A",
+      "comentario": "\"Un mañana sin sol\" (um amanhã sem sol/sem esperança) sintetiza a denúncia do abandono e do descaso social diante das crianças em situação de rua descritas na canção (A)."
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<blockquote><p><b>Morir muy vivos</b></p><p>No todo es perder, es cierto. (...) Uno siempre puede intentar sacarse alguna de las piedras que lleva a la espalda (...) Porque la vejez no está reñida con la audacia. Debemos aspirar a morir muy vivos.</p></blockquote><p class=\"q-fonte\">MONTERO, R. Disponível em: https://elpais.com. Acesso em: 4 dez. 2017.</p><p>Nesse texto, ao utilizar a expressão \"morir muy vivos\", a escritora Rosa Montero evidencia a importância de se</p>",
+      "alternativas": {
+        "A": "acumular sabedoria com o passar do tempo.",
+        "B": "observar o impacto dos anos sobre o corpo.",
+        "C": "rever os erros e os acertos de sua trajetória.",
+        "D": "desfrutar de todas as fases da vida.",
+        "E": "libertar das amarras sociais."
+      },
+      "correta": "D",
+      "comentario": "Ao afirmar que \"la vejez no está reñida con la audacia\" (a velhice não está brigada com a ousadia) e defender \"morir muy vivos\", a autora valoriza desfrutar plenamente de todas as fases da vida (D)."
     }
   ]
 };

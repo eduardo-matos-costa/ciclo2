@@ -1,5 +1,5 @@
 /* Service Worker leve: cache-first para assets versionados (?v=) e imagens; network-first para HTML/raiz */
-var CACHE = 'promover-enem-20261229cloud7';
+var CACHE = 'promover-enem-20261229cloud8';
 var CORE = [
   './',
   './index.html',
@@ -9,27 +9,27 @@ var CORE = [
   './img/icon-192.png',
   './img/icon-512.png',
   './img/apple-touch-icon.png',
-  './css/style.css?v=20261229cloud7',
-  './css/mobile.css?v=20261229cloud7',
-  './js/mapa.js?v=20261229cloud7',
-  './js/motor.js?v=20261229cloud7',
-  './js/vendor/chart.umd.min.js?v=20261229cloud7',
-  './js/temas.js?v=20261229cloud7',
-  './js/config-cloud.js?v=20261229cloud7',
-  './js/supabase-lite.js?v=20261229cloud7',
-  './js/cloud.js?v=20261229cloud7',
-  './js/ui.js?v=20261229cloud7',
-  './js/temas-redacao.js?v=20261229cloud7',
-  './js/lembretes.js?v=20261229cloud7',
-  './js/tutorial.js?v=20261229cloud7',
-  './js/onboarding.js?v=20261229cloud7',
-  './js/painel.js?v=20261229cloud7',
-  './js/missao.js?v=20261229cloud7',
-  './js/simulados.js?v=20261229cloud7',
-  './js/dominio.js?v=20261229cloud7',
-  './js/mobile.js?v=20261229cloud7',
-  './js/app.js?v=20261229cloud7',
-  './js/professor.js?v=20261229cloud7'
+  './css/style.css?v=20261229cloud8',
+  './css/mobile.css?v=20261229cloud8',
+  './js/mapa.js?v=20261229cloud8',
+  './js/motor.js?v=20261229cloud8',
+  './js/vendor/chart.umd.min.js?v=20261229cloud8',
+  './js/temas.js?v=20261229cloud8',
+  './js/config-cloud.js?v=20261229cloud8',
+  './js/supabase-lite.js?v=20261229cloud8',
+  './js/cloud.js?v=20261229cloud8',
+  './js/ui.js?v=20261229cloud8',
+  './js/temas-redacao.js?v=20261229cloud8',
+  './js/lembretes.js?v=20261229cloud8',
+  './js/tutorial.js?v=20261229cloud8',
+  './js/onboarding.js?v=20261229cloud8',
+  './js/painel.js?v=20261229cloud8',
+  './js/missao.js?v=20261229cloud8',
+  './js/simulados.js?v=20261229cloud8',
+  './js/dominio.js?v=20261229cloud8',
+  './js/mobile.js?v=20261229cloud8',
+  './js/app.js?v=20261229cloud8',
+  './js/professor.js?v=20261229cloud8'
 ];
 
 self.addEventListener('install', function (ev) {

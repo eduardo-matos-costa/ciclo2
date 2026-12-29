@@ -112,6 +112,46 @@ window.MISSOES['bio-05'] = {
         'O álcool <b>inibe a liberação de ADH</b>; com menos ADH, a água deixa de ser reabsorvida nos túbulos coletores e é eliminada na urina. Resposta: <b>A</b>.'
       ],
       atalho: 'Álcool → ↓ ADH → ↓ reabsorção de água no túbulo coletor → urina abundante e diluída.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2022",
+        "enunciado": "<p>Diversas substâncias são empregadas com a intenção de incrementar o desempenho esportivo de atletas de alto nível. O chamado doping sanguíneo, por exemplo, pela utilização da eritropoietina, é proibido pelas principais federações de esportes no mundo. A eritropoietina é um hormônio produzido pelos rins e fígado e sua principal ação é regular o processo de eritropoiese. Seu uso administrado intravenosamente em quantidades superiores àquelas presentes naturalmente no organismo permite que o indivíduo aumente a sua capacidade de realização de exercícios físicos.</p><p>Esse tipo de doping está diretamente relacionado ao aumento da</p>",
+        "alternativas": {
+          "A": "frequência cardíaca.",
+          "B": "capacidade pulmonar.",
+          "C": "massa muscular do indivíduo.",
+          "D": "atividade anaeróbica da musculatura.",
+          "E": "taxa de transporte de oxigênio pelo sangue."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "A eritropoietina (EPO) estimula a medula óssea a produzir mais hemácias (eritropoiese).",
+        "Hemácias carregam hemoglobina, responsável por transportar O₂ aos tecidos.",
+        "Portanto, o aumento de hemácias eleva diretamente a <b>taxa de transporte de oxigênio pelo sangue</b> (E)."
+      ],
+      "atalho": "Eritropoietina → + hemácias → + hemoglobina → + transporte de O₂ para respiração aeróbia muscular."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2023",
+        "enunciado": "<p>Muitas mulheres sofrem com desconfortos nos dias que antecedem a menstruação, a chamada tensão pré-menstrual. Entre outros sintomas, podem ocorrer alterações de humor. Atualmente, acredita-se que os sintomas são resultado da queda na concentração do neurotransmissor serotonina, que, por sua vez, está relacionado com a diminuição na produção dos hormônios ovarianos estrógeno e progesterona, observada nessa fase do ciclo feminino.</p><p class=\"q-fonte\">DIMMOCK, P. W. et al. Efficacy of Selective Serotonin-Reuptake Inhibitors in Premenstrual Syndrome: a Systematic Review. The Lancet, n. 9236, 2000 (adaptado).</p><p>A redução da produção desses hormônios nessa fase está relacionada com o(a)</p>",
+        "alternativas": {
+          "A": "regressão do corpo lúteo ovariano.",
+          "B": "diminuição na produção de ocitocina.",
+          "C": "liberação do gameta feminino na ovulação.",
+          "D": "aumento nos níveis dos hormônios LH e FSH.",
+          "E": "elevação nos níveis sorológicos de adrenalina."
+        },
+        "correta": "A"
+      },
+      "passos": [
+        "Após a ovulação, o folículo ovariano origina o <b>corpo lúteo</b> (corpo amarelo), que secreta progesterona e estrógeno.",
+        "Não havendo fecundação, o corpo lúteo regride ao final do ciclo menstrual.",
+        "Com essa regressão, despencam estrógeno e progesterona (precipitando a menstruação e a TPM) — alternativa <b>A</b>."
+      ],
+      "atalho": "Queda de estrógeno + progesterona antes da menstruação = regressão do corpo lúteo (sem fecundação)."
     }
   ],
 
@@ -206,6 +246,58 @@ window.MISSOES['bio-05'] = {
       },
       correta: 'C',
       comentario: 'Para que um neurônio dispare e conduza um potencial de ação até o músculo, é indispensável a abertura dos canais de Na⁺ dependentes de voltagem, permitindo a entrada maciça de Na⁺ na célula (despolarização). Ao bloquear esses canais, a tetrodotoxina impede o surgimento e a propagação do impulso nervoso nos neurônios motores, causando paralisia flácida (inclusive do diafragma).'
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<p>No processo de captação da luz pelo olho para a formação de imagens estão envolvidas duas estruturas celulares: os cones e os bastonetes. Os cones são sensíveis à energia dos fótons, e os bastonetes, à quantidade de fótons incidentes.</p><p>Um animal que tem bastonetes mais sensíveis irá</p>",
+      "alternativas": {
+        "A": "apresentar daltonismo.",
+        "B": "perceber cores fora do espectro do visível.",
+        "C": "enxergar bem em ambientes mal iluminados.",
+        "D": "necessitar de mais luminosidade para enxergar.",
+        "E": "fazer uma pequena distinção de cores em ambientes iluminados."
+      },
+      "correta": "C",
+      "comentario": "Cones distinguem cores (energia/comprimento de onda); bastonetes detectam intensidade luminosa (quantidade de fótons). Bastonetes mais sensíveis garantem visão eficiente em ambientes com pouca luz (C)."
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<p>O \"The Kidney Project\" é um projeto realizado por cientistas que pretendem desenvolver um rim biônico que executará a maioria das funções biológicas do órgão. Esse projeto significará melhoria na qualidade de vida para quem depende da hemodiálise.</p><p class=\"q-fonte\">Disponível em: https://pharm.ucsf.edu. Acesso em: 26 abr. 2019 (adaptado).</p><p>O dispositivo criado promoverá diretamente a</p>",
+      "alternativas": {
+        "A": "remoção de ureia.",
+        "B": "excreção de lipídios.",
+        "C": "síntese de vasopressina.",
+        "D": "transformação de amônia.",
+        "E": "fabricação de aldosterona."
+      },
+      "correta": "A",
+      "comentario": "A função central da filtração renal (e da hemodiálise) é a remoção de ureia e outras excretas nitrogenadas do sangue (A). Converter amônia em ureia ocorre no fígado (D), vasopressina vem da hipófise (C) e aldosterona das suprarrenais (E)."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p>Na fertilização <i>in vitro</i>, espermatozoides são adicionados aos gametas femininos retirados de uma mulher. Após o período de incubação, a fecundação é favorecida pela ação de enzimas. Em um procedimento realizado, observou-se que nenhum dos gametas femininos foi fertilizado e, posteriormente, verificou-se que havia sido adicionado, equivocadamente, um coquetel de inibidores das enzimas do acrossomo, no lugar de um dos nutrientes constituintes do meio de cultura.</p><p>O coquetel de inibidores impediu o(a)</p>",
+      "alternativas": {
+        "A": "formação do pronúcleo masculino.",
+        "B": "início da divisão mitótica do zigoto.",
+        "C": "término da segunda divisão meiótica do ovócito.",
+        "D": "passagem do espermatozoide pela corona radiata e zona pelúcida.",
+        "E": "fusão das membranas plasmáticas do ovócito e do espermatozoide."
+      },
+      "correta": "D",
+      "comentario": "As enzimas do acrossomo (como hialuronidase e acrosina) digerem as camadas protetoras do ovócito. Inibindo essas enzimas, impede-se a passagem do espermatozoide pela corona radiata e zona pelúcida (D)."
+    },
+    {
+      "ano": "ENEM 2021",
+      "enunciado": "<p>Um dos exames clínicos mais tradicionais para medir a capacidade reflexa dos indivíduos é o exame do reflexo patelar. Esse exame consiste na estimulação da patela, um pequeno osso localizado na parte anterior da articulação do joelho, com um pequeno martelo. A resposta reflexa ao estímulo é caracterizada pelo levantamento da perna em que o estímulo foi aplicado.</p><p>Qual região específica do sistema nervoso coordena essa resposta?</p>",
+      "alternativas": {
+        "A": "Ponte.",
+        "B": "Medula.",
+        "C": "Cerebelo.",
+        "D": "Hipotálamo.",
+        "E": "Neuro-hipófise."
+      },
+      "correta": "B",
+      "comentario": "O reflexo patelar é um arco reflexo rápido coordenado diretamente pela medula espinhal (B), antes mesmo de o impulso sensorial chegar ao encéfalo."
     }
   ]
 };

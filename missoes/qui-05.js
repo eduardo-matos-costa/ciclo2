@@ -111,6 +111,32 @@ window.MISSOES['qui-05'] = {
         'C₁₀H₁₈O − 2 H = <b>C₁₀H₁₆O</b>. D e E têm dois oxigênios, o que seria ácido ou éster.'
       ],
       atalho: 'Álcool secundário → cetona: tire 2 H e não mexa no resto.'
+    },
+    {
+      questao: {
+        ano: 'ENEM 2023',
+        enunciado: '<p>Entre os medicamentos mais comuns consumidos para o alívio da dor está o ibuprofeno, um composto quiral, comercializado como fármaco opticamente puro, ou seja, sem a mistura com outro isômero óptico. Destacam-se também os princípios ativos a seguir, presentes em outros medicamentos para o alívio da dor.</p>' +
+          '<p>O princípio ativo que apresenta o mesmo tipo de isomeria espacial que o ibuprofeno é o(a)</p>',
+        imagem: {
+          src: 'img/missoes/qui-05/ibuprofeno-estruturas.webp',
+          alt: 'Fórmula estrutural do ibuprofeno e dos cinco princípios ativos: fenacetina (A), paracetamol (B), dipirona sódica (C), diclofenaco sódico (D) e butilbrometo de escopolamina (E)',
+          legenda: 'Procure a molécula que apresenta carbono quiral (quatro ligantes diferentes).'
+        },
+        alternativas: {
+          A: 'fenacetina.',
+          B: 'paracetamol.',
+          C: 'dipirona sódica.',
+          D: 'diclofenaco sódico.',
+          E: 'butilbrometo de escopolamina.'
+        },
+        correta: 'E'
+      },
+      passos: [
+        'As expressões <i>composto quiral</i> e <i>opticamente puro</i> indicam que o tipo de isomeria espacial cobrado é a <b>isomeria óptica</b>, exigindo pelo menos um carbono quiral (sp³ ligado a quatro grupos distintos).',
+        'No ibuprofeno, o carbono ligado à carboxila (—COOH) tem quatro ligantes diferentes: anel aromático, metila, carboxila e hidrogênio.',
+        'Fenacetina, paracetamol, dipirona sódica e diclofenaco sódico não possuem carbono com quatro ligantes distintos. Já o <b>butilbrometo de escopolamina</b> apresenta carbonos quirais (inclusive evidenciados pelas ligações em cunha cheia e tracejada).'
+      ],
+      atalho: 'Cunhas cheias e tracejadas na estrutura indicam representação tridimensional (estereoquímica) — ótimo atalho visual para localizar carbono quiral.'
     }
   ],
 
@@ -182,6 +208,25 @@ window.MISSOES['qui-05'] = {
       alternativas: { A: 'I', B: 'II', C: 'III', D: 'IV', E: 'V' },
       correta: 'D',
       comentario: 'Para ter isomeria geométrica (cis-trans), cada carbono da dupla C=C precisa ter dois ligantes diferentes entre si; para ter isomeria óptica, a molécula precisa de carbono quiral (sp³ ligado a quatro grupos diferentes). Em IV (CH₃—CH(Cl)—CH=CH—CH₃), cada carbono da dupla liga-se a H e a um grupo carbônico distinto (tem cis-trans) e o carbono do grupo —CH(Cl)— liga-se a —H, —Cl, —CH₃ e —CH=CH—CH₃ (é quiral). Em V há carbono quiral, mas um dos carbonos da dupla possui duas metilas iguais, eliminando a isomeria geométrica; II tem só geométrica; III tem só óptica; I não tem nenhuma.'
+    },
+    {
+      ano: 'ENEM 2024',
+      enunciado: '<p>Os pesticidas naturais vêm sendo utilizados no controle de pragas e doenças agrícolas por serem menos nocivos ao ambiente e biodegradáveis. Os compostos 1 e 2 estão envolvidos nas respostas de defesa das plantas, e os grupos funcionais neles presentes são importantes para suas propriedades no controle de pragas.</p>' +
+        '<p>Qual é a função orgânica correspondente ao grupo funcional comum presente nesses dois compostos?</p>',
+      imagem: {
+        src: 'img/missoes/qui-05/pesticidas-naturais.webp',
+        alt: 'Estruturas químicas do Composto 1 (ácido salicílico) e do Composto 2 (ácido jasmônico)',
+        legenda: 'Compare os grupos funcionais oxigenados e insaturações nas duas estruturas.'
+      },
+      alternativas: {
+        A: 'Ácido carboxílico',
+        B: 'Cetona',
+        C: 'Alceno',
+        D: 'Álcool',
+        E: 'Fenol'
+      },
+      correta: 'A',
+      comentario: 'O único grupo funcional presente nos dois compostos é a carboxila (—COOH), que caracteriza a função ácido carboxílico. O Composto 1 tem também fenol (ausente no 2), enquanto o Composto 2 tem cetona e alceno (ausentes no 1).'
     }
   ]
 };

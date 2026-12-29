@@ -187,6 +187,45 @@ window.MISSOES['fis-04'] = {
       },
       correta: 'E',
       comentario: 'Primeiro converta a velocidade: 72 km/h ÷ 3,6 = 20 m/s. Pela conservação da quantidade de movimento na colisão inelástica: 1 200 × 20 = (1 200 + 1 800) · v ⇒ 24 000 = 3 000 · v ⇒ v = 8,0 m/s. Na frenagem até parar (v_f = 0), por Torricelli: 0² = 8,0² + 2 · (−4,0) · Δs ⇒ 8 · Δs = 64 ⇒ Δs = 8,0 m. A alternativa D esquece o fator 2 na equação de Torricelli, e C faz a média simples das velocidades.'
+    },
+    {
+      ano: 'ENEM 2020',
+      enunciado: '<p>Nos desenhos animados, com frequência se vê um personagem correndo na direção de um abismo, mas, ao invés de cair, ele continua andando no vazio e só quando percebe que não há nada sob seus pés é que ele para de andar e cai verticalmente. No entanto, para observar uma trajetória de queda num experimento real, pode-se lançar uma bolinha, com velocidade constante (V₀), sobre a superfície de uma mesa e verificar o seu movimento de queda até o chão.</p>' +
+        '<p>Qual figura melhor representa a trajetória de queda da bolinha?</p>',
+      imagem: {
+        src: 'img/missoes/fis-04/trajetoria-bolinha.webp',
+        alt: 'Cinco trajetórias possíveis (A a E) para uma bolinha lançada horizontalmente de uma mesa até o solo',
+        legenda: 'Considere a composição do movimento horizontal uniforme com a queda livre vertical.'
+      },
+      alternativas: {
+        A: 'Trajetória A (linha horizontal contínua sem cair).',
+        B: 'Trajetória B (linha reta inclinada até o solo).',
+        C: 'Trajetória C (trecho horizontal seguido de queda vertical em ângulo reto).',
+        D: 'Trajetória D (parábola saindo da borda da mesa e inclinando-se progressivamente para baixo).',
+        E: 'Trajetória E (curva que chega verticalmente ao solo).'
+      },
+      correta: 'D',
+      comentario: 'No lançamento horizontal, os movimentos são independentes: na horizontal a velocidade permanece constante (V₀), enquanto na vertical a bolinha sofre aceleração da gravidade em queda livre. A composição gera um arco de parábola que sai tangente à horizontal na borda da mesa e se inclina cada vez mais para baixo ao longo da queda, mantendo sempre componente horizontal diferente de zero — o que corresponde à trajetória D.'
+    },
+    {
+      ano: 'ENEM 2022',
+      enunciado: '<p>Tribologia é o estudo da interação entre duas superfícies em contato, como desgaste e atrito, sendo de extrema importância na avaliação de diferentes produtos e de bens de consumo em geral. Para testar a conformidade de uma muleta, realiza-se um ensaio tribológico, pressionando-a verticalmente contra o piso com uma força F, conforme ilustra a imagem, em que CM representa o centro de massa da muleta.</p>' +
+        '<p>Mantendo-se a força F paralela à muleta, varia-se lentamente o ângulo entre a muleta e a vertical, até o máximo ângulo imediatamente anterior ao de escorregamento, denominado ângulo crítico. Esse ângulo também pode ser calculado a partir da identificação dos pontos de aplicação, da direção e do sentido das forças peso P, normal N e de atrito estático f<sub>e</sub>.</p>' +
+        '<p>O esquema que representa corretamente todas as forças que atuam sobre a muleta quando ela atinge o ângulo crítico é:</p>',
+      imagem: {
+        src: 'img/missoes/fis-04/muleta-forcas-ae.webp',
+        alt: 'Cinco esquemas de forças (A a E) mostrando F, peso P, normal N e atrito estático fe atuando sobre a muleta inclinada',
+        legenda: 'Verifique o ponto de aplicação correto de cada força (CM versus ponto de contato com o piso).'
+      },
+      alternativas: {
+        A: 'Esquema A (P, N e fₑ aplicados no ponto de contato com o piso).',
+        B: 'Esquema B (P e N no CM, fₑ no piso).',
+        C: 'Esquema C (P e N no piso, fₑ no CM).',
+        D: 'Esquema D (P, N e fₑ aplicados no CM).',
+        E: 'Esquema E (P aplicado no CM para baixo; N e fₑ aplicados no ponto de contato com o piso).'
+      },
+      correta: 'E',
+      comentario: 'A força peso (P) é aplicada no centro de massa (CM), apontando verticalmente para baixo. Já as forças de contato com o solo atuam no ponto de contato da base da muleta com o piso: a normal (N) aponta verticalmente para cima e o atrito estático (fₑ) aponta na horizontal para a direita, opondo-se à tendência de escorregamento para a esquerda. Portanto, o esquema correto é o E.'
     }
   ]
 };

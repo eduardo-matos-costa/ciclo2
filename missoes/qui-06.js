@@ -101,6 +101,34 @@ window.MISSOES['qui-06'] = {
         'P = 0,1 × 0,082 × 923 ÷ 0,1 ≈ <b>76 atm</b>.'
       ],
       atalho: 'Usar 650 em vez de 923 dá cerca de 53 (D). Deixar o volume em mL dá um número mil vezes menor.'
+    },
+    {
+      questao: {
+        ano: 'ENEM 2023',
+        enunciado: '<p>Um assistente de laboratório precisou descartar sete frascos de solução de nitrato de mercúrio(I). Cada frasco continha 5,25 g de Hg₂(NO₃)₂ dissolvidos em água. Sabendo que o Hg₂Cl₂ tem solubilidade muito baixa, ele optou por retirar o mercúrio por precipitação com cloreto de sódio, conforme a equação química.</p>' +
+          '<p class="q-eq">Hg₂(NO₃)₂(aq) + 2 NaCl(aq) → Hg₂Cl₂(s) + 2 NaNO₃(aq)</p>' +
+          '<p>O assistente aumentou a massa de NaCl adicionada em cada frasco, de 0,2 g no frasco I até 1,4 g no frasco VII, em intervalos de 0,2 g. O produto foi filtrado, seco e pesado. Massas molares: Hg₂(NO₃)₂ 525 g mol⁻¹, NaCl 58 g mol⁻¹, Hg₂Cl₂ 472 g mol⁻¹.</p>' +
+          '<p>Qual foi o gráfico obtido pelo assistente de laboratório?</p>',
+        imagem: {
+          src: 'img/missoes/qui-06/graficos-mercurio.webp',
+          alt: 'Cinco gráficos (A a E) relacionando a massa de Hg2Cl2 formada em função da massa de NaCl adicionada (de 0,0 a 1,4 g)',
+          legenda: 'Identifique o ponto em que todo o Hg₂(NO₃)₂ é consumido e a massa de precipitado atinge o patamar.'
+        },
+        alternativas: {
+          A: 'Gráfico A (parte de 0, cresce e estabiliza em ~4,7 g perto de 0,58 g de NaCl).',
+          B: 'Gráfico B (parte de 0, cresce e estabiliza em ~4,7 g perto de 1,16 g de NaCl).',
+          C: 'Gráfico C (parte de 0 e cresce continuamente até 1,4 g de NaCl sem estabilizar).',
+          D: 'Gráfico D (parte de ~2,5 g e estabiliza perto de 1,16 g de NaCl).',
+          E: 'Gráfico E (parte de ~5,3 g e cresce levemente até 1,4 g de NaCl).'
+        },
+        correta: 'B'
+      },
+      passos: [
+        'A quantidade de Hg₂(NO₃)₂ é fixa em todos os frascos: n = 5,25 ÷ 525 = <b>0,0100 mol</b>.',
+        'Pela estequiometria 1 : 2, consumir todo o mercúrio exige 0,0200 mol de NaCl, ou seja: m(NaCl) = 0,0200 × 58 = <b>1,16 g</b>.',
+        'Abaixo de 1,16 g, o NaCl é o reagente limitante e a massa de Hg₂Cl₂ cresce em linha reta a partir de zero. A partir de 1,16 g, o mercúrio se esgota e a massa de precipitado estaciona em 0,0100 × 472 = <b>4,72 g</b>, correspondendo ao <b>gráfico B</b>.'
+      ],
+      atalho: 'Esquecer o coeficiente 2 do NaCl leva a 0,58 g (pegadinha do gráfico A). Confira sempre o balanceamento antes de marcar.'
     }
   ],
 

@@ -117,6 +117,46 @@ window.MISSOES['bio-04'] = {
         'Cuidado com a pegadinha lamarckista em A: o antibiótico <b>seleciona</b> mutantes pré-existentes, ele NÃO "induz mutações benéficas".'
       ],
       atalho: 'Viu "induz mutação" ou "bactéria se acostuma ao remédio" na alternativa? Elimine na hora: evolução por antibiótico é sempre seleção de resistência prévia.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2022",
+        "enunciado": "<p>Antimicrobianos são substâncias naturais ou sintéticas que têm capacidade de matar ou inibir o crescimento de microrganismos. A tabela apresenta uma lista de antimicrobianos hipotéticos, bem como suas ações e efeitos sobre o metabolismo microbiano.</p><table class=\"tab\"><tr><th>Antimicrobiano</th><th>Ação</th><th>Efeito</th></tr><tr><td>1</td><td>Une-se aos ribossomos</td><td>Impede a síntese proteica</td></tr><tr><td>2</td><td>Une-se aos microtúbulos</td><td>Impede a segregação das cromátides</td></tr><tr><td>3</td><td>Une-se aos fosfolipídeos da membrana</td><td>Reduz a permeabilidade da membrana</td></tr><tr><td>4</td><td>Interfere na síntese de timina</td><td>Inibe a síntese de DNA</td></tr><tr><td>5</td><td>Interfere na síntese de uracila</td><td>Impede a síntese de RNA</td></tr></table><p>Qual dos antimicrobianos deve ser utilizado para curar uma infecção causada por um fungo sem afetar as bactérias da microbiota normal do organismo?</p>",
+        "alternativas": {
+          "A": "1",
+          "B": "2",
+          "C": "3",
+          "D": "4",
+          "E": "5"
+        },
+        "correta": "B"
+      },
+      "passos": [
+        "Precisamos de um alvo presente em <b>fungos</b> (eucariotos) e ausente em <b>bactérias</b> (procariontes).",
+        "Ribossomos (1), membrana fosfolipídica (3), DNA com timina (4) e RNA com uracila (5) existem em ambos os grupos.",
+        "<b>Microtúbulos</b> (fuso mitótico) são exclusivos de eucariotos — portanto, o antimicrobiano correto é o <b>2</b> (B)."
+      ],
+      "atalho": "Seletividade antifúngica sem matar bactérias = mirar em estrutura exclusiva de eucarioto (como microtúbulos/núcleo)."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2022",
+        "enunciado": "<p>Entre as diversas técnicas para diagnóstico da covid-19, destaca-se o teste genético. Considerando as diferentes variantes e cargas virais, um exemplo é a PCR, reação efetuada por uma enzima do tipo polimerase. Essa técnica permite identificar, com confiabilidade, o material genético do SARS-CoV-2, um vírus de RNA. Para comprovação da infecção, são coletadas amostras de secreções do indivíduo. Uma etapa que antecede a reação de PCR precisa ser realizada para permitir a amplificação do material genético do vírus.</p><p>Essa etapa deve ser realizada para</p>",
+        "alternativas": {
+          "A": "concentrar o RNA viral para otimizar a técnica.",
+          "B": "identificar nas amostras anticorpos anti-SARS-CoV-2.",
+          "C": "proliferar o vírus em culturas, aumentando a carga viral.",
+          "D": "purificar ácidos nucleicos virais, facilitando a ação da enzima.",
+          "E": "obter moléculas de cDNA viral por meio da transcrição reversa."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "A PCR clássica usa DNA polimerase, que só amplifica <b>DNA</b>.",
+        "Como o SARS-CoV-2 é um vírus de <b>RNA</b>, é necessário convertê-lo antes em DNA complementar (cDNA).",
+        "Essa etapa anterior chama-se transcrição reversa (daí o nome RT-PCR) — alternativa <b>E</b>."
+      ],
+      "atalho": "RT-PCR para vírus de RNA: \"RT\" = Reverse Transcription (RNA → cDNA antes da amplificação)."
     }
   ],
 
@@ -207,6 +247,63 @@ window.MISSOES['bio-04'] = {
       },
       correta: 'D',
       comentario: 'Na vacina de mRNA, o RNA mensageiro carrega apenas a receita de uma proteína específica e inofensiva da superfície do vírus (o antígeno, como a proteína Spike). No citoplasma, os ribossomos da célula hospedeira fazem a <b>tradução</b> desse mRNA, produzindo a proteína antigênica, que é então apresentada ao sistema imune. O organismo monta uma <b>resposta imune ativa</b>, gerando anticorpos específicos e células de memória. O mRNA não entra no núcleo nem altera o DNA (refuta A), não codifica anticorpos prontos (refuta B) e não forma vírus completo (refuta C).'
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<p>A esquistossomose (barriga-d'água) caracteriza-se pela inflamação do fígado e do baço causada pelo verme <i>Schistosoma mansoni</i>. O contágio ocorre depois que larvas do verme são liberadas na água pelo caramujo do gênero <i>Biomphalaria</i>, e penetram na pele humana. O tratamento tradicional utiliza medicamentos por via oral para matar o parasita dentro do corpo. Uma nova estratégia baseia-se em vacina, feita a partir de proteína extraída do verme, que induz o organismo a produzir anticorpos para combater e prevenir a doença.</p><p class=\"q-fonte\">Instituto Oswaldo Cruz/Fiocruz. Disponível em: http://agencia.fiocruz.br. Acesso em: 3 maio 2019 (adaptado).</p><p>Uma vantagem da vacina em relação ao tratamento tradicional é que ela poderá</p>",
+      "alternativas": {
+        "A": "impedir a penetração do parasita pela pele.",
+        "B": "eliminar o caramujo para que não haja contágio.",
+        "C": "impedir o acesso do esquistossomo especificamente para o fígado.",
+        "D": "eliminar o esquistossomo antes que ocorra contato com o organismo.",
+        "E": "eliminar o esquistossomo dentro do organismo antes da manifestação de sintomas."
+      },
+      "correta": "E",
+      "comentario": "A vacina prepara a memória imunológica do corpo com anticorpos específicos, permitindo eliminar o parasita dentro do organismo antes que a doença e os sintomas se manifestem (E), ao contrário do remédio tomado após o adoecimento."
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p>Indústrias farmacêuticas e instituições científicas têm trabalhado no desenvolvimento de diferentes vacinas contra a covid-19. Em algumas, a principal estrutura antigênica é uma proteína de superfície viral chamada espícula (<i>spike</i>). Essa proteína só existe em coronavírus. Ela se liga a receptores de membrana específicos das células humanas por um mecanismo tipo chave-fechadura, e assim os vírus entram nas células.</p><p class=\"q-fonte\">O que são vacinas? Disponível em: www.cienciaviva.pt. Acesso em: 30 nov. 2021 (adaptado).</p><p>Nessas vacinas, essa proteína viral induz a</p>",
+      "alternativas": {
+        "A": "produção de anticorpos específicos contra os vírus.",
+        "B": "imunidade passiva contra o desenvolvimento da doença.",
+        "C": "alteração genômica para formação da memória imunológica.",
+        "D": "neutralização direta dos vírus presentes na circulação sanguínea.",
+        "E": "modificação dos receptores de membrana específicos para o vírus."
+      },
+      "correta": "A",
+      "comentario": "Vacina é imunização ativa (não passiva, B): ao apresentar o antígeno (proteína spike), estimula o sistema imune a produzir anticorpos específicos e células de memória contra o vírus (A)."
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p>O vírus linfotrópico de células T humanas tipo 1 (HTLV-1) é um retrovírus do mesmo grupo do vírus da imunodeficiência humana (HIV). Ambos são transmitidos da mesma forma e infectam as mesmas células de defesa, os linfócitos T. A diferença é que o HTLV-1 estimula o aumento da produção desses linfócitos, enquanto o HIV causa destruição dessas células.</p><p class=\"q-fonte\">ROMANELLI, L. C. F.; CARAMELLI, P.; PROIETTI, A. B. F. C. Revista da Associação Médica Brasileira, v. 56, 2010 (adaptado).</p><p>Uma possível consequência da infecção por HTLV-1 é o desenvolvimento de</p>",
+      "alternativas": {
+        "A": "aids.",
+        "B": "câncer.",
+        "C": "diabetes.",
+        "D": "hepatite B.",
+        "E": "hemorragia."
+      },
+      "correta": "B",
+      "comentario": "Diferente do HIV (que destrói linfócitos e leva à aids), o HTLV-1 estimula a proliferação descontrolada de linfócitos T, podendo provocar leucemia/linfoma — isto é, câncer (B)."
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p>Utilizando-se um mesmo meio nutritivo, três gêneros bacterianos diferentes foram submetidos ao cultivo em tubos de ensaio. Após certo período de crescimento em condições físico-químicas ideais, observou-se que o padrão de distribuição das células ao longo dos tubos era diferente em cada um dos casos.</p><p>Em relação ao metabolismo energético, os microrganismos presentes nos tubos 1, 2 e 3 são classificados, respectivamente, como</p>",
+      "imagem": {
+        "src": "img/missoes/bio-04/tubos-bacterias.webp",
+        "alt": "Três tubos de ensaio mostrando distribuição de bactérias: tubo 1 concentradas na superfície (mais O2), tubo 2 no fundo (menos O2) e tubo 3 por todo o tubo com maior concentração no topo",
+        "legenda": "Relacione a posição das colônias com a presença ou ausência de oxigênio."
+      },
+      "alternativas": {
+        "A": "anaeróbio facultativo, anaeróbio estrito e aeróbio estrito.",
+        "B": "anaeróbio facultativo, aeróbio estrito e anaeróbio estrito.",
+        "C": "aeróbio estrito, anaeróbio estrito e anaeróbio facultativo.",
+        "D": "anaeróbio estrito, aeróbio estrito e anaeróbio facultativo.",
+        "E": "aeróbio estrito, anaeróbio facultativo e anaeróbio estrito."
+      },
+      "correta": "C",
+      "comentario": "Tubo 1: apenas na superfície (onde há mais O₂) = aeróbio estrito. Tubo 2: apenas no fundo (sem O₂) = anaeróbio estrito. Tubo 3: em todo o tubo, preferindo o topo = anaeróbio facultativo. Ordem correta: C."
     }
   ]
 };

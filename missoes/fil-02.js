@@ -119,6 +119,46 @@ window.MISSOES['fil-02'] = {
         'B repete a ética tradicional que Jonas considera insuficiente; C e E contradizem a proposta.'
       ],
       atalho: 'Hans Jonas = poder técnico cresceu → responsabilidade ética tem de alcançar a biosfera e quem ainda não nasceu.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2024",
+        "enunciado": "<p>Bertrand Russell conta a história de um peru que descobrira, em sua primeira manhã na fazenda de perus, que fora alimentado às 9 da manhã. Contudo, ele não tirou conclusões apressadas. Esperou até recolher um grande número de observações do fato de que era alimentado às 9 da manhã e fez essas observações sob uma ampla variedade de circunstâncias, às quartas e quintas-feiras, em dias quentes e dias frios, em dias chuvosos e dias secos. A cada dia acrescentava uma outra proposição de observação à sua lista. Finalmente, sua consciência ficou satisfeita e ele concluiu: \"Eu sou alimentado sempre às 9 da manhã\".</p><p class=\"q-fonte\">CHALMERS, A. O que é ciência, afinal? São Paulo: Brasiliense, 1993.</p><p>Qual tipo de raciocínio corresponde ao padrão de pensamento exibido pelo personagem do texto?</p>",
+        "alternativas": {
+          "A": "Prático, porque recolhe evidências e recomenda ações.",
+          "B": "Absoluto, porque busca confirmações e bloqueia refutações.",
+          "C": "Indutivo, porque observa eventos particulares e infere leis universais.",
+          "D": "Demonstrativo, porque encadeia premissas e extrai conclusões indubitáveis.",
+          "E": "Analógico, porque compara diferentes situações e detecta elementos semelhantes."
+        },
+        "correta": "C"
+      },
+      "passos": [
+        "Identifique o movimento lógico: o peru coleta diversas observações particulares (manhãs específicas) e generaliza para uma regra universal (\"sempre às 9 da manhã\").",
+        "Partir de casos particulares para inferir uma lei geral é a definição exata do <b>raciocínio indutivo</b> (C).",
+        "Descarte D (dedução parte de premissas gerais para conclusões necessárias), B (o texto enfatiza que ele variou circunstâncias sem bloquear refutações), A (não recomenda ações) e E (há repetição do mesmo evento, não analogia)."
+      ],
+      "atalho": "Casos particulares → regra geral = indução (e é justamente a falibilidade dessa passagem que Karl Popper criticará com o falsificacionismo)."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2021",
+        "enunciado": "<p>Minha fórmula para o que há de grande no indivíduo é <i>amor fati</i>: nada desejar além daquilo que é, nem diante de si, nem atrás de si, nem nos séculos dos séculos. Não se contentar em suportar o inelutável, e ainda menos dissimulá-lo, mas amá-lo.</p><p class=\"q-fonte\">NIETZSCHE apud FERRY, L. Aprender a viver: filosofia para os novos tempos. Rio de Janeiro: Objetiva, 2010.</p><p>Essa fórmula indicada por Nietzsche consiste em uma crítica à tradição cristã que</p>",
+        "alternativas": {
+          "A": "combate as práticas sociais de cunho afetivo.",
+          "B": "impede o avanço científico no contexto moderno.",
+          "C": "associa os cultos pagãos à sacralização da natureza.",
+          "D": "condena os modelos filosóficos da Antiguidade Clássica.",
+          "E": "consagra a realização humana ao campo transcendental."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "<i>Amor fati</i> significa amor ao destino: afirmar a vida exatamente como ela é, sem desejar nada fora deste mundo.",
+        "Ao recusar desejar algo \"nos séculos dos séculos\" (expressão litúrgica cristã), Nietzsche ataca a tradição que promete realização humana num além — isto é, no <b>campo transcendental</b> (E).",
+        "Atenção ao comando: ele pede o alvo da crítica (a tradição cristã), não a proposta de Nietzsche."
+      ],
+      "atalho": "Para Nietzsche, \"além\", \"eternidade\" e \"séculos dos séculos\" são marcas da desvalorização da vida terrena em favor do transcendental."
     }
   ],
 
@@ -201,6 +241,58 @@ window.MISSOES['fil-02'] = {
       },
       correta: 'D',
       comentario: 'Pela heurística do temor e pelo princípio da precaução de Hans Jonas, a incerteza científica diante de riscos graves e irreversíveis não autoriza avançar sem freios — pelo contrário, exige cautela normativa para proteger a biosfera e as gerações futuras. A alternativa A inverte exatamente a lógica da precaução.'
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p>Os grupos dominantes são beneficiados em termos de credibilidade e podem, com isso, controlar falas de membros de outros grupos, descredibilizando seus testemunhos com base em concepções compartilhadas de preconceito de identidade (gênero e raça). Algumas formas de preconceito tornam as declarações das pessoas menos importantes devido ao seu pertencimento a determinado grupo social. Assim, um falante recebe menos credibilidade devido ao preconceito do ouvinte.</p><p class=\"q-fonte\">KUHNEN, T. Resenha de The Power and Ethics of Knowing, de Miranda Fricker. Revista Princípios, n. 33, 2013.</p><p>Com base na reflexão suscitada no texto, o preconceito de identidade é responsável por um tipo de injustiça</p>",
+      "alternativas": {
+        "A": "estética, que normatiza os padrões corporais.",
+        "B": "sensorial, que privilegia as habilidades visuais.",
+        "C": "afetiva, que impede as expressões emocionais.",
+        "D": "epistêmica, que prejudica as trocas informacionais.",
+        "E": "econômica, que perpetua as desigualdades materiais."
+      },
+      "correta": "D",
+      "comentario": "Na obra de Miranda Fricker, descredibilizar o testemunho e o conhecimento de alguém por preconceito de identidade (raça, gênero) constitui injustiça epistêmica, prejudicando as trocas de informação e saber."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p>Eu poderia concluir que a raiva é um pensamento, que estar com raiva é pensar que alguém é detestável, e que esse pensamento, como todos os outros — assim como Descartes o mostrou —, não poderia residir em nenhum fragmento de matéria. A raiva seria, portanto, espírito. Porém, quando me volto para minha própria experiência da raiva, devo confessar que ela não estava fora do meu corpo, mas inexplicavelmente nele.</p><p class=\"q-fonte\">MERLEAU-PONTY, M. Quinta conversa: o homem visto de fora. São Paulo: Martins Fontes, 1948 (adaptado).</p><p>No que se refere ao problema do corpo, a filosofia cartesiana apresenta-se como contraponto ao entendimento expresso no texto por</p>",
+      "alternativas": {
+        "A": "apresentar uma visão dualista.",
+        "B": "confirmar uma tese naturalista.",
+        "C": "demonstrar uma premissa realista.",
+        "D": "sustentar um argumento idealista.",
+        "E": "defender uma posição intencionalista."
+      },
+      "correta": "A",
+      "comentario": "Merleau-Ponty recusa a separação entre mente e corpo ao perceber a raiva vivida no próprio corpo. Descartes é o contraponto justamente por sua visão dualista, que separa substância pensante (espírito) e substância extensa (matéria/corpo)."
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<p>Penso que não há um sujeito soberano, fundador, uma forma universal de sujeito que poderíamos encontrar em todos os lugares. Penso, pelo contrário, que o sujeito se constitui através das práticas de sujeição ou, de maneira mais autônoma, através de práticas de liberação, de liberdade, como na Antiguidade — a partir, obviamente, de um certo número de regras, de estilos, que podemos encontrar no meio cultural.</p><p class=\"q-fonte\">FOUCAULT, M. Ditos e escritos V: ética, sexualidade, política. Rio de Janeiro: Forense Universitária, 2004.</p><p>O texto aponta que a subjetivação se efetiva numa dimensão</p>",
+      "alternativas": {
+        "A": "legal, pautada em preceitos jurídicos.",
+        "B": "racional, baseada em pressupostos lógicos.",
+        "C": "contingencial, processada em interações sociais.",
+        "D": "transcendental, efetivada em princípios religiosos.",
+        "E": "essencial, fundamentada em parâmetros substancialistas."
+      },
+      "correta": "C",
+      "comentario": "Para Foucault, não há sujeito universal ou essencial (descartando E). Ele se constitui historicamente por práticas, regras e estilos presentes no meio cultural — isto é, numa dimensão contingencial e social (C)."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p><b>TEXTO I</b><br>Gerineldo dorme porque já está conformado com o seu mundo. Porque já sabe tudo o que lhe pode acontecer após haver submetido todos os objetos que o rodeiam a um minucioso inventário de possibilidades. Seu apartamento, mais que um apartamento, é uma teoria de sorte e de azar. Melhor que ninguém, Gerineldo conhece o coeficiente da dilatação de suas janelas e mantém marcado no termômetro, com uma linha vermelha, o ponto em que se quebrarão os vidros, despedaçados em estilhaços de morte. Sabe que os arquitetos e os engenheiros já previram tudo, menos o que nunca já aconteceu.</p><p class=\"q-fonte\">MÁRQUEZ, G. G. O pessimista. In: Textos do Caribe. Rio de Janeiro: Record, 1981.</p><p><b>TEXTO II</b><br>A situação é o sujeito inteiro (ele não é nada a não ser a sua situação) e é também a coisa inteira (nunca há mais nada senão as coisas). É o sujeito a elucidar as coisas pela sua própria superação, se assim quisermos; ou são as coisas a reenviar ao sujeito a imagem dele. É a total facticidade, a contingência absoluta do mundo, do meu nascimento, do meu lugar, do meu passado, dos meus redores — e é a minha liberdade sem limites que faz com que haja para mim uma facticidade.</p><p class=\"q-fonte\">SARTRE, J.-P. O ser e o nada: ensaio de ontologia fenomenológica. Petrópolis: Vozes, 1997 (adaptado).</p><p>A postura determinista adotada pelo personagem Gerineldo contrasta com a ideia existencialista contida no pensamento filosófico de Sartre porque</p>",
+      "alternativas": {
+        "A": "evidencia a manifestação do inconsciente.",
+        "B": "nega a possibilidade de transcendência.",
+        "C": "contraria o conhecimento difuso.",
+        "D": "sustenta a fugacidade da vida.",
+        "E": "refuta a evolução biológica."
+      },
+      "correta": "B",
+      "comentario": "Em Sartre, mesmo imerso na facticidade, o sujeito é livre para superar a própria situação (transcendência). Gerineldo, ao julgar tudo previsto e dormir conformado, nega essa possibilidade de transcendência."
     }
   ]
 };

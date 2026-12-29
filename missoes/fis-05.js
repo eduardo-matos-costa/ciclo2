@@ -183,6 +183,25 @@ window.MISSOES['fis-05'] = {
       },
       correta: 'B',
       comentario: 'Para equilíbrio de rotação, a soma dos torques é nula: m₁ · g · d₁ = m₂ · g · d₂ ⇒ 1 500 × 2,0 = 600 · d₂ ⇒ d₂ = 3 000 ÷ 600 = 5,0 m. Para equilíbrio de translação vertical, o pivô sustenta a soma dos dois pesos: N = (1 500 + 600) × 10 = 21 000 N = 21 kN. A alternativa A subtrai os pesos em vez de somá-los, e E desconsidera o peso da carga.'
+    },
+    {
+      ano: 'ENEM 2020',
+      enunciado: '<p>As moedas despertam o interesse de colecionadores, numismatas e investidores há bastante tempo. Uma moeda de 100% cobre, circulante no período do Brasil Colônia, pode ser bastante valiosa. O elevado valor gera a necessidade de realização de testes que validem a procedência da moeda, bem como a veracidade de sua composição. Sabendo que a densidade do cobre metálico é próxima de 9 g cm⁻³, um investidor negocia a aquisição de um lote de quatro moedas A, B, C e D fabricadas supostamente de 100% cobre e massas 26 g, 27 g, 10 g e 36 g, respectivamente. Com o objetivo de testar a densidade das moedas, foi realizado um procedimento em que elas foram sequencialmente inseridas em uma proveta contendo 5 mL de água, conforme esquematizado.</p>' +
+        '<p>Com base nos dados obtidos, o investidor adquiriu as moedas</p>',
+      imagem: {
+        src: 'img/missoes/fis-05/densidade-moedas.webp',
+        alt: 'Cinco provetas graduadas em mL mostrando o aumento do nível de água de 5 mL para 7 mL (A), 10 mL (A+B), 12 mL (A+B+C) e 16 mL (A+B+C+D)',
+        legenda: 'Leia o volume deslocado por cada moeda pela diferença entre provetas consecutivas.'
+      },
+      alternativas: {
+        A: 'A e B.',
+        B: 'A e C.',
+        C: 'B e C.',
+        D: 'B e D.',
+        E: 'C e D.'
+      },
+      correta: 'D',
+      comentario: 'Para ser de cobre puro (d ≈ 9 g/cm³ = 9 g/mL), cada moeda deve deslocar V = m / 9: A → 26/9 ≈ 2,9 mL; B → 27/9 = 3,0 mL; C → 10/9 ≈ 1,1 mL; D → 36/9 = 4,0 mL. Na proveta, os volumes deslocados são: A = 7 − 5 = 2 mL (d = 13 g/mL); B = 10 − 7 = 3 mL (d = 9 g/mL); C = 12 − 10 = 2 mL (d = 5 g/mL); D = 16 − 12 = 4 mL (d = 9 g/mL). Logo, apenas B e D são de cobre puro.'
     }
   ]
 };

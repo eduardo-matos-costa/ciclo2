@@ -119,6 +119,46 @@ window.MISSOES['esp-02'] = {
         'Apenas a alternativa E acerta simultaneamente os dois referentes.'
       ],
       atalho: 'No espanhol, o pronome "les" frequentemente antecipa o objeto indireto explícito logo em seguida ("les cuento a mis hijos"). Olhe para a frente e para trás!'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2021",
+        "enunciado": "<blockquote><p>Hoy, en cuestión de segundos uno es capaz de conocer la vida de un individuo (...) las RRSS tienen la poderosa virtud de convocar concentraciones de gentes con idearios comunes (...) Bajo ese parámetro, cualquier incidente puede ser inmediatamente reportado por grabación o filmación, por lo que a los aparatos celulares (...) habría que calificarlos como \"la guillotina del siglo XXI\". (...) han dado curso a procesos de naturaleza legal e investigativa que han tumbado gobiernos, empresas, empresarios, políticos y que, incluso, ha servido en un caso reciente, para que un inocente recupere su libertad tras cuatro años de injusto encierro.</p></blockquote><p class=\"q-fonte\">Disponível em: https://elpotosi.net. Acesso em: 24 jun. 2021.</p><p>O texto trata da evolução inerente às funcionalidades de recursos tecnológicos. A expressão \"la guillotina del siglo XXI\" destaca que os celulares de hoje podem</p>",
+        "alternativas": {
+          "A": "oferecer recursos com funções múltiplas.",
+          "B": "reunir usuários com ideias semelhantes.",
+          "C": "divulgar informação instantânea.",
+          "D": "organizar movimentos sociais.",
+          "E": "assumir utilidade jurídica."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "Separe o papel das redes sociais (convocar pessoas com ideias comuns, B e D) do papel específico dos celulares introduzido pela metáfora \"la guillotina del siglo XXI\".",
+        "Logo após a metáfora, o texto explica que gravações de celular \"han dado curso a procesos de naturaleza legal e investigativa\" que derrubaram poderosos e libertaram um inocente após quatro anos de prisão.",
+        "Logo, a metáfora destaca que os celulares podem <b>assumir utilidade jurídica</b> (E)."
+      ],
+      "atalho": "Quando o texto muda de sujeito (redes sociais → celulares), verifique qual efeito está ligado diretamente à expressão destacada no comando."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2024",
+        "enunciado": "<blockquote><p><b>El vírus de la cancelación</b></p><p>¿De qué se trata este fenómeno? Se entiende por cultura de la cancelación a una práctica popular que consiste en \"quitarle apoyo\" especialmente a figuras públicas (...) Se puede observar positivamente que hay un proceso cada vez más agudo de socialización de herramientas críticas (...) Pero la popularización irrestricta (...) han despertado efectos adversos.</p></blockquote><p class=\"q-fonte\">Disponível em: www.revistaanfibia.com. Acesso em: 7 out. 2021 (adaptado).</p><p>Na argumentação apresentada sobre cultura do cancelamento, esse texto objetiva</p>",
+        "alternativas": {
+          "A": "apresentar o conceito desse tipo de prática.",
+          "B": "mostrar a contrariedade das mídias com relação a essa atitude.",
+          "C": "criticar o impacto dessa cultura sobre a vida representada nas redes.",
+          "D": "evidenciar a democratização dessa prática na sociedade virtual.",
+          "E": "discorrer historicamente sobre a origem e as causas dessa cultura."
+        },
+        "correta": "C"
+      },
+      "passos": [
+        "Observe a progressão argumentativa: primeiro define o fenômeno (<i>quitar apoyo</i>), depois concede um aspecto positivo (ferramentas críticas).",
+        "A tese principal vem após a conjunção adversativa <b>\"Pero\"</b>: a popularização irrestrita gerou <i>efectos adversos</i>.",
+        "Portanto, o objetivo geral não é apenas definir (A), mas <b>criticar o impacto dessa cultura sobre a vida representada nas redes</b> (C)."
+      ],
+      "atalho": "Em textos que definem → concedem → usam \"pero/sin embargo\", a tese está sempre depois da virada adversativa."
     }
   ],
 
@@ -201,6 +241,58 @@ window.MISSOES['esp-02'] = {
       },
       correta: 'C',
       comentario: 'O narrador opõe os registros oficiais ("caderno de atas") ao silêncio sobre pessoas comuns (mulheres da escola, carpinteiro) via "Sin embargo". Em seguida, "Aquello que la historia oficial decidió callar" (retomando esses apagamentos) liga-se a "no desapareció..., sino que sigue vivo en las sobremesas" ("mas sim continua vivo nas conversas à mesa"), enquanto os mais velhos transmitem ("les transmiten") esses nomes aos jovens.'
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<blockquote><p><b>Millennials: Así es la generación que ya no recuerda cómo era el mundo sin Internet</b></p><p>(...) No están dispuestos a soportar un trabajo poco interesante y rutinario, no quieren dejar las cosas buenas para luego. Lo que sí quieren es dejar su huella en la historia, vivir una vida interesante, formar parte de algo grande, crecer y desarrollarse, cambiar el mundo que les rodea, y no solo ganar dinero.</p></blockquote><p class=\"q-fonte\">Disponível em: https://actualidad.rt.com. Acesso em: 4 dez. 2018.</p><p>O texto aponta características e interesses da \"Geração Y\". Nele, a expressão <i>dejar su huella</i> refere-se a um dos desejos dessa geração, que é o de</p>",
+      "alternativas": {
+        "A": "conhecer diferentes lugares.",
+        "B": "fazer a diferença no mundo.",
+        "C": "aproveitar todas as oportunidades.",
+        "D": "obter uma formação acadêmica de excelência.",
+        "E": "conquistar boas colocações no mundo do trabalho."
+      },
+      "correta": "B",
+      "comentario": "\"Dejar su huella en la historia\" (deixar sua marca na história), somado a \"formar parte de algo grande\" e \"cambiar el mundo que les rodea\", equivale ao desejo de fazer a diferença no mundo (B)."
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<blockquote><p><b>El Hombre Electrónico</b></p><p>¿Cuántas veces has cambiado de móvil? (...) El Hombre Electrónico mide 7 metros de altura y pesa 3,3 toneladas. Es una escultura hecha con la cantidad de residuos eléctricos y electrónicos que un ciudadano medio (...) tirará a la basura a lo largo de su vida (...) con objetivo de aumentar la conciencia de los ciudadanos a la hora de consumir aparatos eléctricos.</p></blockquote><p class=\"q-fonte\">Disponível em: www.verdecito.es. Acesso em: 20 fev. 2009 (adaptado).</p><p>Considerando a necessidade de assumir uma conduta mais responsável com o meio ambiente, Paul Bomini criou a escultura <i>O homem eletrônico</i> para</p>",
+      "alternativas": {
+        "A": "incentivar inovações em reciclagem para a construção de máquinas.",
+        "B": "propor a criação de objetos a partir de aparelhos descartados.",
+        "C": "divulgar o lançamento de produtos eletrônicos sustentáveis.",
+        "D": "problematizar o descarte inconsequente de equipamentos.",
+        "E": "alertar sobre as escolhas tecnológicas da população."
+      },
+      "correta": "D",
+      "comentario": "A escultura materializa as 3,3 toneladas de lixo eletrônico descartadas por um cidadão médio para aumentar a consciência sobre o consumo — problematizando o descarte inconsequente de equipamentos (D)."
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<blockquote><p><b>Pequeño hermano</b></p><p>Es, no cabe duda, el instrumento más presente y más poderoso de todos los que entraron en nuestras vidas. (...) El móvil somos nosotros mismos. (...) Y mi monstruo doméstico me dice: tienes un recuerdo nuevo. (...) ¿Cómo te atreves a decirme qué son o no son mis recuerdos?</p></blockquote><p class=\"q-fonte\">FERNÁNDEZ, D. Disponível em: www.lavanguardia.com. Acesso em: 5 dez. 2018 (adaptado).</p><p>No texto, o autor faz uma crítica ao(à)</p>",
+      "alternativas": {
+        "A": "conhecimento das pessoas sobre as tecnologias.",
+        "B": "uso do celular alheio por pessoas desautorizadas.",
+        "C": "funcionamento de recursos tecnológicos obsoletos.",
+        "D": "ingerência do celular sobre as escolhas dos usuários.",
+        "E": "falta de informação sobre a configuração de alertas no celular."
+      },
+      "correta": "D",
+      "comentario": "Ao questionar irritado \"¿Cómo te atreves a decirme qué son o no son mis recuerdos?\", o autor critica o celular por decidir por ele o que merece ser lembrado — a ingerência do celular sobre as escolhas dos usuários (D)."
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<blockquote><p><b>¿Qué es la generación Alfa?</b></p><p>(...) Y está claro cómo ve el mundo la próxima generación: a través de una pantalla. (...) Ninguna de las generaciones anteriores será comparable a nivel digital con los Alfa.</p></blockquote><p class=\"q-fonte\">Disponível em: www.bbc.com. Acesso em: 9 maio 2024 (adaptado).</p><p>Nesse texto, a expressão \"a través de una pantalla\" evidencia que a geração Alfa estabelece com o mundo uma relação marcada pelo(a)</p>",
+      "alternativas": {
+        "A": "conflito etário.",
+        "B": "efemeridade da tecnologia.",
+        "C": "dependência de recursos digitais.",
+        "D": "valor dos acontecimentos sociais.",
+        "E": "indiferença em relação a fatos históricos."
+      },
+      "correta": "C",
+      "comentario": "Ver o mundo \"a través de una pantalla\" (através de uma tela), somado à afirmação sobre o nível digital incomparável da geração Alfa, evidencia dependência de recursos digitais (C)."
     }
   ]
 };

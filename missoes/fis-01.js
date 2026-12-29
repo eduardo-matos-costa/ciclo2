@@ -187,6 +187,52 @@ window.MISSOES['fis-01'] = {
       },
       correta: 'C',
       comentario: 'Pelo gráfico, R_A = V/i = 40/4 = 10 Ω e R_B = 60/4 = 15 Ω. Em paralelo sob 30 V, ambos recebem 30 V: a corrente em A é 30/10 = 3,0 A e em B é 30/15 = 2,0 A (também visível direto no gráfico em V = 30 V!). A corrente total é 5,0 A e a potência total é P = V · i = 30 × 5,0 = 150 W. A alternativa A (36 W) corresponde à associação em série (R_eq = 25 Ω), enquanto B e E são as potências individuais.'
+    },
+    {
+      ano: 'ENEM 2022',
+      enunciado: '<p>O quadro mostra valores de corrente elétrica e seus efeitos sobre o corpo humano.</p>' +
+        '<table class="tab"><tr><th>Corrente elétrica</th><th>Dano físico</th></tr>' +
+        '<tr><td>Até 10 mA</td><td>Dor e contração muscular</td></tr>' +
+        '<tr><td>De 10 mA até 20 mA</td><td>Aumento das contrações musculares</td></tr>' +
+        '<tr><td>De 20 mA até 100 mA</td><td>Parada respiratória</td></tr>' +
+        '<tr><td>De 100 mA até 3 A</td><td>Fibrilação ventricular</td></tr>' +
+        '<tr><td>Acima de 3 A</td><td>Parada cardíaca e queimaduras</td></tr></table>' +
+        '<p>A corrente elétrica que percorrerá o corpo de um indivíduo depende da tensão aplicada e da resistência elétrica média do corpo humano. Esse último fator está intimamente relacionado com a umidade da pele, que seca apresenta resistência elétrica da ordem de 500 kΩ, mas, se molhada, pode chegar a apenas 1 kΩ.</p>' +
+        '<p>Apesar de incomum, é possível sofrer um acidente utilizando baterias de 12 V. Considere que um indivíduo com a pele molhada sofreu uma parada respiratória ao tocar simultaneamente nos pontos A e B de uma associação de duas dessas baterias.</p>' +
+        '<p>Qual associação de baterias foi responsável pelo acidente?</p>',
+      imagem: {
+        src: 'img/missoes/fis-01/associacao-baterias.webp',
+        alt: 'Cinco associações de duas baterias de 12 V entre os pontos A e B (A a E)',
+        legenda: 'Observe a polaridade e se a ligação é em série ou paralelo.'
+      },
+      alternativas: {
+        A: 'Associação A (duas baterias em série, somando tensões: + − ligado a + −).',
+        B: 'Associação B (duas baterias em série em oposição: + − ligado a − +).',
+        C: 'Associação C (baterias em paralelo com polaridades cruzadas).',
+        D: 'Associação D (duas baterias em série em oposição: − + ligado a + −).',
+        E: 'Associação E (duas baterias em paralelo).'
+      },
+      correta: 'A',
+      comentario: 'Pele molhada tem resistência de cerca de 1 kΩ (1 000 Ω), e parada respiratória corresponde à faixa de 20 mA a 100 mA. Duas baterias de 12 V em série concordante (associação A: + − ligado a + −) somam as tensões para 24 V, gerando i = 24 / 1 000 = 24 mA, dentro da faixa de parada respiratória. Em oposição (B e D) a tensão líquida é 0 V; em paralelo (C/E) a tensão é 12 V e a corrente seria apenas 12 mA.'
+    },
+    {
+      ano: 'ENEM 2024',
+      enunciado: '<p>Em um experimento de laboratório, duas barras metálicas, A e B, são carregadas com cargas opostas e imersas em óleo. Farelo de milho é jogado sobre o óleo e, após um certo tempo, o farelo assume o formato das linhas de campo elétrico entre as barras. A figura representa a vista superior desse experimento.</p>' +
+        '<p>Ao repetir o experimento colocando um cilindro metálico oco entre as placas, o esquema que representa o formato das linhas de campo assumido pelo farelo é:</p>',
+      imagem: {
+        src: 'img/missoes/fis-01/linhas-campo-cilindro.webp',
+        alt: 'Cinco esquemas de linhas de campo elétrico entre as placas A positiva e B negativa com um cilindro metálico oco no centro (A a E)',
+        legenda: 'As linhas saem da placa positiva (+) em direção à negativa (−).'
+      },
+      alternativas: {
+        A: 'Esquema A (linhas paralelas atravessando o cilindro).',
+        B: 'Esquema B (linhas contornando o cilindro, com seta invertida da negativa para a positiva).',
+        C: 'Esquema C (linhas convergindo radialmente para o cilindro maciço).',
+        D: 'Esquema D (linhas cruzando no interior do cilindro).',
+        E: 'Esquema E (linhas contornando o cilindro oco, mantendo o sentido da placa positiva para a negativa).'
+      },
+      correta: 'E',
+      comentario: 'O cilindro metálico oco atua como blindagem eletrostática (gaiola de Faraday): o interior da cavidade fica com campo elétrico nulo e as linhas de campo contornam o metal. Como o sentido convencional das linhas de campo vai sempre da carga positiva (+) para a negativa (−), o esquema correto é o E. A alternativa B erra por inverter o sentido de uma linha.'
     }
   ]
 };

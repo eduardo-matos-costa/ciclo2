@@ -118,6 +118,46 @@ window.MISSOES['soc-05'] = {
         'Pelo contrário, ela aproxima a população das decisões sobre recursos públicos e fortalece o <b>controle social</b> e a transparência (o que elimina B e C). Gabarito: <b>D</b>.'
       ],
       atalho: 'Orçamento participativo e conselhos gestores = democracia participativa + controle social + fortalecimento da cidadania.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2019",
+        "enunciado": "<p>A criação do Sistema Único de Saúde (SUS) como uma política para todos constitui-se uma das mais importantes conquistas da sociedade brasileira no século XX. O SUS deve ser valorizado e defendido como um marco para a cidadania e o avanço civilizatório. A democracia envolve um modelo de Estado no qual políticas protegem os cidadãos e reduzem as desigualdades. O SUS é uma diretriz que fortalece a cidadania e contribui para assegurar o exercício de direitos, o pluralismo político e o bem-estar como valores de uma sociedade fraterna, pluralista e sem preconceitos, conforme prevê a Constituição Federal de 1988.</p><p class=\"q-fonte\">RIZZOTO, M. L. F. et al. Justiça social, democracia com direitos sociais e saúde: a luta do Cebes. Revista Saúde em Debate, n. 116, jan.-mar. 2018 (adaptado).</p><p>Segundo o texto, duas características da concepção da política pública analisada são:</p>",
+        "alternativas": {
+          "A": "Paternalismo e filantropia.",
+          "B": "Liberalismo e meritocracia.",
+          "C": "Universalismo e igualitarismo.",
+          "D": "Nacionalismo e individualismo.",
+          "E": "Revolucionarismo e coparticipação."
+        },
+        "correta": "C"
+      },
+      "passos": [
+        "Identifique os dois princípios expressos no texto: \"uma política para todos\" = <b>universalismo</b>.",
+        "Em seguida, o texto aponta que políticas públicas \"protegem os cidadãos e reduzem as desigualdades\" = <b>igualitarismo</b>.",
+        "A única alternativa que reúne ambos é a C. Paternalismo/filantropia tratam direito como favor; liberalismo/meritocracia contrariam o acesso universal."
+      ],
+      "atalho": "SUS na Constituição de 1988 = saúde como direito de todos e dever do Estado (universalidade e redução de desigualdades)."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2021",
+        "enunciado": "<p>O protagonismo indígena vem optando por uma estratégia de \"des-invisibilização\", valendo-se da dinâmica das novas tecnologias. Em outubro de 2012, após receberem uma liminar lhes negando o direito a permanecer em suas terras, os Guarani de Pyelito Kue divulgaram uma carta na qual se dispunham a morrer, mas não a sair de suas terras. Esse fato foi amplamente divulgado, gerando uma grande mobilização na internet, que levou milhares de pessoas a escolherem seu lado, divulgando a hashtag \"#somostodosGuarani-Kaiowá\" ou acrescentando o sobrenome Guarani-Kaiowá a seus nomes nos perfis das principais redes sociais.</p><p class=\"q-fonte\">CAPIBERIBE, A.; BONILLA, O. A ocupação do Congresso: contra o que lutam os índios? Estudos Avançados, n. 83, 2015 (adaptado).</p><p>A estratégia comunicativa adotada pelos indígenas, no contexto em pauta, teve por efeito</p>",
+        "alternativas": {
+          "A": "enfraquecer as formas de militância política.",
+          "B": "abalar a identidade de povos tradicionais.",
+          "C": "inserir as comunidades no mercado global.",
+          "D": "distanciar os grupos de culturas locais.",
+          "E": "angariar o apoio de segmentos étnicos externos."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "O comando pede o <i>efeito</i> da divulgação da carta na internet.",
+        "O texto informa que \"milhares de pessoas\" aderiram à hashtag e adicionaram o sobrenome Guarani-Kaiowá em seus perfis nas redes sociais.",
+        "Essa mobilização ampla de não indígenas corresponde a <b>angariar o apoio de segmentos étnicos externos</b> (E)."
+      ],
+      "atalho": "Movimentos sociais usam redes digitais para romper a invisibilidade e conquistar solidariedade fora do grupo original."
     }
   ],
 
@@ -200,6 +240,58 @@ window.MISSOES['soc-05'] = {
       },
       correta: 'D',
       comentario: 'Na "cidadania regulada" (Wanderley Guilherme dos Santos), a condição de cidadão com acesso a direitos sociais dependia de ocupar uma profissão regulamentada e ter carteira assinada. Consequentemente, trabalhadores rurais, empregadas domésticas e toda a massa de trabalhadores informais ficaram por décadas excluídos desses direitos — cenário que só começou a ser revertido em termos universalistas com a Constituição de 1988 (como a criação do SUS). Isso derruba A, B, C e E.'
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<p>Após sete anos da ocupação de um terreno abandonado em Santo André, no ABC paulista, os condomínios Novo Pinheirinho e Santos Dias foram inaugurados, com a presença de representantes dos governos federal, estadual e municipal. A ocupação começou em 2012 e, desde então, o movimento vinha reivindicando o direito de usufruir do espaço para a construção de casas. A Carta Magna, em seu art. 6º, garante a todos os brasileiros o direito à moradia.</p><p class=\"q-fonte\">PUTTI, A. Disponível em: www.cartacapital.com.br. Acesso em: 13 nov. 2021 (adaptado).</p><p>O texto apresenta uma estratégia usada pelo movimento social para</p>",
+      "alternativas": {
+        "A": "fragilizar o poder público.",
+        "B": "fomentar a economia solidária.",
+        "C": "controlar a propriedade estatal.",
+        "D": "garantir o preceito constitucional.",
+        "E": "incentivar a especulação imobiliária."
+      },
+      "correta": "D",
+      "comentario": "A ocupação de um terreno ocioso para construção de moradia popular pressiona pela efetivação do artigo 6º da Constituição Federal — isto é, garantir o preceito constitucional do direito à moradia (D)."
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>Declaração de Salamanca, 1994. Acreditamos e proclamamos que: toda criança tem direito fundamental à educação e deve ser dada a oportunidade de atingir e manter o nível adequado de aprendizagem; toda criança possui características, interesses, habilidades e necessidades de aprendizagem que são únicas; sistemas educacionais deveriam ser designados e programas educacionais deveriam ser implementados no sentido de se levar em conta a vasta diversidade de tais características e necessidades.</p><p class=\"q-fonte\">Disponível em: http://portal.mec.gov.br. Acesso em: 4 out. 2015.</p><p>Como signatário da Declaração citada, o Brasil comprometeu-se com a elaboração de políticas públicas educacionais que contemplem a</p>",
+      "alternativas": {
+        "A": "criação de privilégios.",
+        "B": "contenção dos gastos.",
+        "C": "pluralidade dos sujeitos.",
+        "D": "padronização do currículo.",
+        "E": "valorização da meritocracia."
+      },
+      "correta": "C",
+      "comentario": "A Declaração de Salamanca orienta a educação inclusiva, reconhecendo características e necessidades únicas de cada estudante — o que exige contemplar a pluralidade dos sujeitos (C), e não padronizar currículos (D)."
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>Os seringueiros amazônicos eram invisíveis no cenário nacional nos anos 1970. Começaram a se articular como um movimento agrário no início dos anos 1980, e na década seguinte conseguiram reconhecimento nacional, obtendo a implantação das primeiras reservas extrativas após o assassinato de Chico Mendes. Assim, em vinte anos, os camponeses da floresta passaram da invisibilidade à posição de paradigma de desenvolvimento sustentável com participação popular.</p><p class=\"q-fonte\">ALMEIDA, M. W. B. Direitos à floresta e ambientalismo: seringueiros e suas lutas. Revista Brasileira de Ciências Sociais, n. 55, 2004.</p><p>De acordo com o texto, a visibilidade dos seringueiros amazônicos foi estabelecida pela relação entre</p>",
+      "alternativas": {
+        "A": "crescimento econômico e migração de trabalhadores.",
+        "B": "produção de borracha e escassez de recursos naturais.",
+        "C": "reivindicação de terra e preservação de mata nativa.",
+        "D": "incentivo governamental e conservação de territórios.",
+        "E": "modernização de plantio e comércio de látex."
+      },
+      "correta": "C",
+      "comentario": "As reservas extrativistas unem duas frentes: o direito de permanência das comunidades tradicionais (reivindicação de terra) e a manutenção da floresta em pé (preservação de mata nativa), gerando desenvolvimento sustentável."
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>É difícil imaginar que nos anos 1990, num país com setores da população na pobreza absoluta e sem uma rede de benefícios sociais em que se apoiar, um governo possa abandonar o papel de promotor de programas de geração de emprego, de assistência social, de desenvolvimento da infraestrutura e de promoção de regiões excluídas, na expectativa de que o mercado venha algum dia a dar uma resposta adequada a tudo isso.</p><p class=\"q-fonte\">SORJ, B. A nova sociedade brasileira. Rio de Janeiro: Jorge Zahar, 2000 (adaptado).</p><p>Nesse contexto, a criticada postura dos governos frente à situação social do país coincidiu com a priorização de que medidas?</p>",
+      "alternativas": {
+        "A": "Expansão dos investimentos nas empresas públicas e nos bancos estatais.",
+        "B": "Democratização do crédito habitacional e da aquisição de moradias populares.",
+        "C": "Enxugamento da carga fiscal individual e da contribuição tributária empresarial.",
+        "D": "Reformulação do acesso ao ensino superior e do financiamento científico nacional.",
+        "E": "Reforma das políticas macroeconômicas e dos mecanismos de controle inflacionário."
+      },
+      "correta": "E",
+      "comentario": "Nos anos 1990, a retração do Estado na promoção social ocorreu em paralelo à agenda neoliberal de ajuste fiscal, estabilidade monetária, reformas macroeconômicas e controle da inflação (E)."
     }
   ]
 };

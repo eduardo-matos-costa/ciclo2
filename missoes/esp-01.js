@@ -124,6 +124,26 @@ window.MISSOES['esp-01'] = {
         'A alternativa D sintetiza fielmente causa (leitura pausada e verificação de fontes) e efeito (senso crítico).'
       ],
       atalho: 'Cuidado com "ya no": ele significa "não mais". Quem lê como "já" inverte o texto e cai na pegadinha E.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2025",
+        "enunciado": "<blockquote><p><b>Guagua, las palabras también migran</b></p><p>Pocas palabras del idioma castellano despiertan tanto interés y asombro como <i>guagua</i>. En España su uso se reduce a las Islas Canarias (...) Todo parece indicar que la voz vino de Cuba. (...) El origen de <i>guagua</i> cambia si nos vamos al sur del continente. (...) en los países del sur, tales como Colombia, Argentina o Perú, como una derivación del término quechua <i>wáwa</i>, también se le dice <i>guagua</i> a un niño de pecho o bebé.</p></blockquote><p class=\"q-fonte\">Disponível em: www.escribirbienyclaro.com. Acesso em: 13 maio 2024.</p><p>Ao abordar a trajetória da palavra \"guagua\", o texto destaca a</p>",
+        "alternativas": {
+          "A": "presença de empréstimo linguístico no espanhol.",
+          "B": "validação de um vocábulo por uma instituição renomada.",
+          "C": "concorrência entre línguas indígenas e a língua espanhola.",
+          "D": "valorização da língua de um país em detrimento da de outro.",
+          "E": "disputa entre hispano-americanos e espanhóis por sua origem."
+        },
+        "correta": "A"
+      },
+      "passos": [
+        "Observe o título: \"las palabras también migran\" (as palavras também migram).",
+        "O texto mostra origens externas ao espanhol peninsular: \"vino de Cuba\" (no sentido de ônibus nas Canárias) e derivação do quíchua <i>wáwa</i> (no sentido de bebê nos países andinos).",
+        "A entrada de palavras de outras línguas no espanhol define a <b>presença de empréstimo linguístico</b> (A)."
+      ],
+      "atalho": "Cuidado com \"asombro\": em espanhol significa espanto no sentido de admiração/curiosidade (não medo). \"Voz\" aqui equivale a vocábulo/palavra."
     }
   ],
 
@@ -242,6 +262,45 @@ window.MISSOES['esp-01'] = {
       },
       correta: 'D',
       comentario: 'Grafias como “Vamo” e “acogehla” reproduzem na escrita a pronúncia real da região (queda/aspiração do “-s” final), evidenciando marcas da oralidade.'
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<blockquote><p><b>Adelfos</b></p><p>Yo soy como las gentes que a mi tierra vinieron — soy de la raza mora, vieja amiga del sol —, que todo lo ganaron y todo lo perdieron. Tengo el alma de nardo del árabe español.</p></blockquote><p class=\"q-fonte\">MACHADO, M. Disponível em: www.poetasandaluces.com. Acesso em: 22 out. 2015 (fragmento).</p><p>Nessa estrofe, o poeta e dramaturgo espanhol Manuel Machado reflete acerca</p>",
+      "alternativas": {
+        "A": "de sua formação identitária plural.",
+        "B": "da condição nômade de seus antepassados.",
+        "C": "da perda sofrida com o processo de migração.",
+        "D": "da dívida do povo espanhol para com o povo árabe.",
+        "E": "de sua identificação com os elementos da natureza."
+      },
+      "correta": "A",
+      "comentario": "Ao declarar-se da \"raza mora\" e com a alma do \"árabe español\", o eu lírico reúne heranças culturais distintas em uma só identidade — refletindo sobre sua formação identitária plural (A)."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p><i>Me niego</i>, poema de Shirley Campbell Barr. Versos selecionados.</p><blockquote><p>Me niego rotundamente<br>A negar mi voz,<br>Mi sangre y mi piel. (...)<br>Porque me acepto<br>Rotundamente libre,<br>Rotundamente negra,<br>Rotundamente hermosa.</p></blockquote><p class=\"q-fonte\">CAMPBELL BARR, S. Disponível em: https://negracubanateniaqueser.com. Acesso em: 25 out. 2021.</p><p>Para enfatizar características e atitudes que reforçam a identidade da mulher negra, o poema da escritora costarriquenha apresenta</p>",
+      "alternativas": {
+        "A": "advérbios como \"rotundamente\" e \"categóricamente\".",
+        "B": "verbos reflexivos como \"me niego\" e \"me acepto\".",
+        "C": "adjetivos como \"grande\" e \"hermosa\".",
+        "D": "substantivos como \"sangre\" e \"piel\".",
+        "E": "adjetivos possessivos como \"mi\" e \"mis\"."
+      },
+      "correta": "A",
+      "comentario": "O recurso linguístico repetido ao longo de todo o poema para intensificar cada recusa e cada afirmação identitária são os advérbios de modo enfáticos, como \"rotundamente\" e \"categóricamente\" (A)."
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<blockquote><p>Celerina Patricia Sánchez Santiago comentó que su acercamiento a la poesía fue por la escuela (...) decidió emprender el camino de la escritura pero en mixteco. (...) \"Este es un país con 68 lenguas y somos monolingües del español. (...) ¿Si tenemos varias lenguas por qué no aprender?\".</p></blockquote><p class=\"q-fonte\">Disponível em: www.fapcom.edu.br. Acesso em: 20 nov. 2021.</p><p>Em sua escrita poética, a poetisa mexicana Celerina Patricia Sánchez Santiago assume o desafio de</p>",
+      "alternativas": {
+        "A": "destacar a importância da literatura na formação escolar.",
+        "B": "discutir a hegemonia da literatura escrita em espanhol.",
+        "C": "promover reflexões acerca de conceitos abstratos.",
+        "D": "representar a pluralidade linguística de seu país.",
+        "E": "narrar uma trajetória de autoconhecimento."
+      },
+      "correta": "D",
+      "comentario": "Ao optar por escrever poesia em mixteco lembrando que o México possui 68 línguas, a autora assume o desafio de representar a pluralidade linguística de seu país (D)."
     }
   ]
 };

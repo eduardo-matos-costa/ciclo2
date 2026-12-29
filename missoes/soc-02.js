@@ -111,6 +111,46 @@ window.MISSOES['soc-02'] = {
         'Políticas de salvaguarda não visam congelar tradições (B) nem industrializá-las (D), mas reconhecer e apoiar a continuidade de práticas vivas ligadas à memória coletiva. Gabarito: <b>E</b>.'
       ],
       atalho: 'Patrimônio imaterial no ENEM = memória viva + pluralidade cultural + reconhecimento de grupos antes invisibilizados.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2024",
+        "enunciado": "<p>Como conclusão provisória, parece então que a globalização tem, sim, o efeito de contestar e deslocar as identidades centradas e \"fechadas\" de uma cultura nacional. Ela tem um efeito pluralizante sobre as identidades, produzindo uma variedade de possibilidades e novas posições de identificação, e tornando as identidades mais posicionais, mais políticas, mais plurais e diversas; menos fixas, unificadas ou trans-históricas.</p><p class=\"q-fonte\">HALL, S. A identidade cultural na pós-modernidade. Rio de Janeiro: DP&amp;A, 2011.</p><p>De acordo com o texto, o processo apresentado contribuiu para</p>",
+        "alternativas": {
+          "A": "elevar a renda da população.",
+          "B": "abandonar os valores morais.",
+          "C": "estabelecer a igualdade racial.",
+          "D": "fortalecer as pautas das minorias.",
+          "E": "inverter os fluxos das migrações."
+        },
+        "correta": "D"
+      },
+      "passos": [
+        "Stuart Hall analisa o efeito da globalização sobre as identidades culturais: ela contesta identidades nacionais \"fechadas\" e produz um efeito pluralizante.",
+        "Identidades tornam-se \"mais políticas, mais plurais e diversas\" — ou seja, ganham espaço público de reivindicação.",
+        "Quem é fortalecido quando a identidade única dá lugar a múltiplas vozes políticas? As <b>pautas das minorias</b> (D)."
+      ],
+      "atalho": "Stuart Hall + \"efeito pluralizante\" e \"mais políticas\" = abertura de espaço para pautas identitárias e minorias."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2022",
+        "enunciado": "<p>Hoje sou um ser inanimado, mas já tive vida pulsante em seivas vegetais, fui um ser vivo; é bem verdade que do reino vegetal, mas isso não me tirou a percepção de vida vivida como tamborete. Guardo apreço pelos meus criadores, as mãos que me fizeram, me venderam, e pelas mulheres que me usaram para suas vendas e de tantas outras maneiras. Essas pessoas, sim, tiveram suas subjetividades, singularidades e pluralidades, que estão incorporadas a mim. É preciso considerar que a nossa história, de móveis de museus, está para além da mera vinculação aos estilos e à patrimonialização que recebemos como bem material vinculado ao patrimônio imaterial. A nossa história está ligada aos dons individuais das pessoas e suas práticas sociais. Alguns indivíduos consagravam-se por terem determinados requisitos, tais como o conhecimento de modelos clássicos ou destreza nos desenhos.</p><p class=\"q-fonte\">FREITAS, J. M.; OLIVEIRA, L. R. Memórias de um tamborete de baiana: as muitas vozes em um objeto de museu. Revista Brasileira de Pesquisa (Auto)Biográfica, n. 14, maio-ago. 2020 (adaptado).</p><p>Ao descrever-se como patrimônio museológico, o objeto abordado no texto associa a sua história às</p>",
+        "alternativas": {
+          "A": "habilidades artísticas e culturais dos sujeitos.",
+          "B": "vocações religiosas e pedagógicas dos mestres.",
+          "C": "naturezas antropológica e etnográfica dos expositores.",
+          "D": "preservações arquitetônica e visual dos conservatórios.",
+          "E": "competências econômica e financeira dos comerciantes."
+        },
+        "correta": "A"
+      },
+      "passos": [
+        "O tamborete narra em 1ª pessoa que seu valor histórico vai além da materialidade: está ligado aos \"dons individuais das pessoas e suas práticas sociais\".",
+        "Os exemplos finais — \"conhecimento de modelos clássicos\" e \"destreza nos desenhos\" — confirmam que se trata das <b>habilidades artísticas e culturais dos sujeitos</b> (A).",
+        "Religião/pedagogia (B), expositores (C), arquitetura (D) e finanças (E) não são o eixo do valor descrito."
+      ],
+      "atalho": "Patrimônio material também carrega dimensão imaterial: os saberes, ofícios e habilidades de quem o produziu e utilizou."
     }
   ],
 
@@ -193,6 +233,58 @@ window.MISSOES['soc-02'] = {
       },
       correta: 'C',
       comentario: 'Para Stuart Hall, o sujeito pós-moderno é descentrado e relacional: suas identidades são históricas, múltiplas, híbridas e continuamente negociadas. A alternativa A descreve o modelo iluminista superado; B ignora que a globalização também reativa identidades locais e híbridas; D recai em biologismo; e E ignora que identidade é campo de disputa política.'
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p>No primeiro dia, foi colocada uma panela de barro no centro do barracão, a qual representava o espírito do morto presente na sala. Aqueles que dançavam depositavam moedas ao passarem junto dela e, ao seu redor, milho branco, mel, água, acaçás, cachaça. No segundo dia, os ogãs, antes de iniciar a cerimônia, caminharam pelo corredor formado pelas casas, batendo com longas varas de bambus nos seus beirais, até alcançarem o portão de entrada. No terceiro dia, quatro pessoas, as mais influentes do culto, carregaram um lençol, que aparentemente continha um corpo em seu interior. No entanto, esse corpo era formado por folhas verdes de plantas, que foram derramadas sobre uma pessoa.</p><p class=\"q-fonte\">MANZOCHI, H. M. Axexe, um rito de passagem. Revista do Museu de Arqueologia e Etnologia, n. 5, 1995 (adaptado).</p><p>O ritual brasileiro apresentado no texto representa, para seus adeptos, a</p>",
+      "alternativas": {
+        "A": "manutenção de uma memória coletiva.",
+        "B": "contestação de uma identidade étnica.",
+        "C": "imolação de uma divindade africana.",
+        "D": "legitimação de uma prática pagã.",
+        "E": "promissão de uma revolta social."
+      },
+      "correta": "A",
+      "comentario": "O axexê é um rito fúnebre de passagem que reencena a despedida do espírito e preserva os vínculos e tradições do grupo — atuando como manutenção de uma memória coletiva (A)."
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<p>O povo Kambeba é o povo das águas. Os mais velhos costumam contar que o povo nasceu de uma gota-d'água que caiu do céu em uma grande chuva. Nessa gota estavam duas gotículas: o homem e a mulher. \"Por essa narrativa e cosmologia indígena de que nós somos o povo das águas é que o rio nos tem fundamental importância\", diz Márcia Wayna Kambeba, mestre em Geografia e escritora. Todos os dias, ela ia com o pai observar o rio. Ia em silêncio e, antes que tomasse para si a palavra, era interrompida. \"Ouça o rio\", o pai dizia. Depois de cerca de duas horas a ouvir as águas do Solimões, ela mergulhava. \"Confie no rio e aprenda com ele\". \"Fui entender mais tarde, com meus estudos e vivências, que meu pai estava me apresentando à sabedoria milenar do rio\".</p><p class=\"q-fonte\">Rios amazônicos influenciam no agro e em reservatórios do Sudeste. Disponível em: www.uol.com.br. Acesso em: 14 out. 2021.</p><p>Pelo descrito no texto, o povo Kambeba tem o rio como um(a)</p>",
+      "alternativas": {
+        "A": "objeto tombado e museográfico.",
+        "B": "herança religiosa e sacralizada.",
+        "C": "cenário bucólico e paisagístico.",
+        "D": "riqueza individual e efêmera.",
+        "E": "patrimônio cultural e afetivo."
+      },
+      "correta": "E",
+      "comentario": "O rio é narrado como origem identitária, fonte de sabedoria ancestral e vínculo afetivo transmitido entre gerações — um patrimônio cultural e afetivo (E), e não mero cenário (C) ou objeto de museu (A)."
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p><b>TEXTO I</b><br>\"As novelas brasileiras foram as primeiras a aparecer na TV russa ainda na época de Gorbachov, nos anos 1980. Elas causaram sensação. Houve casos anedóticos, como quando o Parlamento da Federação Russa terminou a sessão mais cedo para ver o último capítulo de <i>Escrava Isaura</i>\", conta o russo Anatoli Sostanov, consultor na área de TV internacional e ex-diretor da emissora estatal russa Canal.</p><p class=\"q-fonte\">Disponível em: www.bbc.com. Acesso em: 16 out. 2021.</p><p><b>TEXTO II</b><br>As novelas de maior impacto em Angola foram as produções brasileiras. Fizeram tanto sucesso que um mercado popular, na época era o maior a céu aberto na África, chegou a receber o nome de <i>Roque Santeiro</i>, novela brasileira exibida naquele país na década de 1980. A influência das produções brasileiras fez com que os angolanos conhecessem o Brasil por meio das novelas. Além de entreter, os folhetins brasileiros até hoje ditam a moda em Angola. Figurinos e acessórios de personagens se transformam em uma verdadeira febre e influenciam o comportamento.</p><p class=\"q-fonte\">Disponível em: https://tvbrasil.ebc.com.br. Acesso em: 16 out. 2021.</p><p>Embora situados em continentes diferentes com práticas sociais distintas, Rússia e Angola se aproximam, conforme os textos I e II, no aspecto</p>",
+      "alternativas": {
+        "A": "cultural, ao subjetivarem costumes da teledramaturgia estrangeira.",
+        "B": "econômico, ao importarem confecções de estilistas famosos.",
+        "C": "geográfico, ao encurtarem distâncias de caráter ideológico.",
+        "D": "antropológico, ao adaptarem valores de povos tradicionais.",
+        "E": "político, ao adotarem sistemas de governos democráticos."
+      },
+      "correta": "A",
+      "comentario": "Tanto na Rússia quanto em Angola, as telenovelas brasileiras ultrapassaram o entretenimento e foram incorporadas ao cotidiano, ao imaginário e aos hábitos locais — aproximando os dois países no aspecto cultural (A)."
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<p>Em nenhuma outra época o corpo magro adquiriu um sentido de corpo ideal e esteve tão em evidência como nos dias atuais: esse corpo, nu ou vestido, exposto em diversas revistas femininas e masculinas, está na moda: é capa de revistas, matérias de jornais, manchetes publicitárias, e se transformou em sonho de consumo para milhares de pessoas. Partindo dessa concepção, o gordo passa a ter um corpo visivelmente sem comedimento, sem saúde, um corpo estigmatizado pelo desvio, o desvio pelo excesso. Entretanto, como afirma a escritora Marylin Wann, é perfeitamente possível ser gordo e saudável. Frequentemente os gordos adoecem não por causa da gordura, mas sim pelo estresse, pela opressão a que são submetidos.</p><p class=\"q-fonte\">VASCONCELOS, N. A.; SUDO, I.; SUDO, N. Um peso na alma: o corpo gordo e a mídia. Revista Mal-Estar e Subjetividade, n. 1, mar. 2004 (adaptado).</p><p>No texto, o tratamento predominante na mídia sobre a relação entre saúde e corpo recebe a seguinte crítica:</p>",
+      "alternativas": {
+        "A": "Difusão das estéticas antigas.",
+        "B": "Exaltação das crendices populares.",
+        "C": "Propagação das conclusões científicas.",
+        "D": "Reiteração dos discursos hegemônicos.",
+        "E": "Contestação dos estereótipos consolidados."
+      },
+      "correta": "E",
+      "comentario": "Na chave do gabarito oficial desta edição, o argumento destacado no texto (apoiado em Marylin Wann) questiona a associação automática entre magreza e saúde, exercendo a contestação dos estereótipos consolidados sobre o corpo (E)."
     }
   ]
 };

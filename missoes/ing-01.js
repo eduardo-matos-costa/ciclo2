@@ -121,6 +121,26 @@ window.MISSOES['ing-01'] = {
         'Elimine os extremos e invenções: o texto diz que uma pausa breve pode ser inofensiva (<i>"can be harmless"</i>), derrubando B; não menciona sono noturno (C), nem impedimento total de exercícios (A), e diz exatamente o oposto de E (o corpo fica parado no sofá).'
       ],
       atalho: 'Em divulgação científica, a explicação real costuma vir logo depois de "However, researchers point out that..." quebrando um senso comum da primeira frase.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2024",
+        "enunciado": "<p>Trecho de <i>Borderlands/La Frontera: The New Mestiza</i>, de Gloria Anzaldúa. A autora relata ter sido punida na escola por falar espanhol no recreio e por corrigir a pronúncia do próprio nome diante da professora, que respondia \"se você quer ser americana, fale 'americano'\". A própria mãe, sem graça por ouvi-la falar inglês \"como mexicana\", insistia para que falasse só inglês; na universidade, ela e os demais alunos chicanos eram obrigados a cursar aulas de dicção com o único propósito de eliminar o sotaque.</p><p class=\"q-fonte\">ANZALDÚA, G. Borderlands/La Frontera: The New Mestiza. San Francisco: Aunt Lute Books, 1987.</p><p>O problema abordado nesse texto sobre imigrantes residentes nos Estados Unidos diz respeito aos prejuízos gerados pelo(a)</p>",
+        "alternativas": {
+          "A": "repúdio ao sotaque espanhol no uso do inglês.",
+          "B": "resignação diante do apagamento da língua materna.",
+          "C": "escassez de oportunidades de aprendizado do espanhol.",
+          "D": "choque entre falantes de línguas distintas de diferentes gerações.",
+          "E": "concorrência entre as variações linguísticas do inglês e as do espanhol."
+        },
+        "correta": "A"
+      },
+      "passos": [
+        "Identifique o que se repete nas três cenas: a professora pune o uso do espanhol no recreio (<i>recess</i>), a mãe sente vergonha de ouvi-la falar inglês \"como mexicana\" e a universidade impõe aulas de dicção para eliminar o sotaque (<i>accent</i>).",
+        "Em todas as situações, o alvo é a marca do espanhol dentro do inglês falado por imigrantes e chicanos — o <b>repúdio ao sotaque espanhol no uso do inglês</b> (A).",
+        "Descarte B (a autora denuncia, não se resigna), C (falta de aula de espanhol não é o tema), D (todas as gerações pressionam no mesmo sentido) e E (não há disputa entre variedades)."
+      ],
+      "atalho": "Atenção ao falso cognato \"recess\": significa recreio escolar (não recesso). O fio comum das cenas é a rejeição ao sotaque."
     }
   ],
 
@@ -221,6 +241,58 @@ window.MISSOES['ing-01'] = {
       },
       correta: 'A',
       comentario: 'O pôster contrasta a pessoa real com a fantasia (“costume” = fantasia de festa, falso cognato) usada na foto: reduzir uma cultura viva a uma fantasia simplificada é estereotipar.'
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>Trecho do romance <i>Americanah</i>, de Chimamanda Ngozi Adichie. No salão de beleza, a cabeleireira Aisha estranha a cliente Ifemelu não usar relaxante e manter o cabelo natural. Ifemelu responde que gosta do cabelo \"do jeito que Deus fez\" e explica que pentear cabelo natural não é difícil se bem hidratado; Aisha não entende por que alguém escolheria isso em vez de simplesmente alisar.</p><p class=\"q-fonte\">ADICHIE, C. Americanah: A novel. New York: Anchor Books, 2013.</p><p>A passagem do romance da escritora nigeriana traz um diálogo entre duas mulheres negras: a cabeleireira, Aisha, e a cliente, Ifemelu. O posicionamento da cliente é sustentado por argumentos que</p>",
+      "alternativas": {
+        "A": "reforçam um padrão de beleza.",
+        "B": "retratam um conflito de gerações.",
+        "C": "revelam uma atitude de resistência.",
+        "D": "demonstram uma postura de imaturidade.",
+        "E": "evidenciam uma mudança de comportamento."
+      },
+      "correta": "C",
+      "comentario": "Ifemelu recusa alisar o cabelo e defende com firmeza o cabelo natural diante do estranhamento de Aisha — revelando uma atitude de resistência ao padrão de beleza imposto (C)."
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<blockquote><p>As my official bio reads, I was made in Cuba, assembled in Spain, and imported to the United States (...) I didn't grow up feeling different or treated as a minority. The few kids who got picked on in my grade school were the ones with freckles and funny last names like Dawson and O'Neil.</p></blockquote><p class=\"q-fonte\">BLANCO, R. Disponível em: http://edition.cnn.com. Acesso em: 9 dez. 2017 (adaptado).</p><p>Ao relatar suas vivências, o autor destaca o(a)</p>",
+      "alternativas": {
+        "A": "qualidade da educação formal em Miami.",
+        "B": "prestígio da cultura cubana nos Estados Unidos.",
+        "C": "oportunidade de qualificação profissional em Miami.",
+        "D": "cenário da integração de cubanos nos Estados Unidos.",
+        "E": "fortalecimento do elo familiar em comunidades estadunidenses."
+      },
+      "correta": "D",
+      "comentario": "O autor relata que não cresceu se sentindo diferente ou tratado como minoria — destacando o cenário de integração de cubanos nos Estados Unidos (D)."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p><i>Spanglish</i>, poema de Tato Laviera. Versos selecionados. O eu lírico enumera, em versos livres que alternam inglês e espanhol na mesma linha, os ingredientes que formam o \"spanglish\", entre eles sistemas bi-culturais, romance mexicano, hip-hop e salsa de rua, para concluir que \"<i>spanglish is literally perfect</i>\".</p><p class=\"q-fonte\">LAVIERA, T. Benedición: The Complete Poetry of Tato Laviera. Houston: Arte Público Press, 2014 (fragmento).</p><p>Nesse poema de Tato Laviera, o eu lírico destaca uma</p>",
+      "alternativas": {
+        "A": "convergência linguístico-cultural.",
+        "B": "característica histórico-cultural.",
+        "C": "tendência estilístico-literária.",
+        "D": "discriminação cultural.",
+        "E": "censura musical."
+      },
+      "correta": "A",
+      "comentario": "Ao misturar inglês e espanhol e celebrar elementos culturais dos dois universos (\"literally perfect\"), o poema destaca uma convergência linguístico-cultural (A), sem tom de discriminação ou censura."
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<blockquote><p>Remember the sky that you were born under,<br>know each of the star's stories.<br>Remember the moon, know who she is. [...]<br>Remember you are all people and all people are you.<br>Remember you are this universe and this universe is you.<br>Remember all is in motion, is growing, is you.</p></blockquote><p class=\"q-fonte\">HARJO, J. She Had Some Horses. Londres: W. Norton &amp; Company, 1983 (fragmento).</p><p>Nesse poema, de uma autora de ascendência indígena, o eu lírico ressalta a</p>",
+      "alternativas": {
+        "A": "potência dos astros celestes.",
+        "B": "origem das plantas e dos animais.",
+        "C": "importância do apego à terra natal.",
+        "D": "relação entre seres humanos e natureza.",
+        "E": "conexão entre o tempo real e o tempo imaginário."
+      },
+      "correta": "D",
+      "comentario": "Ao repetir \"Remember...\" ligando o leitor ao céu, à lua, às pessoas e ao universo (\"this universe is you\"), o poema ressalta a unidade e a relação entre seres humanos e natureza (D)."
     }
   ]
 };

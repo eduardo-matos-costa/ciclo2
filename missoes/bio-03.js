@@ -116,6 +116,51 @@ window.MISSOES['bio-03'] = {
         'A alternativa A descreve exatamente o oposto (irradiação adaptativa exige ancestral comum com a estrutura base).'
       ],
       atalho: 'Origens distantes + ambiente parecido + formato parecido = <b>convergência adaptativa</b>.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2024",
+        "enunciado": "<p>Apesar de os animais representados no cladograma compartilharem um mesmo ancestral, eles se caracterizam por distintos padrões de reprodução ou de nutrição dos embriões e descendentes.</p><p class=\"q-fonte\">DIXSON, A. F. Mammalian Sexuality: The Act of Mating and the Evolution of Reproduction. Disponível em: www.cambridge.org. Acesso em: 2 jul. 2024 (adaptado).</p><p>Ao longo do processo evolutivo, percebem-se, entre esses animais, perdas e ganhos nos padrões citados que envolvem o(a)</p>",
+        "imagem": {
+          "src": "img/missoes/bio-03/cladograma-mamiferos.webp",
+          "alt": "Cladograma dos mamíferos mostrando Ancestral comum ramificando em Prototheria (ornitorrinco) e Theria, que se divide em Metatheria (canguru) e Eutheria (seres humanos)",
+          "legenda": "Compare a nutrição embrionária em monotremados, marsupiais e placentários."
+        },
+        "alternativas": {
+          "A": "aumento no número de descendentes por ninhada.",
+          "B": "mudança no tipo de fecundação de externa para interna.",
+          "C": "redução da versatilidade de reprodução, que se torna unicamente sexuada.",
+          "D": "desenvolvimento embrionário, que passa do meio aquático para o terrestre.",
+          "E": "diminuição da vesícula vitelínica, associada ao desenvolvimento da lactação."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "Os monotremados (Prototheria) põem ovos ricos em vitelo; já marsupiais e placentários (Theria) desenvolvem o embrião no útero com nutrição materna.",
+        "Todos esses mamíferos já têm fecundação interna e reprodução exclusivamente sexuada (descartando B e C).",
+        "A tendência evolutiva observada é a <b>diminuição da vesícula vitelínica, associada ao desenvolvimento da lactação</b> (E)."
+      ],
+      "atalho": "Do ovo (monotremado) para a placenta (eutério), a reserva de vitelo encolhe e a nutrição passa para a mãe (placenta + leite)."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2021",
+        "enunciado": "<p>Entre 2014 e 2016, as regiões central e oeste da África sofreram uma grave epidemia de febre hemorrágica causada pelo vírus ebola, que se manifesta em até 21 dias após a infecção e cuja taxa de letalidade pode chegar a 90%. Em regiões de clima tropical e subtropical, um outro vírus também pode causar febre hemorrágica, o vírus da dengue, que, embora tenha período de incubação menor (até 10 dias), apresenta taxa de letalidade abaixo de 1%.</p><p class=\"q-fonte\">Disponível em: www.who.int. Acesso em: 1 fev. 2017 (adaptado).</p><p>Aplicando princípios de evolução biológica às relações do tipo patógeno-hospedeiro, qual dos dois vírus infecta seres humanos há mais tempo?</p>",
+        "alternativas": {
+          "A": "Ebola, pois o maior período de incubação reflete duração mais longa do processo de coevolução.",
+          "B": "Dengue, pois o menor período de incubação reflete duração mais longa do processo de coevolução.",
+          "C": "Ebola, cuja alta letalidade indica maior eficiência do vírus em parasitar seus hospedeiros.",
+          "D": "Ebola, cujos surtos concentram-se no continente africano, berço evolutivo dos seres humanos.",
+          "E": "Dengue, cuja baixa letalidade indica maior eficiência do vírus em parasitar seus hospedeiros, estabelecida ao longo da coevolução."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "Do ponto de vista evolutivo, um parasita que mata o hospedeiro rapidamente reduz sua própria chance de transmissão.",
+        "Ao longo de uma coevolução longa, tendem a ser selecionadas linhagens menos letais, mantendo o hospedeiro vivo para espalhar o vírus.",
+        "Por ter letalidade abaixo de 1%, a <b>dengue</b> apresenta relação mais adaptada e antiga com humanos (E)."
+      ],
+      "atalho": "Coevolução parasita-hospedeiro tende à menor letalidade: matar o hospedeiro cedo demais é ruim para o próprio vírus."
     }
   ],
 
@@ -210,6 +255,68 @@ window.MISSOES['bio-03'] = {
       },
       correta: 'D',
       comentario: 'Na cladística, o parentesco próximo é definido por novidades evolutivas derivadas compartilhadas (sinapomorfias). Apenas o lagarto e a onça compartilham o ovo amniótico (clados dos amniotas), o que prova que eles compartilham um ancestral comum mais recente entre si do que com o sapo. A alternativa A cai na armadilha de agrupar por ausência ancestral (simplesiomorfia); B confunde grupos irmãos atuais com ancestrais diretos; C cita um caráter compartilhado por todos os quatro; e E exclui o lagarto, que também tem coluna e quatro membros.'
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<p>Desde a proposição da teoria de seleção natural por Darwin, os seres vivos nunca mais foram olhados da mesma forma. No que diz respeito à reprodução de anfíbios anuros, os cientistas já descreveram diferentes padrões reprodutivos: Espécie 1, fêmeas produzem cerca de 5 000 gametas fecundados na água, sem cuidado parental; Espécie 2, cerca de 200 gametas, com embriões vigiados pelos machos; Espécie 3, cerca de 20 gametas, fecundados sobre folhas acima da água; Espécie 4, poucos gametas, que se desenvolvem no saco vocal do macho.</p><p>Os padrões descritos evidenciam que</p>",
+      "alternativas": {
+        "A": "as fêmeas influenciam o comportamento dos machos.",
+        "B": "o cuidado parental é necessário para o desenvolvimento.",
+        "C": "o grau de evolução determina o comportamento reprodutivo.",
+        "D": "o sucesso reprodutivo pode ser garantido por estratégias diferentes.",
+        "E": "o ambiente induz modificação na produção do número de gametas femininos."
+      },
+      "correta": "D",
+      "comentario": "Muitos gametas sem cuidado parental ou poucos gametas com alta proteção são soluções adaptativas igualmente válidas: o sucesso reprodutivo pode ser garantido por estratégias diferentes (D), sem hierarquia de \"mais evoluído\" (C)."
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p>O Cerrado e a Amazônia abrigam grande número de serpentes conhecidas como cobras-corais. Na Amazônia predominam as corais-verdadeiras, peçonhentas; no Cerrado prevalecem as falsas-corais, não peçonhentas. Essas espécies apresentam padrão de coloração muito semelhante, o que traz vantagem para as duas.</p><p class=\"q-fonte\">FRANÇA, F. G. R. [...] serpentes corais em ambientes campestres, savânicos e florestais da América do Sul. Brasília: UnB, 2008 (adaptado).</p><p>Qual é a vantagem dessa similaridade para as falsas-corais?</p>",
+      "alternativas": {
+        "A": "Facilita a captura de presas.",
+        "B": "Diminui a competição por recursos.",
+        "C": "Possibilita a geração de indivíduos híbridos.",
+        "D": "Reduz a possibilidade de sofrerem predação.",
+        "E": "Otimiza o encontro de parceiros reprodutivos."
+      },
+      "correta": "D",
+      "comentario": "Trata-se de mimetismo batesiano: ao imitar a coloração de advertência (aposematismo) das corais-verdadeiras peçonhentas, as falsas-corais afastam predadores e reduzem a possibilidade de sofrerem predação (D)."
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<p>Durante sua evolução, as plantas apresentaram grande diversidade de características, as quais permitiram sua sobrevivência em diferentes ambientes. Na imagem, cinco dessas características estão indicadas por números: 1) Embriões protegidos no gametófito; 2) Tecidos condutores verdadeiros; 3) Formação de tubo polínico; 4) Polinização pelo vento; 5) Produção de frutos.</p><p class=\"q-fonte\">CAMPBELL, N. et al. Biologia. São Paulo: Artmed, 2010 (adaptado).</p><p>A aquisição evolutiva que permitiu a conquista definitiva do ambiente terrestre pelas plantas está indicada pelo número</p>",
+      "imagem": {
+        "src": "img/missoes/bio-03/filogenia-plantas.webp",
+        "alt": "Cladograma da filogenia das plantas terrestres numerando cinco características evolutivas: 1 embriões protegidos, 2 tecidos condutores, 3 tubo polínico, 4 polinização pelo vento, 5 produção de frutos",
+        "legenda": "Identifique a inovação que libertou a fecundação da dependência de água líquida."
+      },
+      "alternativas": {
+        "A": "1.",
+        "B": "2.",
+        "C": "3.",
+        "D": "4.",
+        "E": "5."
+      },
+      "correta": "C",
+      "comentario": "O tubo polínico (número 3, surgido nas gimnospermas e mantido nas angiospermas) eliminou a necessidade de água líquida para o encontro dos gametas (sifonogamia), viabilizando a conquista definitiva do ambiente terrestre."
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>Uma população (momento A) sofre isolamento em duas subpopulações (momento B) por um fator de isolamento (I). Passado um tempo, essas subpopulações apresentam características fenotípicas e genotípicas que as distinguem (momento C). O posterior desaparecimento do fator de isolamento pode levar, no momento D, às situações D1 e D2.</p><p>A representação indica que, no momento D, na situação</p>",
+      "imagem": {
+        "src": "img/missoes/bio-03/esquema-especiacao.webp",
+        "alt": "Esquema de especiação com momentos A, B (isolamento), C (divergência em duas populações) e D após remoção da barreira: D1 mantém populações separadas e D2 mistura ambas",
+        "legenda": "Quando duas populações não voltam a se misturar mesmo sem barreira geográfica, há especiação consumada."
+      },
+      "alternativas": {
+        "A": "D1 ocorre um novo fator de isolamento geográfico.",
+        "B": "D1 existe uma única população distribuída em gradiente.",
+        "C": "D1 ocorrem duas populações separadas por isolamento reprodutivo.",
+        "D": "D2 coexistem duas populações com características fenotípicas distintas.",
+        "E": "D2 foram preservadas as mesmas características fenotípicas da população original A."
+      },
+      "correta": "C",
+      "comentario": "Em D1, mesmo após o desaparecimento da barreira física (I), as subpopulações não se intercruzam e permanecem distintas — evidenciando isolamento reprodutivo e especiação alopátrica concluída (C)."
     }
   ]
 };

@@ -134,6 +134,26 @@ window.MISSOES['ing-03'] = {
         'Elimine: não há estatísticas criminais de multas (B), não trata de regras de estádios (C) e não anuncia uma nova lei proibindo notificações (D).'
       ],
       atalho: 'Em campanhas de conscientização, olhe o par "dado de impacto + verbos no imperativo": quase sempre é essa combinação que descreve a estratégia persuasiva.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2019",
+        "enunciado": "<blockquote><p><b>LETTER TO THE EDITOR: Sugar fear-mongering unhelpful</b><br><i>By The Washington Times Tuesday, June 25, 2013</i></p><p>In his recent piece \"Is obesity a disease?\" (...), Dr. Peter Lind refers to high-fructose corn syrup and other \"manufactured sugars\" as \"poison\". Current scientific research strongly indicates that obesity results from excessive calorie intake combined with a sedentary lifestyle. (...) We need to continue to study the obesity epidemic to see what more can be done, but demonizing one specific ingredient accomplishes nothing and raises unnecessary fears that get in the way of real solutions.</p></blockquote><p class=\"q-fonte\">JAMES M. RIPPE, Disponível em: www.washingtontimes.com. Acesso em: 29 jul. 2013 (adaptado).</p><p>Ao abordar o assunto \"obesidade\", em uma seção de jornal, o autor</p>",
+        "alternativas": {
+          "A": "defende o consumo liberado de açúcar.",
+          "B": "aponta a gordura como o grande vilão da saúde.",
+          "C": "demonstra acreditar que a obesidade não é preocupante.",
+          "D": "indica a necessidade de mais pesquisas sobre o assunto.",
+          "E": "enfatiza a redução de ingestão de calorias pelos americanos."
+        },
+        "correta": "D"
+      },
+      "passos": [
+        "Identifique a tese na frase final: <i>\"We need to continue to study the obesity epidemic to see what more can be done, but demonizing one specific ingredient accomplishes nothing\"</i>.",
+        "O autor não libera o açúcar (A) nem minimiza a obesidade (C, que chama de epidemia), e recusa eleger um único vilão (B).",
+        "A conclusão explícita é a necessidade de continuar estudando — <b>indica a necessidade de mais pesquisas sobre o assunto</b> (D)."
+      ],
+      "atalho": "Em cartas ao editor, a tese costuma estar no fechamento (\"We need to continue to study... but demonizing... accomplishes nothing\")."
     }
   ],
 
@@ -234,6 +254,58 @@ window.MISSOES['ing-03'] = {
       },
       correta: 'B',
       comentario: 'O dado (“tosses” = joga fora; “landfill” = aterro), a imagem da comida descartada e o apelo final convergem para o impacto ambiental do desperdício doméstico de alimentos.'
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<p>Texto de D. L. Nolte, em versos paralelos (\"If children live with [X], they learn [Y]\"). Versos selecionados.</p><blockquote><p>If children live with criticism, they learn to condemn. If children live with fear, they learn to be apprehensive. (...) If children live with friendliness, they learn the world is a nice place in which to live.</p></blockquote><p class=\"q-fonte\">NOLTE, D. L. Disponível em: www.americanfamilytraditions.com. Acesso em: 30 jul. 2012.</p><p>Valores culturais de um povo revelam sua forma de ser, agir e pensar. Na concepção da autora, as diferentes formas de educar crianças nos Estados Unidos confirmam que as crianças</p>",
+      "alternativas": {
+        "A": "temem quem as amedronta.",
+        "B": "aprendem com o que vivem.",
+        "C": "amam aqueles que as aceitam.",
+        "D": "são gentis quando respeitadas.",
+        "E": "ridicularizam quem as intimida."
+      },
+      "correta": "B",
+      "comentario": "A estrutura paralela repetida \"If children live with X, they learn Y\" sintetiza uma única ideia central: as crianças aprendem com o que vivem (B), e não apenas com um caso isolado."
+    },
+    {
+      "ano": "ENEM 2021",
+      "enunciado": "<blockquote><p>We are now a nation obsessed with the cult of celebrity. (...) Companies know that people will buy a product if a celebrity has it too. (...) In reality society is to blame. We are the people who seemed to have lost the ability to think for ourselves.</p></blockquote><p class=\"q-fonte\">Disponível em: www.pitlanemagazine.com. Acesso em: 7 dez. 2017 (adaptado).</p><p>O texto, que aborda questões referentes ao tema do culto à celebridade, tem o objetivo de</p>",
+      "alternativas": {
+        "A": "destacar os méritos das celebridades.",
+        "B": "criticar o consumismo das celebridades.",
+        "C": "ressaltar a necessidade de reflexão dos fãs.",
+        "D": "culpar as celebridades pela obsessão dos fãs.",
+        "E": "valorizar o marketing pessoal das celebridades."
+      },
+      "correta": "C",
+      "comentario": "O desfecho desloca a culpa para a própria sociedade (\"We are the people who seemed to have lost the ability to think for ourselves\"), ressaltando a necessidade de reflexão crítica do público/fãs (C)."
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p><i>Holy War</i>, canção de Alicia Keys. Versos selecionados. A canção descreve um relacionamento marcado por ódio e distanciamento, e propõe, no refrão, amar mais em vez de manter a hostilidade.</p><blockquote><p>\"Oh, so we can hate each other and fear each other<br>We can build these walls between each other (...)<br>So maybe we should love somebody<br>Instead of polishing the bombs of holy war.\"</p></blockquote><p class=\"q-fonte\">KEYS, A. Here. Estados Unidos: RCA Records, 2016.</p><p>Nessa letra de canção, que aborda um contexto de ódio e intolerância, o marcador \"instead of\" introduz a ideia de</p>",
+      "alternativas": {
+        "A": "mudança de comportamento.",
+        "B": "panorama de conflitos.",
+        "C": "rotina de isolamento.",
+        "D": "perspectiva bélica.",
+        "E": "cenário religioso."
+      },
+      "correta": "A",
+      "comentario": "\"Instead of\" (em vez de) contrapõe \"polishing the bombs of holy war\" à proposta \"we should love somebody\", introduzindo uma mudança de comportamento (A)."
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<blockquote><p>It is true that all children are special (...) The shock of this may account for the emergence of the \"snowflake generation\" of university students, who are so delicate they can't handle controversial ideas being put forward in their lectures. (...) Resilience is not about feeding ego (...) but strengthening it.</p></blockquote><p class=\"q-fonte\">LOTT, T. Disponível em: www.theguardian.com. Acesso em: 10 dez. 2017 (adaptado).</p><p>Nesse texto, a expressão \"snowflake generation\" é usada para</p>",
+      "alternativas": {
+        "A": "abordar obstáculos impostos a universitários.",
+        "B": "destacar mensagens de incentivo a estudantes.",
+        "C": "estimular ações proativas em situações de emergência.",
+        "D": "retratar relações conflituosas em ambiente universitário.",
+        "E": "apontar posturas de uma juventude avessa a contrariedades."
+      },
+      "correta": "E",
+      "comentario": "O próprio texto define a expressão logo após a vírgula: estudantes tão delicados que não conseguem lidar com ideias controversas (\"can't handle controversial ideas\") — isto é, uma juventude avessa a contrariedades (E)."
     }
   ]
 };

@@ -111,6 +111,46 @@ window.MISSOES['fil-04'] = {
         'Elimine: B defende justamente a tutela criticada por Kant; C nega a razão; D confunde menoridade intelectual com idade biológica; E exagera a crítica ao livro (Kant critica usar o livro como muleta, não a leitura crítica).'
       ],
       atalho: 'Esclarecimento em Kant = autonomia da razão contra a tutela alheia.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2019",
+        "enunciado": "<p>A lenda diz que, em um belo dia ensolarado, Newton estava relaxando sob uma macieira. Pássaros gorjeavam em suas orelhas. Havia uma brisa gentil. Ele cochilou por alguns minutos. De repente, uma maçã caiu sobre a sua cabeça e ele acordou com um susto. Olhou para cima. \"Com certeza um pássaro ou um esquilo derrubou a maçã da árvore\", supôs. Mas não havia pássaros ou esquilos na árvore por perto. Ele, então, pensou: \"Apenas alguns minutos antes, a maçã estava pendurada na árvore. Nenhuma força externa fez ela cair. Deve haver alguma força subjacente que causa a queda das coisas para a terra\".</p><p class=\"q-fonte\">SILVA, C. C.; MARTINS, R. A. Estudos de história e filosofia das ciências. São Paulo: Livraria da Física, 2006 (adaptado).</p><p>Em contraponto a uma interpretação idealizada, o texto aponta para a seguinte dimensão fundamental da ciência moderna:</p>",
+        "alternativas": {
+          "A": "Falsificação de teses.",
+          "B": "Negação da observação.",
+          "C": "Proposição de hipóteses.",
+          "D": "Contemplação da natureza.",
+          "E": "Universalização de conclusões."
+        },
+        "correta": "C"
+      },
+      "passos": [
+        "A interpretação idealizada é a de que a descoberta veio pronta num golpe de sorte. O texto mostra Newton descartando causas visíveis (pássaro ou esquilo) e raciocinando sobre o fenômeno observado.",
+        "Ao concluir \"Deve haver alguma força subjacente\", ele formula uma explicação ainda não visível diretamente — ou seja, a <b>proposição de hipóteses</b> (C).",
+        "A alternativa D retrata apenas o cenário contemplativo da lenda; B nega a observação; A (falsificação de teses) e E (universalização) pertencem a etapas posteriores."
+      ],
+      "atalho": "Quando o cientista descarta uma explicação inicial e postula uma causa não observada diretamente, a etapa descrita é a proposição de hipóteses."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2019",
+        "enunciado": "<p><b>TEXTO I</b><br>Os segredos da natureza se revelam mais sob a tortura dos experimentos do que no seu curso natural.</p><p class=\"q-fonte\">BACON, F. Novum Organum, 1620. In: HADOT, P. O véu de Ísis: ensaio sobre a história da ideia de natureza. São Paulo: Loyola, 2006.</p><p><b>TEXTO II</b><br>O ser humano, totalmente desintegrado do todo, não percebe mais as relações de equilíbrio da natureza. Age de forma totalmente desarmônica sobre o ambiente, causando grandes desequilíbrios ambientais.</p><p class=\"q-fonte\">GUIMARÃES, M. A dimensão ambiental na educação. Campinas: Papirus, 1995.</p><p>Os textos indicam uma relação da sociedade diante da natureza caracterizada pela</p>",
+        "alternativas": {
+          "A": "objetificação do espaço físico.",
+          "B": "retomada do modelo criacionista.",
+          "C": "recuperação do legado ancestral.",
+          "D": "infalibilidade do método científico.",
+          "E": "formação da cosmovisão holística."
+        },
+        "correta": "A"
+      },
+      "passos": [
+        "No Texto I, Bacon usa a metáfora da \"tortura dos experimentos\" para retratar a natureza como algo a ser submetido e manipulado.",
+        "No Texto II, mostra-se o resultado dessa postura: o ser humano separado do todo, gerando desequilíbrios ambientais.",
+        "Os dois convergem para a <b>objetificação do espaço físico</b> (A) — tratar a natureza como objeto disponível à intervenção humana. E (cosmovisão holística) é exatamente o oposto do que o Texto II lamenta."
+      ],
+      "atalho": "Bacon + desequilíbrio ambiental contemporâneo = natureza vista como objeto de domínio e exploração instrumental."
     }
   ],
 
@@ -193,6 +233,58 @@ window.MISSOES['fil-04'] = {
       },
       correta: 'C',
       comentario: 'No criticismo kantiano, a Revolução Copernicana inverte a relação tradicional: em vez de a mente girar passivamente em torno dos objetos (A), o sujeito estrutura ativamente os dados da experiência (fenômenos) por meio de formas a priori da sensibilidade (espaço e tempo) e categorias do entendimento, viabilizando juízos sintéticos a priori. B contraria Kant (não conhecemos a coisa em si sem experiência); D nega o caráter sintético da ciência; E descreve o ceticismo de Hume.'
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>Montaigne deu o nome para um novo gênero literário; foi dos primeiros a instituir na literatura moderna um espaço privado, o espaço do \"eu\", do texto íntimo. Ele cria um novo processo de escrita filosófica, no qual hesitações, autocríticas, correções entram no próprio texto.</p><p class=\"q-fonte\">COELHO, M. Montaigne. São Paulo: Publifolha, 2001 (adaptado).</p><p>O novo gênero de escrita aludido no texto é o(a)</p>",
+      "alternativas": {
+        "A": "confissão, que relata experiências de transformação.",
+        "B": "ensaio, que expõe concepções subjetivas de um tema.",
+        "C": "carta, que comunica informações para um conhecido.",
+        "D": "meditação, que propõe preparações para o conhecimento.",
+        "E": "diálogo, que discute assuntos com diferentes interlocutores."
+      },
+      "correta": "B",
+      "comentario": "Michel de Montaigne inaugurou o gênero literário-filosófico do ensaio (Essais), caracterizado pela subjetividade, hesitações e autocrítica na reflexão sobre um tema."
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>Adão, ainda que supuséssemos que suas faculdades racionais fossem inteiramente perfeitas desde o início, não poderia ter inferido da fluidez e transparência da água que ela o sufocaria, nem da luminosidade e calor do fogo que este poderia consumi-lo. Nenhum objeto jamais revela, pelas qualidades que aparecem aos sentidos, nem as causas que o produziram, nem os efeitos que dele provirão; e tampouco nossa razão é capaz de extrair, sem auxílio da experiência, qualquer conclusão referente à existência efetiva de coisas ou questões de fato.</p><p class=\"q-fonte\">HUME, D. Uma investigação sobre o entendimento humano. São Paulo: Unesp, 2003.</p><p>Segundo o autor, qual é a origem do conhecimento humano?</p>",
+      "alternativas": {
+        "A": "A potência inata da mente.",
+        "B": "A revelação da inspiração divina.",
+        "C": "O estudo das tradições filosóficas.",
+        "D": "A vivência dos fenômenos do mundo.",
+        "E": "O desenvolvimento do raciocínio abstrato."
+      },
+      "correta": "D",
+      "comentario": "Empirista clássico, David Hume sustenta que mesmo a razão perfeita nada conclui sobre questões de fato \"sem auxílio da experiência\" — o conhecimento tem origem na vivência sensível dos fenômenos do mundo (D)."
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<p><b>TEXTO I</b><br>Considero apropriado deter-me algum tempo na contemplação deste Deus todo perfeito, ponderar totalmente à vontade seus maravilhosos atributos, considerar, admirar e adorar a incomparável beleza dessa imensa luz.</p><p class=\"q-fonte\">DESCARTES, R. Meditações. São Paulo: Abril Cultural, 1980.</p><p><b>TEXTO II</b><br>Qual será a forma mais razoável de entender como é o mundo? Existirá alguma boa razão para acreditar que o mundo foi criado por uma divindade todo-poderosa? Não podemos dizer que a crença em Deus é \"apenas\" uma questão de fé.</p><p class=\"q-fonte\">RACHELS, J. Problemas da filosofia. Lisboa: Gradiva, 2009.</p><p>Os textos abordam um questionamento da construção da modernidade que defende um modelo</p>",
+      "alternativas": {
+        "A": "centrado na razão humana.",
+        "B": "baseado na explicação mitológica.",
+        "C": "fundamentado na ordenação imanentista.",
+        "D": "focado na legitimação contratualista.",
+        "E": "configurado na percepção etnocêntrica."
+      },
+      "correta": "A",
+      "comentario": "Tanto Descartes quanto Rachels examinam a própria crença em Deus por meio da reflexão e da ponderação racional (\"boa razão\", não \"apenas fé\"), característica do modelo moderno centrado na razão humana (A)."
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p>A alma funciona no meu corpo de maneira maravilhosa. Nele se aloja, certamente, mas sabe bem dele escapar: escapa para ver as coisas através da janela dos meus olhos, escapa para sonhar quando durmo, para sobreviver quando morro. Minha alma durará muito tempo e mais que muito tempo, quando meu corpo vier a apodrecer. Viva minha alma! É meu corpo luminoso, purificado, virtuoso, ágil, móvel, tépido, viçoso; é meu corpo liso, castrado, arredondado como uma bolha de sabão.</p><p class=\"q-fonte\">FOUCAULT, M. O corpo utópico, as heterotopias. São Paulo: Edições N-1, 2013.</p><p>Esse texto reforça uma concepção metafísica clássica que remete a um(a)</p>",
+      "alternativas": {
+        "A": "pressuposto lógico.",
+        "B": "pensamento dicotômico.",
+        "C": "contemplação da natureza.",
+        "D": "raciocínio argumentativo.",
+        "E": "crítica à individualidade."
+      },
+      "correta": "B",
+      "comentario": "Ao opor uma alma imortal, pura e luminosa a um corpo que perece e apodrece, o trecho evoca a separação clássica alma/corpo — estrutura de um pensamento dicotômico (dualismo platônico-cartesiano)."
     }
   ]
 };

@@ -121,6 +121,51 @@ window.MISSOES['bio-02'] = {
         'Consulte a tabela: tanto <b>UUU</b> quanto <b>UUC</b> codificam <b>Fenilalanina</b>. Logo, a sequência de aminoácidos não muda (<b>mutação silenciosa</b>), consequência direta da <b>degeneração (redundância) do código genético</b>.'
       ],
       atalho: 'A alternativa B é a armadilha de quem lê "AAG" direto na tabela de códons sem transcrever o DNA para RNAm! Sempre transcreva primeiro.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2024",
+        "enunciado": "<p>Um dos exemplos mais conhecidos de herança recessiva ligada ao cromossomo X é o daltonismo. Como em qualquer distúrbio recessivo ligado ao cromossomo X, existem muito mais homens apresentando o fenótipo com esse tipo de daltonismo do que mulheres. Um casal formado por um homem não daltônico e por uma mulher gestante também não daltônica, mas portadora do gene recessivo para esse tipo de daltonismo, está esperando um bebê. Em uma das consultas de pré-natal, o casal recebeu um heredograma que contém todas as possibilidades de genótipo para esse bebê.</p><p class=\"q-fonte\">GRIFFITHS, A. et al. Introdução à genética. Rio de Janeiro: Guanabara Koogan, 2016 (adaptado).</p><p>Qual heredograma foi recebido pelo casal?</p>",
+        "imagem": {
+          "src": "img/missoes/bio-02/heredograma-daltonismo.webp",
+          "alt": "Cinco heredogramas (A a E) para o cruzamento de mãe portadora XDXd com pai não daltônico XDY, com legenda de mulher, homem, daltônico e portadora",
+          "legenda": "Analise separadamente os genótipos possíveis para filhas e filhos."
+        },
+        "alternativas": {
+          "A": "Heredograma A (1 filha daltônica, 1 não portadora, 1 filho daltônico, 1 normal).",
+          "B": "Heredograma B (1 filha portadora, 1 não portadora, 1 filho daltônico, 1 normal).",
+          "C": "Heredograma C (2 filhas não portadoras e 2 filhos normais).",
+          "D": "Heredograma D (1 filha portadora, 1 normal, 1 filho portador, 1 daltônico).",
+          "E": "Heredograma E (4 filhos homens, sendo 2 daltônicos e 2 normais)."
+        },
+        "correta": "B"
+      },
+      "passos": [
+        "Monte o cruzamento: mãe portadora (X<sup>D</sup>X<sup>d</sup>) × pai não daltônico (X<sup>D</sup>Y).",
+        "Os quatro genótipos igualmente prováveis na prole são: X<sup>D</sup>X<sup>D</sup> (filha não portadora), X<sup>D</sup>X<sup>d</sup> (filha portadora), X<sup>D</sup>Y (filho normal) e X<sup>d</sup>Y (filho daltônico).",
+        "Nenhuma filha pode ser daltônica porque o pai só doa X<sup>D</sup>; entre os filhos homens, metade recebe X<sup>d</sup> da mãe. Isso corresponde ao <b>heredograma B</b>."
+      ],
+      "atalho": "Homem só tem um cromossomo X, portanto nunca é \"portador\" de herança ligada ao X (descartando D imediatamente)."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2023",
+        "enunciado": "<p>Pais com síndrome de Down. A síndrome de Down é uma alteração genética associada à trissomia do cromossomo 21, ou seja, o indivíduo possui três cromossomos 21 e não um par, como é normal. Isso ocorre pela união de um gameta contendo um cromossomo 21 com um gameta possuidor de dois cromossomos 21. Embora, normalmente, as mulheres com a síndrome sejam estéreis, em 2008, no interior de São Paulo, uma delas deu à luz uma menina sem a síndrome de Down.</p><p class=\"q-fonte\">MORENO, T. Três anos após dar à luz, mãe portadora de síndrome de Down revela detalhes de seu dia a dia. Disponível em: www.band.uol.com.br. Acesso em: 31 out. 2013 (adaptado).</p><p>Sabendo disso, um jovem casal, ambos com essa síndrome, procura um médico para aconselhamento genético. O médico informa que, com relação ao cromossomo 21, os zigotos formados serão</p>",
+        "alternativas": {
+          "A": "todos normais.",
+          "B": "todos tetrassômicos.",
+          "C": "apenas normais ou tetrassômicos.",
+          "D": "apenas trissômicos ou tetrassômicos.",
+          "E": "normais, trissômicos ou tetrassômicos."
+        },
+        "correta": "E"
+      },
+      "passos": [
+        "Cada genitor com trissomia do 21 (21, 21, 21) produz gametas contendo <b>1</b> ou <b>2</b> cópias do cromossomo 21.",
+        "Combinando todos os pares possíveis na fecundação: 1+1 = <b>2</b> (normal), 1+2 ou 2+1 = <b>3</b> (trissômico) e 2+2 = <b>4</b> (tetrassômico).",
+        "Logo, os zigotos podem ser <b>normais, trissômicos ou tetrassômicos</b> (E)."
+      ],
+      "atalho": "Faça a tabela 2×2 dos gametas (1 e 2) × (1 e 2) → somas possíveis: 2, 3 ou 4."
     }
   ],
 
@@ -185,6 +230,63 @@ window.MISSOES['bio-02'] = {
       alternativas: { A: '1/16', B: '1/36', C: '1/4', D: '1/9', E: '4/9' },
       correta: 'D',
       comentario: 'Como os pais de Pedro são normais e tiveram uma filha afetada (aa), ambos os pais são heterozigotos (Aa × Aa). Esse cruzamento gera 1 AA : 2 Aa : 1 aa. Como Pedro é clinicamente normal, exclui-se aa: restam 3 casos possíveis (AA, Aa, Aa), logo P(Pedro ser Aa) = 2/3. Pelo mesmo raciocínio para a família de Marina, P(Marina ser Aa) = 2/3. Para o filho do casal ser afetado (aa), Pedro deve ser Aa (2/3), Marina deve ser Aa (2/3) e ambos devem transmitir o alelo a (1/4 no cruzamento Aa × Aa). Pela regra do produto: (2/3) × (2/3) × (1/4) = 4/36 = 1/9. Quem esquece de excluir aa usa 1/2 e cai no distrator A (1/16).'
+    },
+    {
+      "ano": "ENEM 2019",
+      "enunciado": "<p>Com base nos experimentos de plantas de Mendel, foram estabelecidos três princípios básicos, conhecidos como leis da uniformidade, segregação e distribuição independente. A lei da distribuição independente refere-se ao fato de que os membros de pares diferentes de genes segregam-se independentemente, uns dos outros, para a prole.</p><p class=\"q-fonte\">TURNPENNY, P. D. Genética médica. Rio de Janeiro: Elsevier, 2009 (adaptado).</p><p>Hoje, sabe-se que isso nem sempre é verdade. Por quê?</p>",
+      "alternativas": {
+        "A": "A distribuição depende do caráter de dominância ou recessividade do gene.",
+        "B": "Os organismos nem sempre herdam cada um dos genes de cada um dos genitores.",
+        "C": "As alterações cromossômicas podem levar a falhas na segregação durante a meiose.",
+        "D": "Os genes localizados fisicamente próximos no mesmo cromossomo tendem a ser herdados juntos.",
+        "E": "O cromossomo que contém dois determinados genes pode não sofrer a disjunção na primeira fase da meiose."
+      },
+      "correta": "D",
+      "comentario": "A 2ª lei de Mendel só vale para genes em cromossomos diferentes (ou muito afastados). Quando os genes estão fisicamente próximos no mesmo cromossomo, ocorre ligação gênica (linkage) e eles tendem a ser herdados juntos (D)."
+    },
+    {
+      "ano": "ENEM 2022",
+      "enunciado": "<p>Na figura está representado o mosaicismo em função da inativação aleatória de um dos cromossomos X, que ocorre em todas as mulheres sem alterações patológicas.</p><p>Entre mulheres heterozigotas para doenças determinadas por genes recessivos ligados ao sexo, essa inativação tem como consequência a ocorrência de</p>",
+      "imagem": {
+        "src": "img/missoes/bio-02/inativacao-x.webp",
+        "alt": "Esquema mostrando gametas paterno e materno formando zigoto XX, seguido de inativação aleatória de um cromossomo X na blástula gerando mosaico de tecidos",
+        "legenda": "Cada célula desliga aleatoriamente um dos cromossomos X."
+      },
+      "alternativas": {
+        "A": "pleiotropia.",
+        "B": "mutação gênica.",
+        "C": "interação gênica.",
+        "D": "penetrância incompleta.",
+        "E": "expressividade variável."
+      },
+      "correta": "E",
+      "comentario": "Como o desligamento do X é aleatório célula a célula, a proporção de células com o alelo recessivo ativo varia entre mulheres heterozigotas, gerando graus diferentes de manifestação do fenótipo — expressividade variável (E)."
+    },
+    {
+      "ano": "ENEM 2021",
+      "enunciado": "<p>A sequência de nucleotídeos do RNA mensageiro presentes em um gene de um fungo, constituída de sete códons, está escrita a seguir:</p><table class=\"tab\"><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>AUG</td><td>UUU</td><td>GUU</td><td>CAA</td><td>UGU</td><td>AGU</td><td>UAG</td></tr></table><p>Pesquisadores submeteram a sequência a mutações independentes. Sabe-se que os códons UAG e UAA são terminais, ou seja, indicam a interrupção da tradução.</p><p>Qual mutação produzirá a menor proteína?</p>",
+      "alternativas": {
+        "A": "Deleção de G no códon 3.",
+        "B": "Substituição de C por U no códon 4.",
+        "C": "Substituição de G por C no códon 6.",
+        "D": "Substituição de A por G no códon 7.",
+        "E": "Deleção dos dois primeiros nucleotídeos no códon 5."
+      },
+      "correta": "B",
+      "comentario": "Substituir C por U no códon 4 transforma CAA em UAA — um códon de parada imediato, encerrando a tradução após apenas 3 aminoácidos (a menor proteína possível). Em A, a deleção muda o quadro mas não gera parada imediata antes do códon 4."
+    },
+    {
+      "ano": "ENEM 2020",
+      "enunciado": "<p>Uma população encontra-se em equilíbrio genético quanto ao sistema ABO, em que 25% dos indivíduos pertencem ao grupo O e 16%, ao grupo A homozigotos. Considerando que: p = frequência de Iᴬ; q = frequência de Iᴮ; e r = frequência de i, espera-se encontrar:</p><table class=\"tab\"><tr><th>Grupo</th><th>Genótipos</th><th>Frequências</th></tr><tr><td>A</td><td>IᴬIᴬ e Iᴬi</td><td>p² + 2pr</td></tr><tr><td>B</td><td>IᴮIᴮ e Iᴮi</td><td>q² + 2qr</td></tr><tr><td>AB</td><td>IᴬIᴮ</td><td>2pq</td></tr><tr><td>O</td><td>ii</td><td>r²</td></tr></table><p>A porcentagem de doadores compatíveis para alguém do grupo B nessa população deve ser de</p>",
+      "alternativas": {
+        "A": "11%.",
+        "B": "19%.",
+        "C": "26%.",
+        "D": "36%.",
+        "E": "60%."
+      },
+      "correta": "D",
+      "comentario": "Temos r² = 0,25 ⇒ r = 0,5 e p² = 0,16 ⇒ p = 0,4. Como p + q + r = 1, vem q = 0,1. Quem é do grupo B recebe sangue de O (r² = 0,25) e de B (q² + 2qr = 0,01 + 0,10 = 0,11). Total compatível: 25% + 11% = 36% (D)."
     }
   ]
 };

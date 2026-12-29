@@ -112,6 +112,46 @@ window.MISSOES['fil-03'] = {
         'Elimine: A (ceticismo) e E (rejeitar Aristóteles) vão no sentido oposto; B contradiz o próprio Tomás, que parte do mundo sensível; C reduz dogmas aos sentidos.'
       ],
       atalho: 'Tomás de Aquino = aliança entre fé e razão, nunca guerra entre elas.'
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2019",
+        "enunciado": "<p>De fato, não é porque o homem pode usar a vontade livre para pecar que se deve supor que Deus a concedeu para isso. Há, portanto, uma razão pela qual Deus deu ao homem esta característica, pois sem ela não poderia viver e agir corretamente. Pode-se compreender, então, que ela foi concedida ao homem para esse fim, considerando-se que se um homem a usa para pecar, recairão sobre ele as punições divinas. Ora, isso seria injusto se a vontade livre tivesse sido dada ao homem não apenas para agir corretamente, mas também para pecar. Na verdade, por que deveria ser punido aquele que usasse sua vontade para o fim para o qual ela lhe foi dada?</p><p class=\"q-fonte\">AGOSTINHO. O livre-arbítrio. In: MARCONDES, D. Textos básicos de ética. Rio de Janeiro: Jorge Zahar, 2008.</p><p>Nesse texto, o filósofo cristão Agostinho de Hipona sustenta que a punição divina tem como fundamento o(a)</p>",
+        "alternativas": {
+          "A": "desvio da postura celibatária.",
+          "B": "insuficiência da autonomia moral.",
+          "C": "afastamento das ações de desapego.",
+          "D": "distanciamento das práticas de sacrifício.",
+          "E": "violação dos preceitos do Velho Testamento."
+        },
+        "correta": "B"
+      },
+      "passos": [
+        "Reconstrua o argumento: Deus concedeu o livre-arbítrio para que o ser humano possa escolher agir corretamente; quem o utiliza para pecar desvia essa capacidade de sua finalidade.",
+        "Assim, a punição divina é justa porque recai sobre o mau exercício da liberdade humana — isto é, a <b>insuficiência da autonomia moral</b> (B).",
+        "Celibato (A), desapego (C), sacrifício (D) e Velho Testamento (E) não são mencionados no trecho."
+      ],
+      "atalho": "No problema do mal em Agostinho, Deus permanece bom porque o mal moral nasce do mau uso humano do livre-arbítrio."
+    },
+    {
+      "questao": {
+        "ano": "ENEM 2021",
+        "enunciado": "<p>Sócrates: \"Quem não sabe o que uma coisa é, como poderia saber de que tipo de coisa ela é? Ou te parece ser possível alguém que não conhece absolutamente quem é Mênon, esse alguém saber se ele é belo, se é rico e ainda se é nobre? Parece-te ser isso possível? Assim, Mênon, que coisa afirmas ser a virtude?\".</p><p class=\"q-fonte\">PLATÃO. Mênon. Rio de Janeiro: PUC-Rio; São Paulo: Loyola, 2001 (adaptado).</p><p>A atitude apresentada na interlocução do filósofo com Mênon é um exemplo da utilização do(a)</p>",
+        "alternativas": {
+          "A": "escrita epistolar.",
+          "B": "método dialético.",
+          "C": "linguagem trágica.",
+          "D": "explicação fisicalista.",
+          "E": "suspensão judicativa."
+        },
+        "correta": "B"
+      },
+      "passos": [
+        "Observe a forma do texto: Sócrates não expõe uma tese pronta; ele encadeia perguntas em diálogo para mostrar que não se pode avaliar propriedades da virtude sem antes defini-la.",
+        "Essa construção do saber por perguntas e respostas dialógicas caracteriza o <b>método dialético</b> socrático (B).",
+        "Não é carta (A), teatro trágico (C) nem redução materialista (D). E a suspensão judicativa (E) é prática cética — Sócrates, ao contrário, segue investigando com Mênon."
+      ],
+      "atalho": "Diálogo com perguntas encadeadas que forçam o interlocutor a definir um conceito = dialética socrática (refutação + maiêutica)."
     }
   ],
 
@@ -194,6 +234,58 @@ window.MISSOES['fil-03'] = {
       },
       correta: 'D',
       comentario: 'Para enfrentar o maniqueísmo (que postulava um princípio autônomo do mal, alternativa A), Agostinho apoia-se no neoplatonismo e define o mal como ausência/privação de bem, responsabilizando o mau uso do livre-arbítrio humano pela escolha de bens inferiores. B reduz o problema ético a erro sensorial; C nega a liberdade (determinismo); E mistura com política grega.'
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<p><b>TEXTO I</b><br>Em conjunto: todo e não todo, unido e separado, em consonância e em dissonância. De todos um e de um todos. (Fragmento B10)</p><p><b>TEXTO II</b><br>Deus é dia-noite, inverno-verão, guerra-paz, saciedade-fome. (Fragmento B67)</p><p class=\"q-fonte\">Pré-socráticos. São Paulo: Nova Cultural, 1996.</p><p>A característica do pensamento do filósofo Heráclito, registrada nos fragmentos mencionados, é a ênfase na</p>",
+      "alternativas": {
+        "A": "qualidade imperecível do mundo.",
+        "B": "degradação material da natureza.",
+        "C": "imobilidade imanente do universo.",
+        "D": "distribuição dicotômica do cosmos.",
+        "E": "desordem incontornável das coisas."
+      },
+      "correta": "D",
+      "comentario": "Os fragmentos de Heráclito organizam a realidade em pares de opostos complementares (dia-noite, guerra-paz, unido-separado), evidenciando a distribuição dicotômica do cosmos (D) — e não imobilidade (C, própria de Parmênides) nem simples desordem (E)."
+    },
+    {
+      "ano": "ENEM 2023",
+      "enunciado": "<p>Não tinha outra filosofia. Nem eu. Não digo que a Universidade me não tivesse ensinado alguma; mas eu decorei-lhe só as fórmulas, o vocabulário, o esqueleto. Tratei-a como tratei o latim; embolsei três versos de Virgílio, dois de Horácio, uma dúzia de locuções morais e políticas, para as despesas da conversação. Tratei-os como tratei a história e a jurisprudência. Colhi de todas as cousas a fraseologia, a casca, a ornamentação.</p><p class=\"q-fonte\">ASSIS, M. Memórias póstumas de Brás Cubas. Belo Horizonte: Autêntica, 1999.</p><p>A descrição crítica do personagem de Machado de Assis assemelha-se às características dos sofistas, contestados pelos filósofos gregos da Antiguidade, porque se mostra alinhada à</p>",
+      "alternativas": {
+        "A": "elaboração conceitual de entendimentos.",
+        "B": "utilização persuasiva do discurso.",
+        "C": "narração alegórica dos rapsodos.",
+        "D": "investigação empírica da physis.",
+        "E": "expressão pictográfica da pólis."
+      },
+      "correta": "B",
+      "comentario": "Decorar fórmulas, fraseologia, \"a casca, a ornamentação\" para brilhar na conversação remete à crítica clássica aos sofistas: uso retórico e persuasivo do discurso desvinculado da busca pela verdade."
+    },
+    {
+      "ano": "ENEM 2025",
+      "enunciado": "<p>A cidade justa é governada pelos filósofos, administrada pelos cientistas, protegida pelos guerreiros e mantida pelos produtores. Cada classe cumprirá sua função para o bem da pólis, racionalmente dirigida pelos filósofos. Em contrapartida, a cidade injusta é aquela onde o governo está nas mãos dos proprietários — que não pensam no bem comum da pólis e lutarão por interesses econômicos particulares.</p><p class=\"q-fonte\">CHAUÍ, M. Convite à filosofia. São Paulo: Ática, 2000.</p><p>O texto apresenta a estrutura de governo da cidade ideal pensada por Platão, que postula uma indissociabilidade entre</p>",
+      "alternativas": {
+        "A": "cognoscência e relação intersubjetiva.",
+        "B": "mitologia e teorias cosmogônicas.",
+        "C": "cidadania e primazia da retórica.",
+        "D": "moralidade e virtudes cardeais.",
+        "E": "ética e exercício do poder."
+      },
+      "correta": "E",
+      "comentario": "Na cidade ideal de Platão (A República), quem governa deve ser o filósofo voltado ao bem comum, e não proprietários guiados por interesses particulares — unindo ética e exercício do poder (E)."
+    },
+    {
+      "ano": "ENEM 2024",
+      "enunciado": "<p><b>TEXTO I</b><br>Aristóteles entendia que a felicidade era diretamente ligada ao respeito pela própria natureza e, de certa maneira, a uma vida que tivesse na natureza de si mesma uma referência inabalável. Isso lhe permitiu formular o conceito de excelência. O que seria excelência? Seria, justamente, ao longo da vida, tirar de si mesmo, em forma de performance, de conduta, de comportamento, de disposição, o que a natureza permitiria de melhor.</p><p class=\"q-fonte\">COEN, M.; BARROS FILHO, C. A monja e o professor: reflexões sobre ética, preceitos e valores. Rio de Janeiro: Best Seller, 2018.</p><p><b>TEXTO II</b><br>A noção de <i>eudaimonia</i> é central para a ética aristotélica. A <i>eudaimonia</i> é uma atividade e não um estado psicológico, pois é definida na <i>Ética a Nicômaco</i> como uma atividade da alma com base na virtude moral. A virtude moral é definida em termos de uma disposição diretamente ligada à deliberação, o que o leva a estudar a virtude intelectual que opera em seu interior, isto é, a prudência. A estrutura conceitual da ética aristotélica responde a uma tentativa de elucidar conceitualmente em que consiste isto, agir bem, ou, na linguagem aristotélica, o que significa ser feliz.</p><p class=\"q-fonte\">ZINGANO, M. Eudaimonia, razão e contemplação na ética aristotélica. Analytica, n. 1, 2017.</p><p>Os textos indicam que a prática de ações virtuosas, sempre efetivada na pólis, ocorre por meio do(a)</p>",
+      "alternativas": {
+        "A": "teoria das formas essenciais.",
+        "B": "identificação dos princípios racionais.",
+        "C": "desenvolvimento das técnicas retóricas.",
+        "D": "aperfeiçoamento das condutas humanas.",
+        "E": "conhecimento das epistemes verdadeiras."
+      },
+      "correta": "D",
+      "comentario": "Para Aristóteles, a virtude (excelência) não é mera contemplação de formas (A, visão platônica), mas uma disposição de caráter cultivada na prática e na deliberação — o aperfeiçoamento das condutas humanas (D)."
     }
   ]
 };
