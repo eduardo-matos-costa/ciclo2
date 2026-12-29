@@ -44,18 +44,21 @@ Tempo estimado: **~10 minutos**. Custo inicial: **R$ 0/mês** dentro das regras 
 
 ## Passo 4 — Publicar as 2 Edge Functions
 
-Você pode publicar pelo **Dashboard** (Edge Functions → Deploy a new function) ou pela CLI do Supabase:
+Você pode publicar pelo **Dashboard** (**Edge Functions → Deploy a new function → Via Editor**) ou pela CLI do Supabase.
+
+> **Dashboard (recomendado no Windows):** na função `cadastro-aluno`, após publicar, abra os detalhes/configurações da função e **desligue** a verificação de JWT (*Enforce JWT Verification* / *Verify JWT with legacy secret*). Na função `mentor-alunos`, mantenha a verificação de JWT **ligada**.
+
+> **CLI do Supabase:** **não** use `npm i -g supabase` (a instalação global via npm não é suportada). Use `npx supabase ...` (ou `scoop install supabase` no Windows):
 
 ```bash
-npm i -g supabase
-supabase login
-supabase link --project-ref SEU_PROJECT_REF
+npx supabase login
+npx supabase link --project-ref SEU_PROJECT_REF
 
 # Função pública de cadastro (1º acesso, sem depender de SMTP)
-supabase functions deploy cadastro-aluno --no-verify-jwt
+npx supabase functions deploy cadastro-aluno --no-verify-jwt
 
 # Função administrativa do mentor (exige JWT + role = 'mentor')
-supabase functions deploy mentor-alunos
+npx supabase functions deploy mentor-alunos
 ```
 
 > As variáveis `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` já são injetadas automaticamente pelo Supabase nas Edge Functions. **Nunca** coloque `service_role` em arquivos do front-end ou no GitHub!
@@ -78,6 +81,8 @@ window.PROMOVER_CLOUD_CONFIG = {
 };
 ```
 
+> **Cache do PWA (`?v=` obrigatório!):** o `sw.js` serve arquivos com `?v=` em modo *cache-first*. Depois de preencher `js/config-cloud.js`, troque a versão `?v=` (ex.: `20261229cloud1` → `20261229cloud2`) em `index.html`, `professor.html` e `sw.js` (inclusive no `CACHE`), e rode `node scripts/validar.js` antes de fazer commit e push. Sem isso, navegadores que já abriram o site continuarão carregando a configuração vazia em cache.
+
 Depois faça `git commit` e `git push` na branch que será publicada.
 
 ---
@@ -93,6 +98,7 @@ Depois faça `git commit` e `git push` na branch que será publicada.
    - **Build command:** *(deixe em branco)*
    - **Build output directory:** `/` *(ou `.`)*
 5. Clique em **Save and Deploy**.
+   - **Teste antes do merge:** teste primeiro pelo link de **prévia (preview)** da branch `feat/supabase-login` gerado pela Cloudflare Pages e só faça merge na `main` quando confirmar que tudo está funcionando na nuvem.
 6. *(Opcional)* Em **Custom domains**, conecte `app.suamentoria.com.br` com HTTPS automático.
 
 ---
