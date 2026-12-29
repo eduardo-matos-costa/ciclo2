@@ -5,7 +5,12 @@
   var A = window.APP = { views: {} };
 
   A.S = E.load();
-  A.salvar = function () { E.save(A.S); };
+  A.salvar = function (opts) {
+    E.save(A.S);
+    if (window.CLOUD && window.CLOUD.ativo && typeof window.CLOUD.agendarSync === 'function') {
+      window.CLOUD.agendarSync(A.S, opts);
+    }
+  };
   A.app = function () { return document.getElementById('app'); };
   A.esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   A.go = function (h) { if (location.hash === '#' + h) A.router(); else location.hash = h; };
@@ -176,10 +181,17 @@
     var lembOn = !!(A.S && A.S.rotina && A.S.rotina.ativo && A.lembretes && A.lembretes.statusPermissao() === 'granted');
     nav += '<button type="button" class="tema-btn" id="btnTutorial" aria-label="Como usar o site" title="Como usar o site (guia rápido de 30s)">?</button>';
     nav += '<button type="button" class="tema-btn lemb-btn' + (lembOn ? ' on' : '') + '" id="btnLembretes" aria-label="Horários e notificações" title="' + (lembOn ? 'Lembretes ativos · Clique para editar horários' : 'Horários de estudo, redação e notificações') + '">🔔</button>';
+    if (window.CLOUD && window.CLOUD.ativo) {
+      var stC = window.CLOUD.statusSync ? window.CLOUD.statusSync() : 'idle';
+      var icC = window.CLOUD.iconeSync ? window.CLOUD.iconeSync() : '☁️';
+      var txC = window.CLOUD.textoSync ? window.CLOUD.textoSync() : 'Conta e nuvem';
+      nav += '<button type="button" class="tema-btn' + (stC === 'offline' || stC === 'error' || stC === 'conflict' ? ' sync-warn' : '') + (stC === 'syncing' || stC === 'pending' ? ' sync-busy' : '') + '" id="btnConta" aria-label="' + A.esc(txC) + '" title="' + A.esc(txC) + ' · Clique para ver sua conta">' + icC + '</button>';
+    }
     nav += '<button type="button" class="tema-btn" id="btnTema" aria-label="Escolher tema. Atual: ' + A.esc(temaAtual.nome) + '" title="Temas · atual: ' + A.esc(temaAtual.nome) + ' (clique para escolher)">🎨</button>';
-    A.app().innerHTML = '<header class="topo"><div class="wrap"><a class="marca" href="#/"><small>Mentoria Educacional</small><b><em>Promover</em> ENEM</b></a><nav class="nav">' + nav + '</nav></div></header><main class="wrap">' + html + '<p class="rodape">Mentoria Educacional Promover · ENEM ' + M.enem.ano + ' · Seu progresso fica salvo só neste aparelho.</p></main>';
+    A.app().innerHTML = '<header class="topo"><div class="wrap"><a class="marca" href="#/"><small>Mentoria Educacional</small><b><em>Promover</em> ENEM</b></a><nav class="nav">' + nav + '</nav></div></header><main class="wrap">' + html + '<p class="rodape">Mentoria Educacional Promover · ENEM ' + M.enem.ano + ' · ' + (window.CLOUD && window.CLOUD.ativo && !(window.CLOUD.modoVisitante && window.CLOUD.modoVisitante()) ? 'Sincronizado na nuvem e disponível offline.' : 'Seu progresso fica salvo só neste aparelho.') + '</p></main>';
     var btTut = document.getElementById('btnTutorial'); if (btTut) btTut.onclick = function () { if (A.tutorial && A.tutorial.iniciarTour) A.tutorial.iniciarTour(); };
     var btL = document.getElementById('btnLembretes'); if (btL) btL.onclick = function () { if (A.lembretes) A.lembretes.abrirModal(); };
+    var btC = document.getElementById('btnConta'); if (btC) btC.onclick = function () { if (window.CLOUD && window.CLOUD.abrirConta) window.CLOUD.abrirConta(); };
     var bt = document.getElementById('btnTema'); if (bt) bt.onclick = A.abrirTemas;
     A.topo();
     A.syncTopoAltura();

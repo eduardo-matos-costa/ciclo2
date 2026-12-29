@@ -97,12 +97,15 @@
     var temaAtual = (window.TEMAS && typeof window.TEMAS.atual === 'function') ? window.TEMAS.atual() : { nome: 'Papel Clássico' };
     var resLemb = (A.lembretes && A.S) ? A.lembretes.resumoCurto(A.S) : null;
     var descLemb = resLemb ? (resLemb.ativo ? 'Estudo: ' + resLemb.estudoTxt + ' · Redação: ' + resLemb.redacaoTxt : 'Defina horários e ative notificações') : 'Defina horários e lembretes';
+    var cloudAtivo = !!(window.CLOUD && window.CLOUD.ativo);
+    var cloudDesc = cloudAtivo ? (window.CLOUD.textoSync ? window.CLOUD.textoSync() : 'Sincronização em nuvem') : '';
     var box = A.modal('<div class="olho">Mais opções</div><h2>Outras seções</h2>' +
       opLink('#/simulados', '📊', 'Simulados', 'Registrar notas TRI e treinar retenção') +
       opLink('#/redacao', '📝', 'Redação', 'Temas oficiais, metas, C1 a C5 e checklist') +
       opLink('#/dominio', '🎯', 'Mapa de domínio', 'Marque dificuldade, médio ou domino por assunto') +
       opLink('#/enviar', '💬', 'Enviar ao professor', 'Progresso, plano e backup do seu progresso') +
       '<div class="m2-grupo">Ajustes</div>' +
+      (cloudAtivo ? op('conta', window.CLOUD.iconeSync ? window.CLOUD.iconeSync() : '☁️', 'Minha conta e nuvem', A.esc(cloudDesc)) : '') +
       op('lembretes', '🔔', 'Horários e notificações', descLemb) +
       op('tutorial', '❓', 'Como usar o site', 'Tour rápido de 30s pelo painel e ciclo') +
       op('tema', '🎨', 'Temas e aparência', 'Atual: ' + A.esc(temaAtual.nome) + ' · 7 predefinições + All Black') +
@@ -115,6 +118,7 @@
       var b = e.target.closest('[data-x]'); if (!b) return;
       var x = b.getAttribute('data-x');
       if (x === 'fechar') return A.fecharModal();
+      if (x === 'conta') { return window.CLOUD && window.CLOUD.abrirConta && window.CLOUD.abrirConta(); }
       if (x === 'lembretes') { A.fecharModal(); return A.lembretes && A.lembretes.abrirModal(); }
       if (x === 'tutorial') { A.fecharModal(); return A.tutorial && A.tutorial.iniciarTour(); }
       if (x === 'tema') { return A.abrirTemas ? A.abrirTemas() : A.alternarTema(); }

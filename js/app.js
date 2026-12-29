@@ -579,7 +579,7 @@
         s.redacao.historico.push(reg);
         marcarTemaFeitoAuto(s, reg.tema);
         E.marcarFeito(s, 'red-livre'); E.registrarEstudo(s); E.garantirVolta(s);
-        A.salvar();
+        A.salvar({ imediato: true });
         A.toast('✓ Nota de redação salva (' + reg.total + ' pts)');
         A.views.redacao();
       });
@@ -828,7 +828,9 @@
     if (A.tutorial && A.tutorial.fecharTour) A.tutorial.fecharTour(false);
     if (A.limparTecladoQuestao) A.limparTecladoQuestao();
     A.app().onclick = null;
-    var h = location.hash.replace(/^#\/?/, ''), partes = h.split('/'), v = partes[0], arg = partes[1];
+    var h = location.hash.replace(/^#\/?/, '');
+    if (/^(access_token|refresh_token|error|error_description)=/i.test(h)) h = '';
+    var partes = h.split('/'), v = partes[0], arg = partes[1];
     if (v !== 'missao' && v !== 'perfil' && v !== 'teste') {
       A.origemMissao = ORIGENS[v] || ORIGENS[''];
     }
@@ -874,7 +876,14 @@
     var msgSaida = A.guardaSaida ? A.guardaSaida() : null;
     if (msgSaida) { e.preventDefault(); e.returnValue = msgSaida; return msgSaida; }
   });
-  A.router();
-  if (A.lembretes && A.lembretes.iniciar) A.lembretes.iniciar();
+  if (window.CLOUD && window.CLOUD.ativo && typeof window.CLOUD.iniciarApp === 'function') {
+    window.CLOUD.iniciarApp(function () {
+      A.router();
+      if (A.lembretes && A.lembretes.iniciar) A.lembretes.iniciar();
+    });
+  } else {
+    A.router();
+    if (A.lembretes && A.lembretes.iniciar) A.lembretes.iniciar();
+  }
   window.APP_OK = true;
 })();

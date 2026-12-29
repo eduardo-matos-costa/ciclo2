@@ -199,7 +199,7 @@
       s.simulados.push(reg);
       E.registrarEstudo(s);
       E.recalcularVolta(s);
-      A.salvar();
+      A.salvar({ imediato: true });
       A.toast('✓ Simulado salvo! Prioridades do ciclo atualizadas.');
       A.views.simulados();
     });

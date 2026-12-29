@@ -211,7 +211,7 @@
       var min = Math.max(1, Math.round((Date.now() - inicio) / 60000));
       var domUp = E.concluirMissao(A.S, mis.id, ac, tot, min);
       if (viaFora) { var rf = A.S.missoes[mis.id]; rf.externo = true; if (viaFora.fonte) rf.fonte = viaFora.fonte.slice(0, 40); viaFora = null; }
-      A.salvar();
+      A.salvar({ imediato: true });
       var r = A.S.missoes[mis.id], prox = E.proximo(A.S);
       var msg = pct === 100 ? 'Gabaritou! Esse assunto está dominado.' : pct >= 75 ? 'Muito bem. O erro foi para o caderno e volta daqui a 3 dias.' : pct >= 50 ? 'Bom começo. Releia as pegadinhas: as questões erradas voltam em 3 dias.' : 'Este assunto pede mais uma rodada. As erradas voltam em 3 dias, e você pode marcar "Reestudar" na Biblioteca.';
       var domUpHtml = domUp ? '<p style="margin:8px 0"><span class="tag ok">↑ Domínio atualizado: ' + E.DOMINIO[domUp.domAnterior] + ' → ' + E.DOMINIO[domUp.domNovo] + '</span></p>' : '';

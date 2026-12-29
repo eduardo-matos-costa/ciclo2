@@ -1,5 +1,5 @@
-/* Service Worker leve (network-first com fallback em cache) para uso offline e instalação PWA */
-var CACHE = 'promover-enem-20261229temas1';
+/* Service Worker leve: cache-first para assets versionados (?v=) e imagens; network-first para HTML/raiz */
+var CACHE = 'promover-enem-20261229cloud2';
 var CORE = [
   './',
   './index.html',
@@ -9,24 +9,27 @@ var CORE = [
   './img/icon-192.png',
   './img/icon-512.png',
   './img/apple-touch-icon.png',
-  './css/style.css?v=20261229temas1',
-  './css/mobile.css?v=20261229temas1',
-  './js/mapa.js?v=20261229temas1',
-  './js/motor.js?v=20261229temas1',
-  './js/vendor/chart.umd.min.js?v=20261229temas1',
-  './js/temas.js?v=20261229temas1',
-  './js/ui.js?v=20261229temas1',
-  './js/temas-redacao.js?v=20261229temas1',
-  './js/lembretes.js?v=20261229temas1',
-  './js/tutorial.js?v=20261229temas1',
-  './js/onboarding.js?v=20261229temas1',
-  './js/painel.js?v=20261229temas1',
-  './js/missao.js?v=20261229temas1',
-  './js/simulados.js?v=20261229temas1',
-  './js/dominio.js?v=20261229temas1',
-  './js/mobile.js?v=20261229temas1',
-  './js/app.js?v=20261229temas1',
-  './js/professor.js?v=20261229temas1'
+  './css/style.css?v=20261229cloud2',
+  './css/mobile.css?v=20261229cloud2',
+  './js/mapa.js?v=20261229cloud2',
+  './js/motor.js?v=20261229cloud2',
+  './js/vendor/chart.umd.min.js?v=20261229cloud2',
+  './js/temas.js?v=20261229cloud2',
+  './js/config-cloud.js?v=20261229cloud2',
+  './js/supabase-lite.js?v=20261229cloud2',
+  './js/cloud.js?v=20261229cloud2',
+  './js/ui.js?v=20261229cloud2',
+  './js/temas-redacao.js?v=20261229cloud2',
+  './js/lembretes.js?v=20261229cloud2',
+  './js/tutorial.js?v=20261229cloud2',
+  './js/onboarding.js?v=20261229cloud2',
+  './js/painel.js?v=20261229cloud2',
+  './js/missao.js?v=20261229cloud2',
+  './js/simulados.js?v=20261229cloud2',
+  './js/dominio.js?v=20261229cloud2',
+  './js/mobile.js?v=20261229cloud2',
+  './js/app.js?v=20261229cloud2',
+  './js/professor.js?v=20261229cloud2'
 ];
 
 self.addEventListener('install', function (ev) {
@@ -47,6 +50,25 @@ self.addEventListener('fetch', function (ev) {
   if (ev.request.method !== 'GET') return;
   var url = new URL(ev.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf('/api/') === 0) return;
+
+  var isImmutable = url.search.indexOf('v=') >= 0 || url.pathname.indexOf('/img/') >= 0;
+  if (isImmutable) {
+    ev.respondWith(
+      caches.match(ev.request).then(function (hit) {
+        if (hit) return hit;
+        return fetch(ev.request).then(function (res) {
+          if (res && res.status === 200) {
+            var copy = res.clone();
+            caches.open(CACHE).then(function (cache) { cache.put(ev.request, copy); });
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
   ev.respondWith(
     fetch(ev.request).then(function (res) {
       if (res && res.status === 200) {
