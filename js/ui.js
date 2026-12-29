@@ -11,31 +11,40 @@
   A.go = function (h) { if (location.hash === '#' + h) A.router(); else location.hash = h; };
   A.topo = function () { window.scrollTo(0, 0); };
 
-  /* tema claro / escuro */
+  /* sistema de temas (delegado para js/temas.js) */
   A.chartCores = function () {
-    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (window.TEMAS && typeof window.TEMAS.chartCores === 'function') return window.TEMAS.chartCores();
+    var dark = document.documentElement.getAttribute('data-mode') === 'dark' || document.documentElement.getAttribute('data-theme') === 'dark';
     return {
       dark: dark,
       texto: dark ? '#E2E8F0' : '#4A5672',
-      grade: dark ? 'rgba(241,245,249,0.12)' : 'rgba(29,42,68,0.1)',
+      grade: dark ? 'rgba(241,245,249,0.14)' : 'rgba(29,42,68,0.10)',
       linhaPri: dark ? '#FFD23F' : '#1D2A44',
+      areaFill: dark ? 'rgba(255,210,63,0.24)' : 'rgba(255,210,63,0.35)',
       pontoBorda: dark ? '#0F172A' : '#1D2A44',
       pontoFundo: dark ? '#1E293B' : '#FFFFFF',
-      bordaBarra: dark ? '#E2E8F0' : '#1D2A44'
+      pontoFill: '#FFD23F',
+      bordaBarra: dark ? '#E2E8F0' : '#1D2A44',
+      linhaRed: '#8E5BB5',
+      linhaRedFill: 'rgba(142,91,181,0.18)'
     };
   };
   A.aplicarTema = function (t) {
+    if (window.TEMAS && typeof window.TEMAS.aplicar === 'function') return window.TEMAS.aplicar(t);
     var dark = t === 'dark';
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-mode', dark ? 'dark' : 'light');
     try { localStorage.setItem('promover_tema', dark ? 'dark' : 'light'); } catch (e) {}
-    var b = document.getElementById('btnTema');
-    if (b) { b.textContent = dark ? '☀️' : '🌙'; b.title = dark ? 'Mudar para tema claro' : 'Mudar para tema escuro'; }
-    try { window.dispatchEvent(new CustomEvent('promover:tema', { detail: { dark: dark } })); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('promover:tema', { detail: { id: dark ? 'dark' : 'light', dark: dark } })); } catch (e) {}
+  };
+  A.abrirTemas = function () {
+    if (window.TEMAS && typeof window.TEMAS.abrirSeletor === 'function') return window.TEMAS.abrirSeletor();
+    return A.alternarTema();
   };
   A.alternarTema = function () {
-    A.aplicarTema(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    var modo = document.documentElement.getAttribute('data-mode') || (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    A.aplicarTema(modo === 'dark' ? 'light' : 'dark');
   };
-  try { A.aplicarTema(localStorage.getItem('promover_tema') || 'light'); } catch (e) {}
 
   /* altura real do cabeçalho e indicadores de rolagem horizontal */
   A.syncTopoAltura = function () {
@@ -147,14 +156,14 @@
     }
   };
 
-  /* ilustrações por área (SVG próprio) */
+  /* ilustrações por área (SVG próprio: cores das áreas fixas; traço/destaque adaptam ao tema) */
   A.ICON = {
-    mat: '<svg viewBox="0 0 120 120" class="flutua"><circle cx="60" cy="60" r="46" fill="#fff" stroke="#1D2A44" stroke-width="4"/><path d="M60 60 L60 14 A46 46 0 0 1 103 44 Z" fill="#3D5A98" stroke="#1D2A44" stroke-width="4"/><path d="M60 60 L103 44 A46 46 0 0 1 86 98 Z" fill="#FFD23F" stroke="#1D2A44" stroke-width="4"/><text x="40" y="78" font-size="22" font-weight="800" fill="#1D2A44" font-family="sans-serif">x²</text></svg>',
-    nat: '<svg viewBox="0 0 120 120" class="flutua"><ellipse cx="60" cy="60" rx="48" ry="18" fill="none" stroke="#2A9D8F" stroke-width="4"/><ellipse cx="60" cy="60" rx="48" ry="18" fill="none" stroke="#1D2A44" stroke-width="4" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="18" fill="none" stroke="#2A9D8F" stroke-width="4" transform="rotate(120 60 60)"/><circle cx="60" cy="60" r="11" fill="#FFD23F" stroke="#1D2A44" stroke-width="4"/></svg>',
-    hum: '<svg viewBox="0 0 120 120" class="flutua"><circle cx="60" cy="60" r="44" fill="#fff" stroke="#1D2A44" stroke-width="4"/><path d="M30 46c10-6 18 4 28-2s14-12 26-4M24 70c12 4 20-6 32 0s20 8 38-2" fill="none" stroke="#E8A33D" stroke-width="6" stroke-linecap="round"/><path d="M60 16v88M16 60h88" stroke="#1D2A44" stroke-width="2" opacity=".35"/></svg>',
-    ling: '<svg viewBox="0 0 120 120" class="flutua"><path d="M18 30h44v62H18z" fill="#fff" stroke="#1D2A44" stroke-width="4"/><path d="M62 30h40v62H62z" fill="#FBF7EF" stroke="#1D2A44" stroke-width="4"/><path d="M28 46h24M28 58h24M28 70h18M72 46h20M72 58h20" stroke="#E4572E" stroke-width="4" stroke-linecap="round"/><path d="M78 6h34v22H90l-8 8v-8h-4z" fill="#FFD23F" stroke="#1D2A44" stroke-width="3"/></svg>',
-    red: '<svg viewBox="0 0 120 120" class="flutua"><rect x="22" y="14" width="64" height="88" rx="6" fill="#fff" stroke="#1D2A44" stroke-width="4"/><path d="M34 34h40M34 48h40M34 62h28M34 76h34" stroke="#8E5BB5" stroke-width="4" stroke-linecap="round"/><path d="M98 30l8 8-36 36-12 4 4-12z" fill="#FFD23F" stroke="#1D2A44" stroke-width="4" stroke-linejoin="round"/></svg>',
-    inicio: '<svg viewBox="0 0 160 160" class="ilus flutua"><circle cx="80" cy="80" r="62" fill="#FFD23F" stroke="#1D2A44" stroke-width="4"/><circle cx="80" cy="80" r="40" fill="#fff" stroke="#1D2A44" stroke-width="4"/><circle cx="80" cy="80" r="18" fill="#E4572E" stroke="#1D2A44" stroke-width="4"/><path d="M80 80l52-52" stroke="#1D2A44" stroke-width="6" stroke-linecap="round"/><path d="M126 22l14-2-2 14-10 2z" fill="#3D5A98" stroke="#1D2A44" stroke-width="3"/></svg>'
+    mat: '<svg viewBox="0 0 120 120" class="flutua"><circle cx="60" cy="60" r="46" fill="#fff" stroke="var(--svg-traco,#1D2A44)" stroke-width="4"/><path d="M60 60 L60 14 A46 46 0 0 1 103 44 Z" fill="#3D5A98" stroke="var(--svg-traco,#1D2A44)" stroke-width="4"/><path d="M60 60 L103 44 A46 46 0 0 1 86 98 Z" fill="var(--amarelo,#FFD23F)" stroke="var(--svg-traco,#1D2A44)" stroke-width="4"/><text x="40" y="78" font-size="22" font-weight="800" fill="#1D2A44" font-family="sans-serif">x²</text></svg>',
+    nat: '<svg viewBox="0 0 120 120" class="flutua"><ellipse cx="60" cy="60" rx="48" ry="18" fill="none" stroke="#2A9D8F" stroke-width="4"/><ellipse cx="60" cy="60" rx="48" ry="18" fill="none" stroke="var(--svg-traco,#1D2A44)" stroke-width="4" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="48" ry="18" fill="none" stroke="#2A9D8F" stroke-width="4" transform="rotate(120 60 60)"/><circle cx="60" cy="60" r="11" fill="var(--amarelo,#FFD23F)" stroke="var(--svg-traco,#1D2A44)" stroke-width="4"/></svg>',
+    hum: '<svg viewBox="0 0 120 120" class="flutua"><circle cx="60" cy="60" r="44" fill="#fff" stroke="var(--svg-traco,#1D2A44)" stroke-width="4"/><path d="M30 46c10-6 18 4 28-2s14-12 26-4M24 70c12 4 20-6 32 0s20 8 38-2" fill="none" stroke="#E8A33D" stroke-width="6" stroke-linecap="round"/><path d="M60 16v88M16 60h88" stroke="#1D2A44" stroke-width="2" opacity=".35"/></svg>',
+    ling: '<svg viewBox="0 0 120 120" class="flutua"><path d="M18 30h44v62H18z" fill="#fff" stroke="var(--svg-traco,#1D2A44)" stroke-width="4"/><path d="M62 30h40v62H62z" fill="#FBF7EF" stroke="var(--svg-traco,#1D2A44)" stroke-width="4"/><path d="M28 46h24M28 58h24M28 70h18M72 46h20M72 58h20" stroke="#E4572E" stroke-width="4" stroke-linecap="round"/><path d="M78 6h34v22H90l-8 8v-8h-4z" fill="var(--amarelo,#FFD23F)" stroke="var(--svg-traco,#1D2A44)" stroke-width="3"/></svg>',
+    red: '<svg viewBox="0 0 120 120" class="flutua"><rect x="22" y="14" width="64" height="88" rx="6" fill="#fff" stroke="var(--svg-traco,#1D2A44)" stroke-width="4"/><path d="M34 34h40M34 48h40M34 62h28M34 76h34" stroke="#8E5BB5" stroke-width="4" stroke-linecap="round"/><path d="M98 30l8 8-36 36-12 4 4-12z" fill="var(--amarelo,#FFD23F)" stroke="var(--svg-traco,#1D2A44)" stroke-width="4" stroke-linejoin="round"/></svg>',
+    inicio: '<svg viewBox="0 0 160 160" class="ilus flutua"><circle cx="80" cy="80" r="62" fill="var(--amarelo,#FFD23F)" stroke="var(--svg-traco,#1D2A44)" stroke-width="4"/><circle cx="80" cy="80" r="40" fill="#fff" stroke="#1D2A44" stroke-width="4"/><circle cx="80" cy="80" r="18" fill="#E4572E" stroke="#1D2A44" stroke-width="4"/><path d="M80 80l52-52" stroke="#1D2A44" stroke-width="6" stroke-linecap="round"/><path d="M126 22l14-2-2 14-10 2z" fill="#3D5A98" stroke="var(--svg-traco,#1D2A44)" stroke-width="3"/></svg>'
   };
   A.iconeArea = function (area) { return A.ICON[area] || A.ICON.inicio; };
 
@@ -163,15 +172,15 @@
     var it = [['', 'Início', '🏠'], ['ciclo', 'Meu ciclo', '🔄'], ['biblioteca', 'Biblioteca', '📚'], ['simulados', 'Simulados', '📊'], ['erros', 'Erros', '📒'], ['redacao', 'Redação', '📝']];
     var nav = it.map(function (x) { return '<a href="#/' + x[0] + '" class="' + (ativo === x[0] ? 'on' : '') + '"><span class="nav-ico" aria-hidden="true">' + x[2] + '</span> <span class="txt">' + x[1] + '</span></a>'; }).join('');
     nav += '<a href="#/enviar" class="zap"><span class="nav-ico" aria-hidden="true">💬</span> <span class="txt">Enviar</span></a>';
-    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var temaAtual = (window.TEMAS && typeof window.TEMAS.atual === 'function') ? window.TEMAS.atual() : { nome: 'Papel Clássico' };
     var lembOn = !!(A.S && A.S.rotina && A.S.rotina.ativo && A.lembretes && A.lembretes.statusPermissao() === 'granted');
     nav += '<button type="button" class="tema-btn" id="btnTutorial" aria-label="Como usar o site" title="Como usar o site (guia rápido de 30s)">?</button>';
     nav += '<button type="button" class="tema-btn lemb-btn' + (lembOn ? ' on' : '') + '" id="btnLembretes" aria-label="Horários e notificações" title="' + (lembOn ? 'Lembretes ativos · Clique para editar horários' : 'Horários de estudo, redação e notificações') + '">🔔</button>';
-    nav += '<button type="button" class="tema-btn" id="btnTema" aria-label="Alternar tema" title="' + (dark ? 'Mudar para tema claro' : 'Mudar para tema escuro') + '">' + (dark ? '☀️' : '🌙') + '</button>';
+    nav += '<button type="button" class="tema-btn" id="btnTema" aria-label="Escolher tema. Atual: ' + A.esc(temaAtual.nome) + '" title="Temas · atual: ' + A.esc(temaAtual.nome) + ' (clique para escolher)">🎨</button>';
     A.app().innerHTML = '<header class="topo"><div class="wrap"><a class="marca" href="#/"><small>Mentoria Educacional</small><b><em>Promover</em> ENEM</b></a><nav class="nav">' + nav + '</nav></div></header><main class="wrap">' + html + '<p class="rodape">Mentoria Educacional Promover · ENEM ' + M.enem.ano + ' · Seu progresso fica salvo só neste aparelho.</p></main>';
     var btTut = document.getElementById('btnTutorial'); if (btTut) btTut.onclick = function () { if (A.tutorial && A.tutorial.iniciarTour) A.tutorial.iniciarTour(); };
     var btL = document.getElementById('btnLembretes'); if (btL) btL.onclick = function () { if (A.lembretes) A.lembretes.abrirModal(); };
-    var bt = document.getElementById('btnTema'); if (bt) bt.onclick = A.alternarTema;
+    var bt = document.getElementById('btnTema'); if (bt) bt.onclick = A.abrirTemas;
     A.topo();
     A.syncTopoAltura();
     A.marcarScrollHint(A.app());

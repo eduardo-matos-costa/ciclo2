@@ -8,12 +8,14 @@
   var profGrafState = null;
 
   function chartCores() {
-    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (window.TEMAS && typeof window.TEMAS.chartCores === 'function') return window.TEMAS.chartCores();
+    var dark = document.documentElement.getAttribute('data-mode') === 'dark' || document.documentElement.getAttribute('data-theme') === 'dark';
     return {
       dark: dark,
       texto: dark ? '#E2E8F0' : '#4A5672',
       grade: dark ? 'rgba(241,245,249,0.12)' : 'rgba(29,42,68,0.1)',
       linhaSim: dark ? '#60A5FA' : '#3D5A98',
+      linhaSimFill: dark ? 'rgba(96,165,250,0.22)' : 'rgba(61,90,152,0.18)',
       bordaBarra: dark ? '#E2E8F0' : '#1D2A44'
     };
   }
@@ -38,7 +40,7 @@
           data: {
             labels: labels,
             datasets: [
-              { label: 'Média', data: s.simulados.map(function (x) { return x.media; }), borderColor: c.linhaSim, backgroundColor: c.dark ? 'rgba(96,165,250,0.22)' : 'rgba(61,90,152,0.18)', fill: true, borderWidth: 3, tension: 0.2, pointRadius: 5 },
+              { label: 'Média', data: s.simulados.map(function (x) { return x.media; }), borderColor: c.linhaSim, backgroundColor: c.linhaSimFill || (c.dark ? 'rgba(96,165,250,0.22)' : 'rgba(61,90,152,0.18)'), fill: true, borderWidth: 3, tension: 0.2, pointRadius: 5 },
               { label: 'Meta (' + meta + ')', data: labels.map(function () { return meta; }), borderColor: '#2BA36B', borderDash: [6, 6], borderWidth: 2, pointRadius: 0 }
             ]
           },
@@ -117,18 +119,20 @@
     }
   }
 
-  /* tema claro / escuro compartilhado */
-  function aplicarTema(t) {
-    var dark = t === 'dark';
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    try { localStorage.setItem('promover_tema', dark ? 'dark' : 'light'); } catch (e) {}
-    var b = document.getElementById('btnTemaProf');
-    if (b) { b.textContent = dark ? '☀️' : '🌙'; b.title = dark ? 'Mudar para tema claro' : 'Mudar para tema escuro'; }
+  /* sistema de temas compartilhado (js/temas.js) */
+  function redesenharGraficosTema() {
     if (profGrafState && (document.getElementById('profGrafSim') || document.getElementById('profGrafRed'))) renderGraficosProf();
   }
-  try { aplicarTema(localStorage.getItem('promover_tema') || 'light'); } catch (e) {}
+  window.addEventListener('promover:tema', redesenharGraficosTema);
+  if (window.TEMAS && typeof window.TEMAS.aplicar === 'function') {
+    window.TEMAS.aplicar(window.TEMAS.atual().id);
+  }
   var btTema = document.getElementById('btnTemaProf');
-  if (btTema) btTema.onclick = function () { aplicarTema(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); };
+  if (btTema) {
+    btTema.onclick = function () {
+      if (window.TEMAS && typeof window.TEMAS.abrirSeletor === 'function') window.TEMAS.abrirSeletor();
+    };
+  }
 
   /* carteira local do professor */
   function loadCarteira() {
@@ -363,7 +367,7 @@
 
     root.onclick = null;
     root.innerHTML = '<div class="sec"><div style="margin-bottom:8px"><button class="linkbtn" id="voltarCart">← Carteira de alunos</button></div><div class="olho">Plano do aluno · enviado em ' + esc(quando.toLocaleDateString('pt-BR')) + ' às ' + esc(quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })) + '</div><h1>' + esc(s.perfil.nome) + '</h1>' +
-      (r.ok ? '<span class="tag ok">✓ código verificado</span>' : '<span class="tag" style="background:#FBE1E1">⚠ código alterado: os dados podem ter sido editados</span>') +
+      (r.ok ? '<span class="tag ok">✓ código verificado</span>' : '<span class="tag dom-dif">⚠ código alterado: os dados podem ter sido editados</span>') +
       ' <span class="tag inc">🎯 Meta ' + esc(E.metaNota(s)) + '+</span></div>' +
       '<div class="kpis"><div class="card kpi"><b>' + esc(st.feitas) + ' / ' + esc(st.total) + '</b><span>assuntos concluídos' + (st.externas ? ' · ' + esc(st.externas) + ' por fora' : '') + '</span></div><div class="card kpi"><b>' + esc(er) + '</b><span>erros no caderno (' + esc(ed) + ' vencidos)</span></div><div class="card kpi"><b>' + esc(E.br(est.fim)) + '</b><span>fim estimado · ' + esc(est.semanas) + ' semanas</span></div></div>' +
       alertasHtml + secGraf +

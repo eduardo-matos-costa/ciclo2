@@ -94,7 +94,7 @@
 
   function abrirMais() {
     var amb = A.ambiente ? A.ambiente() : {};
-    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var temaAtual = (window.TEMAS && typeof window.TEMAS.atual === 'function') ? window.TEMAS.atual() : { nome: 'Papel Clássico' };
     var resLemb = (A.lembretes && A.S) ? A.lembretes.resumoCurto(A.S) : null;
     var descLemb = resLemb ? (resLemb.ativo ? 'Estudo: ' + resLemb.estudoTxt + ' · Redação: ' + resLemb.redacaoTxt : 'Defina horários e ative notificações') : 'Defina horários e lembretes';
     var box = A.modal('<div class="olho">Mais opções</div><h2>Outras seções</h2>' +
@@ -105,7 +105,7 @@
       '<div class="m2-grupo">Ajustes</div>' +
       op('lembretes', '🔔', 'Horários e notificações', descLemb) +
       op('tutorial', '❓', 'Como usar o site', 'Tour rápido de 30s pelo painel e ciclo') +
-      op('tema', dark ? '☀️' : '🌙', dark ? 'Tema claro' : 'Tema escuro', 'Muda as cores do site neste aparelho') +
+      op('tema', '🎨', 'Temas e aparência', 'Atual: ' + A.esc(temaAtual.nome) + ' · 7 predefinições + All Black') +
       (amb.standalone ? '' : op('instalar', '📲', 'Instalar no celular', 'Abre como aplicativo e protege seu progresso')) +
       opLink('#/perfil', '⚙️', 'Refazer questionário', 'Muda dias, blocos por dia e meta') +
       '<div class="acoes"><button type="button" class="btn sec2 full" data-x="fechar">Fechar</button></div>');
@@ -117,7 +117,7 @@
       if (x === 'fechar') return A.fecharModal();
       if (x === 'lembretes') { A.fecharModal(); return A.lembretes && A.lembretes.abrirModal(); }
       if (x === 'tutorial') { A.fecharModal(); return A.tutorial && A.tutorial.iniciarTour(); }
-      if (x === 'tema') { A.alternarTema(); return A.fecharModal(); }
+      if (x === 'tema') { return A.abrirTemas ? A.abrirTemas() : A.alternarTema(); }
       if (x === 'instalar') { A.fecharModal(); return A.guiaInstalar(); }
     });
   }

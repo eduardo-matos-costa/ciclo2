@@ -714,14 +714,14 @@
             {
               label: 'Nota da redação',
               data: hist.map(function (x) { return x.total; }),
-              borderColor: '#8E5BB5',
-              backgroundColor: 'rgba(142,91,181,0.18)',
+              borderColor: c.linhaRed || '#8E5BB5',
+              backgroundColor: c.linhaRedFill || 'rgba(142,91,181,0.18)',
               fill: true,
               borderWidth: 3,
               tension: 0.2,
               pointRadius: 5,
               pointBackgroundColor: c.pontoFundo,
-              pointBorderColor: '#8E5BB5',
+              pointBorderColor: c.linhaRed || '#8E5BB5',
               pointBorderWidth: 2
             },
             {

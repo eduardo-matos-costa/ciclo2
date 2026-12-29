@@ -504,7 +504,7 @@
     return { blocos: total, semanas: semanas, fim: E.somarDias(E.hoje(), semanas * 7) };
   };
   E.rotulo = function (item) {
-    if (item === 'rev') return { titulo: 'Revisão do caderno de erros', materia: 'Revisão', cor: '#1D2A44', area: null };
+    if (item === 'rev') return { titulo: 'Revisão do caderno de erros', materia: 'Revisão', cor: 'var(--cor-rev)', area: null };
     if (item === 'red-livre') return { titulo: 'Redação completa', materia: 'Redação', cor: E.area('red').cor, area: 'red' };
     var x = E.assunto(item); if (!x) return { titulo: item, materia: '', cor: '#999' };
     return {
@@ -594,14 +594,14 @@
     return null;
   };
   E.rotuloDiag = function (q) {
-    if (!q) return { materia: 'Diagnóstico', titulo: 'Questão diagnóstica', cor: '#1D2A44', assunto: null };
+    if (!q) return { materia: 'Diagnóstico', titulo: 'Questão diagnóstica', cor: 'var(--cor-rev)', assunto: null };
     if (q.assunto && E.assunto(q.assunto)) {
       var r = E.rotulo(q.assunto);
       return { materia: r.materia, titulo: r.titulo, cor: r.cor, assunto: q.assunto };
     }
     var m = E.materia(q.materia);
     var ar = m ? E.area(m.area) : null;
-    return { materia: m ? m.nome : 'Diagnóstico', titulo: 'Teste diagnóstico', cor: ar ? ar.cor : '#1D2A44', assunto: null };
+    return { materia: m ? m.nome : 'Diagnóstico', titulo: 'Teste diagnóstico', cor: ar ? ar.cor : 'var(--cor-rev)', assunto: null };
   };
   E.marcarDiagVisto = function (s, qid) {
     if (!s || !qid) return;
