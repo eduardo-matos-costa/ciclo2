@@ -824,6 +824,7 @@
     A.modoFoco = false;
     ultimaHash = location.hash || '#/';
     A.fecharModal();
+    if (A.tutorial && A.tutorial.fecharTour) A.tutorial.fecharTour(false);
     if (A.limparTecladoQuestao) A.limparTecladoQuestao();
     A.app().onclick = null;
     var h = location.hash.replace(/^#\/?/, ''), partes = h.split('/'), v = partes[0], arg = partes[1];
@@ -831,18 +832,21 @@
       A.origemMissao = ORIGENS[v] || ORIGENS[''];
     }
     if (!A.S || !A.S.perfil) return A.views.onboarding(false);
+    var res;
     switch (v) {
-      case 'perfil': return A.views.onboarding(true);
-      case 'teste': return A.views.teste();
-      case 'ciclo': return A.views.ciclo();
-      case 'biblioteca': return A.views.biblioteca();
-      case 'simulados': return A.views.simulados();
-      case 'missao': return A.views.missao(arg);
-      case 'erros': return A.views.erros();
-      case 'redacao': return A.views.redacao();
-      case 'enviar': return A.views.enviar(arg);
-      default: return A.views.painel();
+      case 'perfil': res = A.views.onboarding(true); break;
+      case 'teste': res = A.views.teste(); break;
+      case 'ciclo': res = A.views.ciclo(); break;
+      case 'biblioteca': res = A.views.biblioteca(); break;
+      case 'simulados': res = A.views.simulados(); break;
+      case 'missao': res = A.views.missao(arg); break;
+      case 'erros': res = A.views.erros(); break;
+      case 'redacao': res = A.views.redacao(); break;
+      case 'enviar': res = A.views.enviar(arg); break;
+      default: res = A.views.painel(); break;
     }
+    if (A.tutorial && A.tutorial.aposRota) A.tutorial.aposRota();
+    return res;
   };
   window.addEventListener('hashchange', function () {
     var novaHash = location.hash || '#/';

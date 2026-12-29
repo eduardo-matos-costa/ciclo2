@@ -119,7 +119,7 @@ if (!coreMatch) {
     const clean = e.split('?')[0].replace(/^\.\//, '');
     if (clean && !fs.existsSync(path.join(root, clean))) fail('sw.js CORE ausente em disco: ' + clean);
   });
-  ['css/mobile.css', 'js/mobile.js', 'js/vendor/chart.umd.min.js', 'js/temas-redacao.js', 'js/lembretes.js'].forEach(req => {
+  ['css/mobile.css', 'js/mobile.js', 'js/vendor/chart.umd.min.js', 'js/temas-redacao.js', 'js/lembretes.js', 'js/tutorial.js'].forEach(req => {
     if (!entries.some(e => e.includes(req))) fail('sw.js CORE sem ' + req);
   });
 }

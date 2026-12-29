@@ -103,6 +103,7 @@
       opLink('#/enviar', '💬', 'Enviar ao professor', 'Progresso, plano e backup do seu progresso') +
       '<div class="m2-grupo">Ajustes</div>' +
       op('lembretes', '🔔', 'Horários e notificações', descLemb) +
+      op('tutorial', '❓', 'Como usar o site', 'Tour rápido de 30s pelo painel e ciclo') +
       op('tema', dark ? '☀️' : '🌙', dark ? 'Tema claro' : 'Tema escuro', 'Muda as cores do site neste aparelho') +
       (amb.standalone ? '' : op('instalar', '📲', 'Instalar no celular', 'Abre como aplicativo e protege seu progresso')) +
       opLink('#/perfil', '⚙️', 'Refazer questionário', 'Muda dias, blocos por dia e meta') +
@@ -114,6 +115,7 @@
       var x = b.getAttribute('data-x');
       if (x === 'fechar') return A.fecharModal();
       if (x === 'lembretes') { A.fecharModal(); return A.lembretes && A.lembretes.abrirModal(); }
+      if (x === 'tutorial') { A.fecharModal(); return A.tutorial && A.tutorial.iniciarTour(); }
       if (x === 'tema') { A.alternarTema(); return A.fecharModal(); }
       if (x === 'instalar') { A.fecharModal(); return A.guiaInstalar(); }
     });

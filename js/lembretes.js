@@ -449,6 +449,7 @@
           aplicarFormNoEstado();
           if (res === 'granted') {
             A.S.rotina.ativo = true;
+            if (A.tutorial && A.tutorial.marcarHorario) A.tutorial.marcarHorario();
             A.salvar();
             atualizarBotaoTopo();
             A.toast('✓ Notificações ativadas!');
@@ -474,6 +475,7 @@
         Notification.requestPermission().then(function (res) {
           if (res === 'granted') {
             A.S.rotina.ativo = true;
+            if (A.tutorial && A.tutorial.marcarHorario) A.tutorial.marcarHorario();
             A.salvar();
             atualizarBotaoTopo();
             enviarNotificacao('🔔 Teste — Promover ENEM', 'Notificações ativadas com sucesso!', '#/', 'promover-teste');
@@ -490,6 +492,7 @@
 
     box.querySelector('#lmBaixarIcs').onclick = function () {
       aplicarFormNoEstado();
+      if (A.tutorial && A.tutorial.marcarHorario) A.tutorial.marcarHorario();
       A.salvar();
       baixarICS(A.S);
     };
@@ -498,6 +501,7 @@
 
     box.querySelector('#lmSalvar').onclick = function () {
       aplicarFormNoEstado();
+      if (A.tutorial && A.tutorial.marcarHorario) A.tutorial.marcarHorario();
       A.salvar();
       atualizarBotaoTopo();
       A.fecharModal();

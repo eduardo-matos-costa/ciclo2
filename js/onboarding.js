@@ -116,7 +116,7 @@
     A.S.perfil = { nome: ob.nome.trim().replace(/\s+/g, ' '), lingua: ob.lingua, dias: +ob.dias, tempo: ob.tempo, auto: ob.auto, enem: enem, metaNota: +ob.metaNota || velho.metaNota || 780, criado: velho.criado || E.hoje() };
     if (A.S.ciclo.volta) E.recalcularVolta(A.S); else E.garantirVolta(A.S);
     A.salvar();
-    montando(function () { A.go(fazerTeste ? '/teste' : '/'); if (!fazerTeste) setTimeout(ofertaPlano, 700); });
+    montando(function () { A.go(fazerTeste ? '/teste' : '/'); });
   }
   function montando(cb) {
     A.app().innerHTML = '<div class="wrap ob"><div class="card ob-card montando">' + A.ICON.inicio + '<h2>Montando o seu ciclo…</h2><p class="mute" id="msgMont">Pesando as matérias pela sua meta de nota</p><div class="pontos">' +
@@ -164,7 +164,6 @@
       var linhas = Object.keys(res).map(function (k) { var m = E.materia(k), r = res[k]; return '<div class="area-linha"><b>' + m.nome + '</b><div class="barra" style="--c:' + E.area(m.area).cor + '"><i style="width:' + Math.round(100 * r[0] / r[1]) + '%"></i></div><span>' + r[0] + '/' + r[1] + '</span></div>'; }).join('');
       A.shell('<div class="sec"><div class="card resultado"><div class="olho">Teste concluído</div><h1>Seu ciclo foi ajustado 🎯</h1><p class="mute">As matérias em que você errou mais ganharam mais espaço no ciclo.</p></div><div class="card">' + (linhas || '<p>Nenhuma questão respondida.</p>') + '</div><div class="acoes"><a class="btn" href="#/">Ver meu ciclo →</a></div></div>', '');
       if (Object.keys(res).length) A.confete();
-      setTimeout(ofertaPlano, 900);
     }
     tela();
   };

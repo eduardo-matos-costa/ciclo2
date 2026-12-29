@@ -131,17 +131,27 @@
       '<p style="margin:6px 0"><b>Último simulado:</b> ' + (ultSim ? ultSim.media + ' pts (' + (ultSim.media >= meta ? 'meta batida! 🎯' : 'faltam ' + (meta - ultSim.media) + ' pts') + ')' : '<span class="mute">nenhum registrado</span>') + '<br>' +
       '<b>Última redação:</b> ' + (ultRed ? ultRed.total + ' / 1000 (' + E.br(ultRed.data) + ')' : '<span class="mute">nenhuma corrigida ainda</span>') + '</p>' +
       '<div class="acoes" style="margin-top:10px"><a class="btn peq" href="#/simulados">⚡ Simulados & Retenção</a><a class="btn peq sec2" href="#/redacao">📝 Redação</a></div></div></div>';
+    var proxHref = prox ? (prox === 'rev' ? '#/erros' : prox === 'red-livre' ? '#/redacao' : '#/missao/' + prox) : '#/ciclo';
+    var guiaHtml = A.tutorial ? A.tutorial.htmlPrimeirosPassos(s, proxHref, prox) : '';
     A.shell(
       '<section class="hero"><div><div class="olho">ENEM ' + M.enem.ano + (diasEnem ? ' · faltam ~' + diasEnem + ' dias' : '') + ' · Meta ' + meta + '+</div><h1>Olá, ' + A.esc(primeiro) + '! <span class="marca-texto">Volta ' + v.n + '</span> do seu ciclo.</h1>' +
       '<p class="mute" style="margin-top:-4px">O site organiza a ordem do que estudar e cuida da sua revisão. A teoria você pode aprender onde preferir (livro, aula, cursinho): é só registrar aqui o que concluiu.</p>' + cardProx + '</div>' + A.roda(s) + '</section>' +
+      guiaHtml +
       (avisosHtml ? '<div class="sec">' + avisosHtml + '</div>' : '') +
       '<div class="kpis"><div class="card kpi"><b>' + st.feitas + '<small style="font-size:1rem"> / ' + st.total + '</small></b><span>assuntos concluídos' + (st.externas ? ' · ' + st.externas + ' por fora' : '') + '</span></div>' +
       '<a class="card kpi" href="#/erros" style="text-decoration:none"><b>' + st.devidos + '</b><span>erros para revisar hoje (' + st.erros + ' no caderno)</span></a>' +
       '<div class="card kpi"><b>' + E.br(est.fim) + '</b><span>fim estimado do conteúdo · ' + est.semanas + ' semanas</span></div></div>' +
       cardRitmo +
       '<div class="grid g2 sec"><div class="card"><h3>Progresso por área</h3><p class="mute" style="font-size:.82rem;margin-top:-6px">assuntos concluídos · acertos na 1ª tentativa (só onde você fez as questões)</p>' + areas + '</div>' +
-      '<div class="card"><h3>Mantenha o professor por dentro</h3><p class="mute">Mande o seu plano quando montar ou mudar o ciclo, e o progresso quando terminar uma volta.</p><div class="acoes"><a class="btn zap" href="#/enviar/progresso">💬 Enviar progresso</a><a class="btn sec2" href="#/enviar/plano">Enviar plano</a>' + (!A.ambiente().standalone ? '<button type="button" class="btn sec2" data-a="instalar">📲 Instalar no celular</button>' : '') + '</div></div></div>', '');
+      '<div class="card"><h3>Mantenha o professor por dentro</h3><p class="mute">Mande o seu plano quando montar ou mudar o ciclo, e o progresso quando terminar uma volta.</p><div class="acoes"><a class="btn zap" href="#/enviar/progresso">💬 Enviar progresso</a><a class="btn sec2" href="#/enviar/plano">Enviar plano</a>' + (!A.ambiente().standalone ? '<button type="button" class="btn sec2" data-a="instalar">📲 Instalar no celular</button>' : '') + '<button type="button" class="btn sec2" data-a="tour">❓ Como usar</button></div></div></div>', '');
     A.app().onclick = function (e) {
+      var tour = e.target.closest('[data-a=tour]'); if (tour) return A.tutorial && A.tutorial.iniciarTour();
+      var dg = e.target.closest('[data-a=dispensar-guia]');
+      if (dg && A.tutorial) {
+        A.tutorial.dispensarCard();
+        A.views.painel();
+        return A.toast('Guia dispensado. Você pode reabrir pelo botão ?.');
+      }
       var lm = e.target.closest('[data-a=lembretes]'); if (lm) return A.lembretes && A.lembretes.abrirModal(A.views.painel);
       var inst = e.target.closest('[data-a=instalar]'); if (inst) return A.guiaInstalar();
       var b = e.target.closest('[data-a=externo]'); if (!b) return;

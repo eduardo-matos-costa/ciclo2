@@ -7,6 +7,7 @@
   A.views.missao = function (id) {
     var x = E.assunto(id);
     if (!x) return A.go('/biblioteca');
+    if (A.tutorial && A.tutorial.marcarMissaoAberta) A.tutorial.marcarMissaoAberta();
     var cor = E.area(x.m.area).cor;
     if (!x.a.pub) {
       var regNP = A.S.missoes[id], pend = E.pendente(A.S, id);
@@ -49,7 +50,8 @@
         reg = A.S.missoes[mis.id];
         if (reg && reg.feita) tagReg = reg.total ? '<span class="tag ok">✓ já feita · 1ª tentativa ' + reg.primeira + '/' + reg.total + (reg.externo ? ' · estudou por fora' : '') + '</span>' : '<span class="tag ok">✓ estudado por fora' + (reg.fonte ? ' · ' + A.esc(reg.fonte) : '') + '</span> <span class="mute" style="font-size:.84rem">Que tal fazer as questões para conferir?</span>';
         var pend = E.pendente(A.S, mis.id);
-        h = '<div class="m-cabeca"><div><div class="olho">Missão · cerca de ' + mis.minutos + ' min</div><h1>' + A.esc(mis.titulo) + '</h1><p class="mute">' + mis.gancho + '</p>' + tagReg +
+        var dicaGuia = A.tutorial && A.tutorial.htmlDicaMissao ? A.tutorial.htmlDicaMissao() : '';
+        h = dicaGuia + '<div class="m-cabeca"><div><div class="olho">Missão · cerca de ' + mis.minutos + ' min</div><h1>' + A.esc(mis.titulo) + '</h1><p class="mute">' + mis.gancho + '</p>' + tagReg +
           (pend ? '<p style="margin:10px 0 0"><button class="linkbtn" data-a="externo">Já estudei por fora · marcar como concluído</button></p>' : '') + '</div>' + A.iconeArea(x.m.area) + '</div>' +
           '<div class="card"><span class="incid">📊 ' + ab.incidencia + '</span><h3>Por que cai</h3><p>' + ab.porque + '</p><h3 style="margin-top:16px">O que estudar primeiro</h3><ol class="lista-num">' + ab.estudar.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
           (ab.formulas ? '<div class="formulas">' + ab.formulas.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>' : '') +
@@ -80,6 +82,13 @@
       A.shell(cabeca() + '<div class="etapa" style="--c:' + cor + '">' + corpo() + rodapeNav() + '</div>', '');
       var root = A.app();
       root.onclick = function (e) {
+        var fd = e.target.closest('[data-a=fechar-dica-missao]');
+        if (fd) {
+          if (A.tutorial && A.tutorial.dispensarDicaMissao) A.tutorial.dispensarDicaMissao();
+          var elDica = document.getElementById('dicaMissaoGuia');
+          if (elDica) elDica.remove();
+          return;
+        }
         var ex = e.target.closest('[data-a=externo]'); if (ex) { return A.estudeiFora(mis.id, function () { atual = 0; render(); }); }
         var p = e.target.closest('[data-p]');
         if (p) {

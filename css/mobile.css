@@ -176,5 +176,7 @@ html[data-theme="dark"] .m2-flash{animation-name:m2flashD}
   .prop-viewport{padding:8px;touch-action:pan-x pan-y pinch-zoom}
   .prop-rodape{padding:6px 8px;gap:6px;flex-wrap:nowrap}
   .prop-rodape .txt-ext{display:none}
+  .tour-card{left:12px!important;right:12px;width:auto;padding:16px}
+  .guia-item{min-height:52px}
 }
 @keyframes m2sobe{from{transform:translateY(100%)}to{transform:none}}

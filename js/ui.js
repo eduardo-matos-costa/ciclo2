@@ -165,9 +165,11 @@
     nav += '<a href="#/enviar" class="zap"><span class="nav-ico" aria-hidden="true">💬</span> <span class="txt">Enviar</span></a>';
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     var lembOn = !!(A.S && A.S.rotina && A.S.rotina.ativo && A.lembretes && A.lembretes.statusPermissao() === 'granted');
+    nav += '<button type="button" class="tema-btn" id="btnTutorial" aria-label="Como usar o site" title="Como usar o site (guia rápido de 30s)">?</button>';
     nav += '<button type="button" class="tema-btn lemb-btn' + (lembOn ? ' on' : '') + '" id="btnLembretes" aria-label="Horários e notificações" title="' + (lembOn ? 'Lembretes ativos · Clique para editar horários' : 'Horários de estudo, redação e notificações') + '">🔔</button>';
     nav += '<button type="button" class="tema-btn" id="btnTema" aria-label="Alternar tema" title="' + (dark ? 'Mudar para tema claro' : 'Mudar para tema escuro') + '">' + (dark ? '☀️' : '🌙') + '</button>';
     A.app().innerHTML = '<header class="topo"><div class="wrap"><a class="marca" href="#/"><small>Mentoria Educacional</small><b><em>Promover</em> ENEM</b></a><nav class="nav">' + nav + '</nav></div></header><main class="wrap">' + html + '<p class="rodape">Mentoria Educacional Promover · ENEM ' + M.enem.ano + ' · Seu progresso fica salvo só neste aparelho.</p></main>';
+    var btTut = document.getElementById('btnTutorial'); if (btTut) btTut.onclick = function () { if (A.tutorial && A.tutorial.iniciarTour) A.tutorial.iniciarTour(); };
     var btL = document.getElementById('btnLembretes'); if (btL) btL.onclick = function () { if (A.lembretes) A.lembretes.abrirModal(); };
     var bt = document.getElementById('btnTema'); if (bt) bt.onclick = A.alternarTema;
     A.topo();
@@ -177,7 +179,7 @@
 
   /* trava de scroll, foco preso e confirmação */
   A.atualizarTravaScroll = function () {
-    var aberto = !!(document.getElementById('modal') || document.getElementById('qZoom') || document.getElementById('propModal'));
+    var aberto = !!(document.getElementById('modal') || document.getElementById('qZoom') || document.getElementById('propModal') || document.getElementById('tourOverlay'));
     document.documentElement.classList.toggle('modal-aberto', aberto);
     document.body.classList.toggle('modal-aberto', aberto);
   };
@@ -226,7 +228,7 @@
     d.className = 'modal-fundo'; d.id = 'modal';
     d.innerHTML = '<div class="modal card" role="dialog" aria-modal="true">' + html + '</div>';
     d.addEventListener('click', function (e) { if (e.target === d) A.fecharModal(); });
-    escModalFn = function (e) { if (e.key === 'Escape' && !document.getElementById('qZoom') && !document.getElementById('propModal')) A.fecharModal(); };
+    escModalFn = function (e) { if (e.key === 'Escape' && !document.getElementById('qZoom') && !document.getElementById('propModal') && !document.getElementById('tourOverlay')) A.fecharModal(); };
     window.addEventListener('keydown', escModalFn);
     document.body.appendChild(d);
     A.atualizarTravaScroll();
@@ -236,6 +238,7 @@
   A.fecharModal = function () {
     if (A.fecharZoom) A.fecharZoom();
     if (A.fecharProposta) A.fecharProposta();
+    if (A.tutorial && A.tutorial.fecharTour) A.tutorial.fecharTour(false);
     var m = document.getElementById('modal'); if (m) m.remove();
     if (escModalFn) { window.removeEventListener('keydown', escModalFn); escModalFn = null; }
     if (trapModalOff) { trapModalOff(); trapModalOff = null; }
@@ -473,7 +476,7 @@
       if (!btn.isConnected) return;
       keyNextFn = function (e) {
         if (e.key !== 'Enter' || e.repeat || !btn.isConnected) return;
-        if (document.getElementById('modal') || document.getElementById('qZoom') || document.getElementById('propModal')) return;
+        if (document.getElementById('modal') || document.getElementById('qZoom') || document.getElementById('propModal') || document.getElementById('tourOverlay')) return;
         var ae = document.activeElement;
         var tag = (ae && ae.tagName) || '';
         if (ae && ae !== document.body && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'A')) return;
@@ -573,7 +576,7 @@
     if (!opts.semTeclado) {
       A.limparTecladoQuestao();
       keyQuestaoFn = function (e) {
-        if (!el.isConnected || travada || document.getElementById('modal') || document.getElementById('qZoom') || document.getElementById('propModal')) return;
+        if (!el.isConnected || travada || document.getElementById('modal') || document.getElementById('qZoom') || document.getElementById('propModal') || document.getElementById('tourOverlay')) return;
         var tag = (document.activeElement && document.activeElement.tagName) || '';
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
         var k = String(e.key || '').toUpperCase();
