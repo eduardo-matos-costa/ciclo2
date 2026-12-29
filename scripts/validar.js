@@ -119,10 +119,15 @@ if (!coreMatch) {
     const clean = e.split('?')[0].replace(/^\.\//, '');
     if (clean && !fs.existsSync(path.join(root, clean))) fail('sw.js CORE ausente em disco: ' + clean);
   });
-  ['css/mobile.css', 'js/mobile.js', 'js/vendor/chart.umd.min.js', 'js/temas.js', 'js/temas-redacao.js', 'js/lembretes.js', 'js/tutorial.js', 'js/dominio.js'].forEach(req => {
+  ['css/mobile.css', 'js/mobile.js', 'js/vendor/chart.umd.min.js', 'js/temas.js', 'js/config-cloud.js', 'js/supabase-lite.js', 'js/cloud.js', 'js/temas-redacao.js', 'js/lembretes.js', 'js/tutorial.js', 'js/dominio.js'].forEach(req => {
     if (!entries.some(e => e.includes(req))) fail('sw.js CORE sem ' + req);
   });
 }
+
+// 4b. Verificar arquivos da camada de nuvem e documentação para IAs
+['supabase/schema.sql', 'supabase/functions/cadastro-aluno/index.ts', 'supabase/functions/mentor-alunos/index.ts', 'agente.md', 'DEPLOY_CLOUD.md'].forEach(req => {
+  if (!fs.existsSync(path.join(root, req))) fail('Arquivo obrigatorio ausente: ' + req);
+});
 
 // 5. Validar banco de propostas oficiais de redação (folhas exatas do PDF)
 const tsb = { window: {} };
