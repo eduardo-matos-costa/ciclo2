@@ -599,7 +599,10 @@
       return { ok: false };
     }).catch(function (err) {
       if (err && err.offline) setStatus('offline');
-      else if (err && err.status === 401) {
+      else if (err && (err.status === 403 || /pausado|expirado/i.test(String(err.message || '')))) {
+        setStatus('error');
+        carregarFluxoAutenticado(false);
+      } else if (err && err.status === 401) {
         setStatus('error');
         if (!opts.silencioso && window.APP && window.APP.toast) window.APP.toast('Sessão expirada. Faça login novamente.');
       } else {

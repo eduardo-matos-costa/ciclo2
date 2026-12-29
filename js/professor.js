@@ -740,7 +740,7 @@
     m.el.querySelector('#formAprovar').onsubmit = function (ev) {
       ev.preventDefault();
       var bt = m.el.querySelector('#apOk');
-      bt.disabled = true; bt.textContent = 'Aprovando…';
+      bt.disabled = true; bt.textContent = 'Confirmando…';
       var ate = m.el.querySelector('#apAte').value || null;
       C.client().invoke('mentor-alunos', {
         action: 'aprovar_aluno',
@@ -748,11 +748,11 @@
         acesso_ate: ate
       }).then(function () {
         m.fechar();
-        bannerAviso = { cls: 'ok', txt: '<b>' + esc(al.nome || al.email) + '</b> aprovado com sucesso!' };
-        carregarPainelNuvem('pendentes');
+        bannerAviso = { cls: 'ok', txt: '<b>' + esc(al.nome || al.email) + '</b> confirmado com sucesso!' };
+        carregarPainelNuvem(abaAtual);
       }).catch(function (err) {
-        bt.disabled = false; bt.textContent = '✓ Aprovar acesso';
-        avisarProf('Erro ao aprovar aluno', (err && err.message) || 'Tente novamente.');
+        bt.disabled = false; bt.textContent = '✓ Confirmar acesso';
+        avisarProf('Erro ao confirmar aluno', (err && err.message) || 'Tente novamente.');
       });
     };
   }
@@ -819,6 +819,7 @@
       var filtrados = perfis.filter(function (al) {
         var st = statusEfetivo(al);
         if (filtroStatus === 'ativos' && st !== 'ativo') return false;
+        if (filtroStatus === 'teste3d' && !aguardaConfirmacao(al)) return false;
         if (filtroStatus === 'pausados' && st !== 'pausado' && st !== 'cancelado' && st !== 'vencido') return false;
         if (q) {
           var hay = ((al.nome || '') + ' ' + (al.email || '')).toLowerCase();
@@ -845,7 +846,8 @@
             '<button type="button" class="btn peq" data-open-uid="' + esc(al.user_id) + '">Abrir</button>' +
             '<button type="button" class="btn sec2 peq" data-reset-uid="' + esc(al.user_id) + '" title="Gerar senha temporária">🔑 Senha</button>' +
             ((st === 'pendente' || emTeste)
-              ? '<button type="button" class="btn sec2 peq" data-aprovar-uid="' + esc(al.user_id) + '" title="Confirmar acesso do aluno">✓ Confirmar</button>'
+              ? '<button type="button" class="btn sec2 peq" data-aprovar-uid="' + esc(al.user_id) + '" title="Confirmar acesso do aluno">✓ Confirmar</button>' +
+                '<button type="button" class="btn sec2 peq" data-acesso-uid="' + esc(al.user_id) + '" title="Pausar, cancelar ou definir validade">⚙ Acesso</button>'
               : '<button type="button" class="btn sec2 peq" data-acesso-uid="' + esc(al.user_id) + '" title="Pausar, reativar ou definir validade">' + (st === 'ativo' ? '⏸ Pausar' : '▶ Ativar') + '</button>') +
           '</div></td>' +
         '</tr>';
@@ -865,6 +867,7 @@
               '<select class="campo" id="pfFiltro" style="max-width:170px">' +
                 '<option value="todos"' + (filtroStatus === 'todos' ? ' selected' : '') + '>Todos (' + perfis.length + ')</option>' +
                 '<option value="ativos"' + (filtroStatus === 'ativos' ? ' selected' : '') + '>Ativos (' + ativosCount + ')</option>' +
+                '<option value="teste3d"' + (filtroStatus === 'teste3d' ? ' selected' : '') + '>Aguardando confirmação (' + pendentes.length + ')</option>' +
                 '<option value="pausados"' + (filtroStatus === 'pausados' ? ' selected' : '') + '>Pausados / vencidos</option>' +
               '</select>' +
             '</div>' +
@@ -972,7 +975,12 @@
       pfFiltro.onchange = function () { filtroStatus = pfFiltro.value; renderPainelNuvem('turma'); };
     }
     var pfReload = document.getElementById('pfReload');
-    if (pfReload) pfReload.onclick = function () { carregarPainelNuvem(abaAtual); };
+    if (pfReload) pfReload.onclick = function () {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+        navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
+      }
+      carregarPainelNuvem(abaAtual);
+    };
     var pfCsv = document.getElementById('pfCsv');
     if (pfCsv) pfCsv.onclick = exportarCSVNuvem;
     var pfBackup = document.getElementById('pfBackup');

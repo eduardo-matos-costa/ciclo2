@@ -1,5 +1,5 @@
 /* Service Worker leve: cache-first para assets versionados (?v=) e imagens; network-first para HTML/raiz */
-var CACHE = 'promover-enem-20261229cloud6';
+var CACHE = 'promover-enem-20261229cloud7';
 var CORE = [
   './',
   './index.html',
@@ -9,32 +9,48 @@ var CORE = [
   './img/icon-192.png',
   './img/icon-512.png',
   './img/apple-touch-icon.png',
-  './css/style.css?v=20261229cloud6',
-  './css/mobile.css?v=20261229cloud6',
-  './js/mapa.js?v=20261229cloud6',
-  './js/motor.js?v=20261229cloud6',
-  './js/vendor/chart.umd.min.js?v=20261229cloud6',
-  './js/temas.js?v=20261229cloud6',
-  './js/config-cloud.js?v=20261229cloud6',
-  './js/supabase-lite.js?v=20261229cloud6',
-  './js/cloud.js?v=20261229cloud6',
-  './js/ui.js?v=20261229cloud6',
-  './js/temas-redacao.js?v=20261229cloud6',
-  './js/lembretes.js?v=20261229cloud6',
-  './js/tutorial.js?v=20261229cloud6',
-  './js/onboarding.js?v=20261229cloud6',
-  './js/painel.js?v=20261229cloud6',
-  './js/missao.js?v=20261229cloud6',
-  './js/simulados.js?v=20261229cloud6',
-  './js/dominio.js?v=20261229cloud6',
-  './js/mobile.js?v=20261229cloud6',
-  './js/app.js?v=20261229cloud6',
-  './js/professor.js?v=20261229cloud6'
+  './css/style.css?v=20261229cloud7',
+  './css/mobile.css?v=20261229cloud7',
+  './js/mapa.js?v=20261229cloud7',
+  './js/motor.js?v=20261229cloud7',
+  './js/vendor/chart.umd.min.js?v=20261229cloud7',
+  './js/temas.js?v=20261229cloud7',
+  './js/config-cloud.js?v=20261229cloud7',
+  './js/supabase-lite.js?v=20261229cloud7',
+  './js/cloud.js?v=20261229cloud7',
+  './js/ui.js?v=20261229cloud7',
+  './js/temas-redacao.js?v=20261229cloud7',
+  './js/lembretes.js?v=20261229cloud7',
+  './js/tutorial.js?v=20261229cloud7',
+  './js/onboarding.js?v=20261229cloud7',
+  './js/painel.js?v=20261229cloud7',
+  './js/missao.js?v=20261229cloud7',
+  './js/simulados.js?v=20261229cloud7',
+  './js/dominio.js?v=20261229cloud7',
+  './js/mobile.js?v=20261229cloud7',
+  './js/app.js?v=20261229cloud7',
+  './js/professor.js?v=20261229cloud7'
 ];
 
 self.addEventListener('install', function (ev) {
   ev.waitUntil(
-    caches.open(CACHE).then(function (cache) { return cache.addAll(CORE); }).then(function () { return self.skipWaiting(); })
+    caches.open(CACHE).then(function (cache) {
+      return Promise.all(CORE.map(function (item) {
+        return fetch(new Request(item, { cache: 'reload' })).then(function (res) {
+          if (!res || res.status !== 200) return;
+          if (res.redirected) {
+            return res.blob().then(function (body) {
+              return cache.put(item, new Response(body, {
+                status: res.status,
+                statusText: res.statusText,
+                headers: res.headers
+              }));
+            });
+          }
+          return cache.put(item, res);
+        }).catch(function () {});
+      }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 
@@ -70,8 +86,8 @@ self.addEventListener('fetch', function (ev) {
   }
 
   ev.respondWith(
-    fetch(ev.request).then(function (res) {
-      if (res && res.status === 200) {
+    fetch(ev.request, ev.request.mode === 'navigate' ? { cache: 'no-cache' } : undefined).then(function (res) {
+      if (res && res.status === 200 && !res.redirected) {
         var copy = res.clone();
         caches.open(CACHE).then(function (cache) { cache.put(ev.request, copy); });
       }
