@@ -84,6 +84,15 @@ Deno.serve(async (req: Request) => {
 
   try {
     if (action === 'listar_painel') {
+      // Cancela automaticamente contas de teste de 3 dias que expiraram sem confirmação do mentor.
+      await admin
+        .from('perfis')
+        .update({ status_acesso: 'cancelado' })
+        .eq('role', 'aluno')
+        .eq('status_acesso', 'ativo')
+        .eq('origem_acesso', 'teste_3d')
+        .lt('acesso_ate', new Date().toISOString());
+
       const [pRes, aRes] = await Promise.all([
         admin
           .from('perfis')
@@ -121,12 +130,12 @@ Deno.serve(async (req: Request) => {
       const { error: upErr } = await admin.from('alunos_autorizados').upsert(rows, { onConflict: 'email' });
       if (upErr) return json(500, { ok: false, error: upErr.message });
 
-      // Aprova automaticamente quem já tinha conta pendente com algum desses e-mails.
+      // Confirma automaticamente quem estava pendente ou em teste automático de 3 dias.
       const { data: pendentes } = await admin
         .from('perfis')
         .select('user_id, email')
         .eq('role', 'aluno')
-        .eq('status_acesso', 'pendente')
+        .or('status_acesso.eq.pendente,origem_acesso.eq.teste_3d')
         .in('email', validos);
 
       let aprovadosAuto = 0;
@@ -164,9 +173,12 @@ Deno.serve(async (req: Request) => {
     if (action === 'aprovar_aluno') {
       const userId = String(body.user_id || '').trim();
       if (!userId) return json(400, { ok: false, error: 'ID do aluno ausente.' });
-      const acessoAte = body.acesso_ate === undefined ? undefined : normalizarDataIso(body.acesso_ate);
-      const upd: Record<string, unknown> = { status_acesso: 'ativo', origem_acesso: 'aprovado_mentor' };
-      if (acessoAte !== undefined) upd.acesso_ate = acessoAte;
+      const acessoAte = normalizarDataIso(body.acesso_ate);
+      const upd: Record<string, unknown> = {
+        status_acesso: 'ativo',
+        origem_acesso: 'aprovado_mentor',
+        acesso_ate: acessoAte
+      };
       const { data: alvo, error } = await admin
         .from('perfis')
         .update(upd)
@@ -184,11 +196,11 @@ Deno.serve(async (req: Request) => {
       if (!userId) return json(400, { ok: false, error: 'ID do aluno ausente.' });
       const { data: alvo } = await admin
         .from('perfis')
-        .select('user_id, role, status_acesso')
+        .select('user_id, role, status_acesso, origem_acesso')
         .eq('user_id', userId)
         .maybeSingle();
-      if (!alvo || alvo.role !== 'aluno' || alvo.status_acesso !== 'pendente') {
-        return json(400, { ok: false, error: 'Só é possível recusar contas pendentes.' });
+      if (!alvo || alvo.role !== 'aluno' || (alvo.status_acesso !== 'pendente' && alvo.origem_acesso !== 'teste_3d')) {
+        return json(400, { ok: false, error: 'Só é possível recusar contas pendentes ou ainda não confirmadas.' });
       }
       const { error } = await admin.auth.admin.deleteUser(userId);
       if (error) return json(500, { ok: false, error: error.message });
@@ -203,6 +215,19 @@ Deno.serve(async (req: Request) => {
       }
       const upd: Record<string, unknown> = { status_acesso: statusAcesso };
       if (body.acesso_ate !== undefined) upd.acesso_ate = normalizarDataIso(body.acesso_ate);
+      if (statusAcesso === 'cancelado') {
+        upd.origem_acesso = 'cancelado_mentor';
+      } else if (statusAcesso === 'ativo') {
+        const { data: atual } = await admin
+          .from('perfis')
+          .select('origem_acesso')
+          .eq('user_id', userId)
+          .eq('role', 'aluno')
+          .maybeSingle();
+        if (atual && atual.origem_acesso === 'teste_3d') {
+          upd.origem_acesso = 'aprovado_mentor';
+        }
+      }
       const { data: alvo, error } = await admin
         .from('perfis')
         .update(upd)

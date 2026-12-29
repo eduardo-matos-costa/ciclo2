@@ -45,11 +45,17 @@
   function chaveNome(nome) { return String(nome || '').normalize('NFD').replace(ACENTOS, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'aluno'; }
   function limparCharts() { chartsProf.forEach(function (c) { try { c.destroy(); } catch (e) {} }); chartsProf = []; }
 
+  function aguardaConfirmacao(p) {
+    return !!(p && (p.status_acesso === 'pendente' || p.origem_acesso === 'teste_3d'));
+  }
+
   function statusEfetivo(p) {
     if (!p) return 'pendente';
     if (p.status_acesso === 'ativo' && p.acesso_ate) {
       var ts = Date.parse(p.acesso_ate);
-      if (isFinite(ts) && ts < Date.now()) return 'vencido';
+      if (isFinite(ts) && ts < Date.now()) {
+        return p.origem_acesso === 'teste_3d' ? 'cancelado' : 'vencido';
+      }
     }
     return p.status_acesso || 'pendente';
   }
@@ -718,15 +724,15 @@
 
   function renderModalAprovar(al) {
     var m = abrirModalProf(
-      '<div class="olho">Aprovar aluno</div>' +
+      '<div class="olho">Confirmar aluno</div>' +
       '<h2>' + esc(al.nome || al.email) + '</h2>' +
-      '<p class="mute" style="margin-top:0">O aluno (<code>' + esc(al.email) + '</code>) terá acesso liberado imediatamente ao tocar em "Verificar novamente" ou ao entrar.</p>' +
+      '<p class="mute" style="margin-top:0">Confirmar remove o limite automático de 3 dias para <code>' + esc(al.email) + '</code>. Deixe a validade em branco para acesso definitivo (sem validade).</p>' +
       '<form id="formAprovar">' +
         '<label class="auth-lbl" for="apAte">Válido até (opcional — deixe em branco para sem validade)</label>' +
         '<input class="campo" type="date" id="apAte">' +
         '<div class="acoes" style="justify-content:flex-end">' +
           '<button type="button" class="btn sec2" id="apCanc">Cancelar</button>' +
-          '<button type="submit" class="btn" id="apOk">✓ Aprovar acesso</button>' +
+          '<button type="submit" class="btn" id="apOk">✓ Confirmar acesso</button>' +
         '</div>' +
       '</form>'
     );
@@ -789,7 +795,7 @@
 
     var perfis = cloudData.perfis || [];
     var autorizados = cloudData.autorizados || [];
-    var pendentes = perfis.filter(function (p) { return p.status_acesso === 'pendente'; });
+    var pendentes = perfis.filter(aguardaConfirmacao);
     var ativosCount = perfis.filter(function (p) { return statusEfetivo(p) === 'ativo'; }).length;
     var preLivres = autorizados.filter(function (a) { return a.ativo && !a.usado_em; }).length;
     var errosCrit = perfis.filter(function (p) { return p.resumo && (+p.resumo.errosVenc || 0) >= 5; }).length;
@@ -802,7 +808,7 @@
     var tabsHtml =
       '<div class="prof-tabs" role="tablist">' +
         '<button type="button" role="tab" aria-selected="' + (abaAtual === 'turma') + '" class="prof-tab' + (abaAtual === 'turma' ? ' on' : '') + '" data-pf-tab="turma">👥 Turma (' + perfis.length + ')</button>' +
-        '<button type="button" role="tab" aria-selected="' + (abaAtual === 'pendentes') + '" class="prof-tab' + (abaAtual === 'pendentes' ? ' on' : '') + '" data-pf-tab="pendentes">⏳ Aguardando aprovação' + (pendentes.length ? ' <em>' + pendentes.length + '</em>' : '') + '</button>' +
+        '<button type="button" role="tab" aria-selected="' + (abaAtual === 'pendentes') + '" class="prof-tab' + (abaAtual === 'pendentes' ? ' on' : '') + '" data-pf-tab="pendentes">⏳ Aguardando confirmação' + (pendentes.length ? ' <em>' + pendentes.length + '</em>' : '') + '</button>' +
         '<button type="button" role="tab" aria-selected="' + (abaAtual === 'autorizados') + '" class="prof-tab' + (abaAtual === 'autorizados' ? ' on' : '') + '" data-pf-tab="autorizados">✅ E-mails pré-liberados (' + autorizados.length + ')</button>' +
         '<button type="button" role="tab" aria-selected="' + (abaAtual === 'codigo') + '" class="prof-tab' + (abaAtual === 'codigo' ? ' on' : '') + '" data-pf-tab="codigo">🔎 Abrir por código</button>' +
       '</div>';
@@ -823,9 +829,12 @@
       var rowsTurma = filtrados.map(function (al) {
         var r = al.resumo || {};
         var st = statusEfetivo(al);
+        var emTeste = al.origem_acesso === 'teste_3d';
+        var badgeCls = emTeste ? (st === 'ativo' ? 'pendente' : 'cancelado') : st;
+        var badgeTxt = emTeste ? (st === 'ativo' ? 'Teste 3d' : 'Cancelado (3d)') : (STATUS_LBL[st] || st);
         var ultData = r.ultimoEstudo ? E.br(r.ultimoEstudo) : '—';
         return '<tr>' +
-          '<td><b>' + esc(al.nome || '(sem nome)') + '</b> <span class="prof-badge ' + esc(st) + '">' + esc(STATUS_LBL[st] || st) + '</span><br><small class="mute">' + esc(al.email) + ' · Meta ' + esc(r.meta || 780) + '+</small></td>' +
+          '<td><b>' + esc(al.nome || '(sem nome)') + '</b> <span class="prof-badge ' + esc(badgeCls) + '">' + esc(badgeTxt) + '</span><br><small class="mute">' + esc(al.email) + ' · Meta ' + esc(r.meta || 780) + '+</small></td>' +
           '<td>' + esc(ultData) + '</td>' +
           '<td>' + (r.total ? esc(r.feitas || 0) + '/' + esc(r.total) : '—') + (r.externas ? '<br><small class="mute">' + esc(r.externas) + ' por fora</small>' : '') + '</td>' +
           '<td>' + (r.ultSim != null ? '<b>' + esc(r.ultSim) + '</b>' : '—') + '</td>' +
@@ -835,8 +844,8 @@
           '<td><div style="display:flex;gap:6px;flex-wrap:wrap">' +
             '<button type="button" class="btn peq" data-open-uid="' + esc(al.user_id) + '">Abrir</button>' +
             '<button type="button" class="btn sec2 peq" data-reset-uid="' + esc(al.user_id) + '" title="Gerar senha temporária">🔑 Senha</button>' +
-            (st === 'pendente'
-              ? '<button type="button" class="btn sec2 peq" data-aprovar-uid="' + esc(al.user_id) + '" title="Aprovar acesso do aluno">✓ Aprovar</button>'
+            ((st === 'pendente' || emTeste)
+              ? '<button type="button" class="btn sec2 peq" data-aprovar-uid="' + esc(al.user_id) + '" title="Confirmar acesso do aluno">✓ Confirmar</button>'
               : '<button type="button" class="btn sec2 peq" data-acesso-uid="' + esc(al.user_id) + '" title="Pausar, reativar ou definir validade">' + (st === 'ativo' ? '⏸ Pausar' : '▶ Ativar') + '</button>') +
           '</div></td>' +
         '</tr>';
@@ -845,7 +854,7 @@
       bodyHtml =
         '<div class="kpis k4">' +
           '<div class="card kpi"><b>' + ativosCount + '</b><span>alunos ativos</span></div>' +
-          '<div class="card kpi"><b>' + pendentes.length + '</b><span>aguardando aprovação</span></div>' +
+          '<div class="card kpi"><b>' + pendentes.length + '</b><span>aguardando confirmação</span></div>' +
           '<div class="card kpi"><b>' + preLivres + '</b><span>e-mails pré-liberados</span></div>' +
           '<div class="card kpi"><b>' + errosCrit + '</b><span>com ≥5 erros vencidos</span></div>' +
         '</div>' +
@@ -871,11 +880,18 @@
         '</div>';
     } else if (abaAtual === 'pendentes') {
       var rowsPend = pendentes.map(function (al) {
+        var st = statusEfetivo(al);
+        var sitHtml = al.origem_acesso === 'teste_3d'
+          ? (st === 'ativo'
+            ? '<span class="prof-badge pendente">Teste 3d · até ' + esc(fmtDataCurta(al.acesso_ate)) + '</span>'
+            : '<span class="prof-badge cancelado">Cancelado (3d expirou)</span>')
+          : '<span class="prof-badge pendente">Pendente</span>';
         return '<tr>' +
           '<td><b>' + esc(al.nome || '(sem nome)') + '</b><br><small class="mute">' + esc(al.email) + '</small></td>' +
+          '<td>' + sitHtml + '</td>' +
           '<td>' + esc(fmtDataCurta(al.created_at)) + '</td>' +
           '<td><div style="display:flex;gap:8px;flex-wrap:wrap">' +
-            '<button type="button" class="btn peq" data-aprovar-uid="' + esc(al.user_id) + '">✓ Aprovar</button>' +
+            '<button type="button" class="btn peq" data-aprovar-uid="' + esc(al.user_id) + '">✓ Confirmar</button>' +
             '<button type="button" class="btn perigo peq" data-recusar-uid="' + esc(al.user_id) + '">✕ Recusar</button>' +
           '</div></td>' +
         '</tr>';
@@ -883,13 +899,13 @@
       bodyHtml =
         '<div class="card sec">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
-            '<div><div class="olho">Fila de liberação</div><h2 style="margin-bottom:4px">Contas aguardando aprovação (' + pendentes.length + ')</h2></div>' +
+            '<div><div class="olho">Confirmação de contas</div><h2 style="margin-bottom:4px">Contas aguardando confirmação (' + pendentes.length + ')</h2></div>' +
             '<button type="button" class="btn peq sec2" id="pfReload">🔄 Atualizar</button>' +
           '</div>' +
-          '<p class="mute" style="margin-top:0">Alunos que criaram conta com e-mail ainda não pré-liberado aparecem aqui. Ao aprovar, o acesso libera na hora.</p>' +
+          '<p class="mute" style="margin-top:0">Novos alunos entram automaticamente com 3 dias de acesso. Confirme para liberar definitivamente — caso contrário, o acesso é cancelado automaticamente após 3 dias.</p>' +
           (pendentes.length
-            ? '<div class="tab-scroll"><table class="tab"><tr><th>Aluno</th><th>Cadastro</th><th>Decisão</th></tr>' + rowsPend + '</table></div>'
-            : '<div class="alerta-item ok">Nenhuma conta aguardando aprovação no momento.</div>') +
+            ? '<div class="tab-scroll"><table class="tab"><tr><th>Aluno</th><th>Situação</th><th>Cadastro</th><th>Decisão</th></tr>' + rowsPend + '</table></div>'
+            : '<div class="alerta-item ok">Nenhuma conta aguardando confirmação no momento.</div>') +
         '</div>';
     } else if (abaAtual === 'autorizados') {
       var rowsAut = autorizados.map(function (a) {
@@ -1047,8 +1063,8 @@
         var alRc = acharPerfil(rcUid.getAttribute('data-recusar-uid'));
         if (!alRc) return;
         confirmarProf(
-          'Recusar e excluir conta pendente?',
-          'A conta pendente de "' + (alRc.nome || alRc.email) + '" (' + alRc.email + ') será removida permanentemente.',
+          'Recusar e excluir conta não confirmada?',
+          'A conta não confirmada de "' + (alRc.nome || alRc.email) + '" (' + alRc.email + ') será removida permanentemente.',
           function () {
             C.client().invoke('mentor-alunos', { action: 'recusar_aluno', user_id: alRc.user_id }).then(function () {
               bannerAviso = { cls: 'ok', txt: 'Solicitação de <b>' + esc(alRc.email) + '</b> recusada e removida.' };

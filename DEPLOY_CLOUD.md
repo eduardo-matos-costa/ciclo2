@@ -107,7 +107,7 @@ Depois faça `git commit` e `git push` na branch que será publicada.
 
 1. Acesse `https://seu-dominio/professor.html` e entre com sua conta de mentor.
 2. **Aba `✅ E-mails pré-liberados`:** cole os 50 e-mails (um por linha ou separados por vírgula), defina uma validade opcional e clique em **Liberar e-mails**. Quando esses alunos acessarem **"Criar conta"** na tela de login, eles entram **na hora**.
-3. **Aba `⏳ Aguardando aprovação`:** se um aluno criar conta antes de você liberar o e-mail dele, ele aparece aqui para você **Aprovar** ou **Recusar** com 1 clique.
+3. **Aba `⏳ Aguardando confirmação`:** novos alunos que criam conta sem pré-liberação entram automaticamente com **3 dias de acesso liberado**. Aqui você confirma o acesso definitivo com 1 clique — caso contrário, após 3 dias a conta é cancelada automaticamente (com o progresso preservado).
 4. **Aba `👥 Turma`:** acompanhe KPIs, abra o relatório completo de qualquer aluno, pause/ative acessos, gere **senha temporária** se alguém esquecer a senha e exporte **CSV** ou **Backup completo da turma (.json)** toda semana *(recomendado no Supabase Free, que não tem backup automático)*.
 
 ---

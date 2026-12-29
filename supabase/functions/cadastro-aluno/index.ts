@@ -1,8 +1,8 @@
 // Edge Function pública: cadastro-aluno
 // Deploy com: supabase functions deploy cadastro-aluno --no-verify-jwt
 // Permite que o aluno crie a própria conta na tela de login sem depender do SMTP limitado do plano Free.
-// - Se o e-mail estiver em public.alunos_autorizados (ativo = true): nasce 'ativo' e entra na hora.
-// - Caso contrário: nasce 'pendente' e aparece na fila "Aguardando aprovação" do professor.html.
+// - Se o e-mail estiver em public.alunos_autorizados (ativo = true): nasce 'ativo' confirmado (pre_liberado).
+// - Caso contrário: nasce 'ativo' automaticamente por 3 dias (origem 'teste_3d') e expira/cancela após 72h se o mentor não confirmar.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -86,10 +86,13 @@ Deno.serve(async (req: Request) => {
 
   const userId = created.user.id;
   const preLiberado = !!aut;
-  const statusAcesso = preLiberado ? 'ativo' : 'pendente';
+  const statusAcesso = 'ativo';
+  const acessoAte = preLiberado
+    ? (aut.acesso_ate || null)
+    : new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString();
   const origemAcesso = preLiberado
     ? (aut.origem === 'mentor' ? 'pre_liberado' : String(aut.origem || 'pre_liberado'))
-    : 'cadastro';
+    : 'teste_3d';
 
   const { error: perfilErr } = await admin.from('perfis').insert({
     user_id: userId,
@@ -97,7 +100,7 @@ Deno.serve(async (req: Request) => {
     nome,
     role: 'aluno',
     status_acesso: statusAcesso,
-    acesso_ate: preLiberado ? (aut.acesso_ate || null) : null,
+    acesso_ate: acessoAte,
     precisa_trocar_senha: false,
     origem_acesso: origemAcesso,
     gateway_id: preLiberado ? (aut.gateway_id || null) : null,
@@ -126,6 +129,8 @@ Deno.serve(async (req: Request) => {
   return json(200, {
     ok: true,
     status_acesso: statusAcesso,
+    acesso_ate: acessoAte,
+    origem_acesso: origemAcesso,
     nome,
     email
   });
