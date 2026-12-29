@@ -349,6 +349,18 @@
       }).join('') + '</div>'
     ) : '';
 
+    var difDecl = [], domDecl = [];
+    if (s.perfil && s.perfil.autoAssunto) {
+      Object.keys(s.perfil.autoAssunto).forEach(function (k) {
+        if (!E.assunto(k)) return;
+        var dv = +s.perfil.autoAssunto[k];
+        if (dv === 3) difDecl.push(k);
+        else if (dv === 1) domDecl.push(k);
+      });
+    }
+    var domProfHtml = (difDecl.length ? '<p><b>Dificuldades declaradas (' + difDecl.length + '):</b><br>' + lista(difDecl) + '</p>' : '') +
+      (domDecl.length ? '<p><b>Dominados declarados (' + domDecl.length + '):</b><br>' + lista(domDecl) + '</p>' : '');
+
     root.onclick = null;
     root.innerHTML = '<div class="sec"><div style="margin-bottom:8px"><button class="linkbtn" id="voltarCart">← Carteira de alunos</button></div><div class="olho">Plano do aluno · enviado em ' + esc(quando.toLocaleDateString('pt-BR')) + ' às ' + esc(quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })) + '</div><h1>' + esc(s.perfil.nome) + '</h1>' +
       (r.ok ? '<span class="tag ok">✓ código verificado</span>' : '<span class="tag" style="background:#FBE1E1">⚠ código alterado: os dados podem ter sido editados</span>') +
@@ -357,10 +369,10 @@
       alertasHtml + secGraf +
       '<div class="grid g2 sec"><div class="card"><h3>Perfil</h3><p>🎯 Meta: <b>' + esc(E.metaNota(s)) + '+ pontos</b><br>🌎 ' + (s.perfil.lingua === 'esp' ? 'Espanhol' : 'Inglês') + '<br>🗓️ ' + esc(s.perfil.dias) + ' dias por semana<br>⏱ ' + esc(E.TEMPO[s.perfil.tempo] || '—') + '<br>📄 ENEM anterior: ' + enem + '<br>📝 Redações enviadas: ' + esc(s.redacao.enviadas) + '</p>' +
       '<div class="tab-scroll"><table class="tab"><tr><th>Matéria</th><th>Autoavaliação</th><th>Teste</th></tr>' + auto + '</table></div></div>' +
-      '<div class="card"><h3>Prioridades calculadas</h3>' + prio + '<h3 style="margin-top:18px">Acertos na 1ª tentativa</h3>' + areas + '</div></div>' +
+      '<div class="card"><h3>Prioridades calculadas</h3><p class="mute" style="font-size:.8rem;margin-top:-6px">Divisão das disciplinas objetivas (Redação tem bloco fixo toda semana).</p>' + prio + '<h3 style="margin-top:18px">Acertos na 1ª tentativa</h3>' + areas + '</div></div>' +
       secSims + secReds + secMot +
       '<div class="grid g2 sec"><div class="card"><h3>Volta ' + esc(v.n) + ' · ' + esc(v.feitos.length) + ' de ' + esc(v.itens.length) + '</h3>' + volta + '</div>' +
-      '<div class="card"><h3>Próximos na fila</h3>' + (fila || '<p class="mute">Fila vazia.</p>') + '<h3 style="margin-top:18px">Ajustes do aluno</h3><p><b>Pulados (com teste):</b><br>' + lista(s.ciclo.pulados) + '</p><p><b>Reestudar:</b><br>' + lista(s.ciclo.reestudar) + '</p><p><b>Adiantados:</b><br>' + lista(s.ciclo.adiantados) + '</p></div></div>' +
+      '<div class="card"><h3>Próximos na fila</h3>' + (fila || '<p class="mute">Fila vazia.</p>') + '<h3 style="margin-top:18px">Ajustes do aluno</h3><p><b>Pulados (com teste):</b><br>' + lista(s.ciclo.pulados) + '</p><p><b>Reestudar:</b><br>' + lista(s.ciclo.reestudar) + '</p><p><b>Adiantados:</b><br>' + lista(s.ciclo.adiantados) + '</p>' + domProfHtml + '</div></div>' +
       '<div class="card sec"><h3>Missões feitas</h3><p class="mute" style="font-size:.84rem;margin-top:-6px">"Estudo externo" = o aluno estudou o assunto em outra fonte e não fez as questões do site. Esses assuntos não entram nos percentuais de acerto.</p>' + (feitas ? '<div class="tab-scroll"><table class="tab"><tr><th>Matéria</th><th>Assunto</th><th>1ª tentativa</th><th>Melhor</th><th>Tentativas</th><th>Tempo</th></tr>' + feitas + '</table></div>' : '<p class="mute">Nenhuma missão concluída ainda.</p>') + '</div>' +
       '<div class="acoes"><button class="btn sec2" id="outro">← Carteira / Outro aluno</button><button class="btn sec2" onclick="window.print()">Imprimir</button></div>';
 

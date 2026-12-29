@@ -15,20 +15,27 @@
 
   /* ---------- estado ---------- */
   E.novo = function () {
-    return E.migrar({ perfil: null, teste: {}, ciclo: { pulados: [], reestudar: [], adiantados: [], volta: null }, missoes: {}, erros: {}, redacao: { enviadas: 0 }, envios: {}, criado: Date.now() });
+    return E.migrar({ perfil: null, teste: {}, testeAssuntos: {}, testeTempo: null, testeVistos: [], ciclo: { pulados: [], reestudar: [], adiantados: [], volta: null }, missoes: {}, erros: {}, redacao: { enviadas: 0 }, envios: {}, criado: Date.now() });
   };
   E.MOTIVOS = { conteudo: 'Faltou conteúdo', interpretacao: 'Interpretação', desatencao: 'Desatenção/conta', tempo: 'Faltou tempo' };
+  E.DOMINIO = { 1: 'Domino', 2: 'Médio', 3: 'Dificuldade' };
   /* Schema v2: completa campos novos sem apagar nada do aluno já salvo. */
   E.migrar = function (s) {
     if (!s || typeof s !== 'object') return s;
     s.teste = s.teste || {};
+    if (!s.testeAssuntos || typeof s.testeAssuntos !== 'object') s.testeAssuntos = {};
+    if (s.testeTempo === undefined) s.testeTempo = null;
+    if (!Array.isArray(s.testeVistos)) s.testeVistos = [];
     s.ciclo = s.ciclo || {};
     ['pulados', 'reestudar', 'adiantados'].forEach(function (k) { if (!Array.isArray(s.ciclo[k])) s.ciclo[k] = []; });
     if (s.ciclo.volta === undefined) s.ciclo.volta = null;
     s.missoes = s.missoes || {};
     s.erros = s.erros || {};
     s.envios = s.envios || {};
-    if (s.perfil && !s.perfil.metaNota) s.perfil.metaNota = 780;
+    if (s.perfil) {
+      if (!s.perfil.metaNota) s.perfil.metaNota = 780;
+      if (!s.perfil.autoAssunto || typeof s.perfil.autoAssunto !== 'object') s.perfil.autoAssunto = {};
+    }
     s.redacao = Object.assign({ enviadas: 0, metaSemanal: 1, metaNota: 920, historico: [], temasFeitos: [], temaEscolhido: null }, s.redacao || {});
     if (!Array.isArray(s.redacao.historico)) s.redacao.historico = [];
     if (!Array.isArray(s.redacao.temasFeitos)) s.redacao.temasFeitos = [];
@@ -168,14 +175,80 @@
   E.publicada = function (id) { var x = E.assunto(id); return !!(x && x.a.pub); };
   E.disponivel = function (item) { return item === 'rev' || item === 'red-livre' || !!E.assunto(item); };
 
-  /* ---------- prioridades ---------- */
+  /* ---------- domínio por assunto e prioridades ---------- */
   var SELF = { 1: 0.6, 2: 1, 3: 1.5 };
+  var FATOR_DOM = { 1: 0.72, 2: 1.0, 3: 1.30 };
+  E.dominioAssunto = function (s, id) {
+    var v = s && s.perfil && s.perfil.autoAssunto ? +s.perfil.autoAssunto[id] : 0;
+    return (v === 1 || v === 2 || v === 3) ? v : 0;
+  };
+  E.fatorAssunto = function (s, id) {
+    return FATOR_DOM[E.dominioAssunto(s, id)] || 1.0;
+  };
+  E.setDominioAssunto = function (s, id, val, opts) {
+    if (!s || !s.perfil || !E.assunto(id)) return;
+    s.perfil.autoAssunto = s.perfil.autoAssunto || {};
+    var v = +val;
+    if (v === 1 || v === 2 || v === 3) s.perfil.autoAssunto[id] = v;
+    else delete s.perfil.autoAssunto[id];
+    if (!(opts && opts.semRecalcular)) E.recalcularVolta(s);
+  };
+  E.setDominioMateria = function (s, mid, val) {
+    var m = E.materia(mid); if (!s || !s.perfil || !m) return;
+    m.assuntos.forEach(function (a) { E.setDominioAssunto(s, a.id, val, { semRecalcular: true }); });
+    E.recalcularVolta(s);
+  };
+  E.resumoDominio = function (s) {
+    var out = { total: 0, avaliados: 0, domino: 0, medio: 0, dificuldade: 0 };
+    E.materiasAtivas(s).forEach(function (m) {
+      m.assuntos.forEach(function (a) {
+        out.total++;
+        var v = E.dominioAssunto(s, a.id);
+        if (v === 1) { out.avaliados++; out.domino++; }
+        else if (v === 2) { out.avaliados++; out.medio++; }
+        else if (v === 3) { out.avaliados++; out.dificuldade++; }
+      });
+    });
+    return out;
+  };
+  E.desempenhoMateria = function (s, mid) {
+    var m = E.materia(mid), ac = 0, tot = 0;
+    if (m && s && s.missoes) {
+      m.assuntos.forEach(function (a) {
+        var r = s.missoes[a.id];
+        if (r && r.feita && r.total > 0 && r.primeira != null) { ac += +r.primeira; tot += +r.total; }
+      });
+    }
+    return { ac: ac, tot: tot, acc: tot > 0 ? ac / tot : null };
+  };
+  E.autoEfetiva = function (s, mid) {
+    var auto = s && s.perfil && s.perfil.auto ? s.perfil.auto[mid] : null;
+    var fsMat = SELF[auto] || 1;
+    var m = E.materia(mid);
+    if (!m || !s || !s.perfil || !s.perfil.autoAssunto) return fsMat;
+    var marcados = [];
+    m.assuntos.forEach(function (a) {
+      if (!E.pendente(s, a.id)) return;
+      var v = E.dominioAssunto(s, a.id);
+      if (v) marcados.push(SELF[v] || 1);
+    });
+    if (!marcados.length) return fsMat;
+    var fsAssuntos = marcados.reduce(function (p, c) { return p + c; }, 0) / marcados.length;
+    var cov = Math.min(1, marcados.length / Math.max(1, Math.min(3, m.assuntos.length)));
+    return (1 - cov) * fsMat + cov * fsAssuntos;
+  };
   E.dificuldade = function (s, mid) {
-    var auto = s.perfil && s.perfil.auto ? s.perfil.auto[mid] : null;
-    var fs = SELF[auto] || 1;
-    var t = s.teste && s.teste[mid];
-    if (t && t[1] > 0) { var acc = t[0] / t[1]; var ft = 1.5 - 0.9 * acc; return 0.3 * fs + 0.7 * ft; }
-    return fs;
+    var fs = E.autoEfetiva(s, mid);
+    var t = s && s.teste && s.teste[mid];
+    var hasTest = !!(t && t[1] > 0);
+    var ft = hasTest ? (1.5 - 0.9 * (t[0] / t[1])) : fs;
+    var dm = E.desempenhoMateria(s, mid);
+    var confM = dm.tot > 0 ? Math.min(1, dm.tot / 20) : 0;
+    var fm = dm.tot > 0 ? (1.5 - 0.9 * dm.acc) : fs;
+    var wM = 0.75 * confM;
+    var wT = hasTest ? 0.70 * (1 - confM) : 0;
+    var wS = 1 - wM - wT;
+    return wS * fs + wT * ft + wM * fm;
   };
   E.fatorEnem = function (s, areaId) {
     var n = s.perfil && s.perfil.enem ? +s.perfil.enem[areaId] : 0;
@@ -220,9 +293,10 @@
     var mean = known.length ? known.reduce(function (p, c) { return p + c; }, 0) / known.length : 1;
     return (a.inc != null ? a.inc : mean) / mean;
   };
+  /* Prioridades das disciplinas objetivas (Redação tem bloco fixo toda semana fora dessa fila). */
   E.prioridades = function (s) {
-    var lista = E.materiasAtivas(s).map(function (m) { return { m: m, peso: E.pesoMateria(s, m) }; });
-    var tot = lista.reduce(function (p, c) { return p + c.peso; }, 0);
+    var lista = E.materiasAtivas(s).filter(function (m) { return m.area !== 'red'; }).map(function (m) { return { m: m, peso: E.pesoMateria(s, m) }; });
+    var tot = lista.reduce(function (p, c) { return p + c.peso; }, 0) || 1;
     lista.forEach(function (x) { x.pct = Math.round(100 * x.peso / tot); });
     return lista.sort(function (a, b) { return b.peso - a.peso; });
   };
@@ -252,20 +326,23 @@
     return E.prereqs(id).filter(function (p) { return !(E.feita(s, p) || s.ciclo.pulados.indexOf(p) >= 0); });
   };
   /* Ordena os assuntos de uma matéria:
-     - Matérias modulares (bio, geo, his, fil, soc, por): nivel crescente (1→2→3), desempate por inc decrescente.
-     - Demais matérias: nivel crescente mantendo a sequência pedagógica do mapa.
-     Sempre respeita pré-requisitos presentes na fila (e dá preferência a quem tem prereqsOk). */
+     - Sempre nivel crescente (1→2→3) e respeita pré-requisitos presentes na fila.
+     - Dentro do mesmo nível: Dificuldade (3) → neutro/Médio (2) → Domino (1).
+     - Desempate: matérias modulares por inc decrescente; demais pela ordem pedagógica do mapa. */
   function ordenarMateria(s, m, ids) {
-    var pos = {}, inc = {}, niv = {};
+    var pos = {}, inc = {}, niv = {}, dom = {};
     ids.forEach(function (id, i) {
       var x = E.assunto(id);
+      var d = E.dominioAssunto(s, id);
       pos[id] = i;
       inc[id] = (x && x.a.inc != null) ? x.a.inc : 0;
       niv[id] = (x && (x.a.nivel || x.a.trilha)) || 1;
+      dom[id] = d === 3 ? 3 : d === 1 ? 1 : 2;
     });
     var modular = !!MODULARES[m.id];
     var resto = ids.slice().sort(function (a, b) {
       if (niv[a] !== niv[b]) return niv[a] - niv[b];
+      if (dom[a] !== dom[b]) return dom[b] - dom[a];
       if (modular && inc[a] !== inc[b]) return inc[b] - inc[a];
       return pos[a] - pos[b];
     });
@@ -292,7 +369,7 @@
   }
 
   /* Fila do ciclo (sem Redação): calcula o passo pelo próximo assunto da ponta ANTES de escolher,
-     pondera por incidência e nível (Base TRI → Núcleo → 780+) e aplica fator anti-repetição de área (× 1.15).
+     pondera por incidência, nível (Base TRI → Núcleo → 780+), domínio por assunto e fator anti-repetição de área (× 1.15).
      Assuntos adiantados têm prioridade absoluta. */
   E.fila = function (s, opts) {
     opts = opts || {};
@@ -307,7 +384,7 @@
     function calcStep(l) {
       var prox = E.assunto(l.ids[0]).a;
       var niv = prox.nivel || prox.trilha || 1;
-      return 1 / (l.peso * E.incNorm(l.m, prox) * E.fatorNivel(niv));
+      return 1 / (l.peso * E.incNorm(l.m, prox) * E.fatorNivel(niv) * E.fatorAssunto(s, prox.id));
     }
     var out = [], ultimaArea = null;
     for (var guard = 0; guard < 1000; guard++) {
@@ -339,8 +416,37 @@
     var m = E.materia('red');
     var ad = s.ciclo.adiantados;
     var ids = m.assuntos.map(function (a) { return a.id; }).filter(function (id) { return E.pendente(s, id) && (!opts.apenasPublicados || E.publicada(id)); });
-    var adm = ad.filter(function (id) { return ids.indexOf(id) >= 0; });
-    return adm.concat(ids.filter(function (id) { return adm.indexOf(id) < 0; }));
+    var pos = {}, prio = {}, ta = s.testeAssuntos || {};
+    ids.forEach(function (id, i) {
+      pos[id] = i;
+      var d = E.dominioAssunto(s, id);
+      prio[id] = (ta[id] === 0 || d === 3) ? 3 : (d === 1 ? 1 : 2);
+    });
+    var resto = ids.slice().sort(function (a, b) {
+      if (prio[a] !== prio[b]) return prio[b] - prio[a];
+      return pos[a] - pos[b];
+    });
+    var ord = [], colocado = {};
+    while (resto.length) {
+      var k = -1;
+      for (var i = 0; i < resto.length; i++) {
+        var id = resto[i];
+        var livreFila = E.prereqs(id).every(function (p) { return colocado[p] || pos[p] == null; });
+        var livreGeral = E.prereqs(id).every(function (p) { return colocado[p] || E.feita(s, p) || s.ciclo.pulados.indexOf(p) >= 0; });
+        if (livreFila && livreGeral) { k = i; break; }
+      }
+      if (k < 0) {
+        for (var j = 0; j < resto.length; j++) {
+          var id2 = resto[j];
+          if (E.prereqs(id2).every(function (p) { return colocado[p] || pos[p] == null; })) { k = j; break; }
+        }
+      }
+      if (k < 0) k = 0;
+      var pick = resto.splice(k, 1)[0];
+      colocado[pick] = true; ord.push(pick);
+    }
+    var adm = ad.filter(function (id) { return ord.indexOf(id) >= 0; });
+    return adm.concat(ord.filter(function (id) { return adm.indexOf(id) < 0; }));
   };
 
   /* Uma volta = blocos de uma semana: matérias pela fila, 1 bloco de Redação no meio e a revisão no fim.
@@ -419,12 +525,26 @@
     r.melhor = Math.max(r.melhor || 0, acertos);
     r.total = total; r.tent = (r.tent || 0) + 1; r.feita = true; r.data = E.hoje(); r.min = min;
     s.missoes[id] = r;
+    var domMudanca = null;
+    if (s.perfil && s.perfil.autoAssunto && total > 0) {
+      var domAtual = E.dominioAssunto(s, id);
+      if (domAtual) {
+        var domNovo = domAtual;
+        if (acertos === total && domAtual > 1) domNovo = 1;
+        else if (acertos / total >= 0.8 && domAtual === 3) domNovo = 2;
+        if (domNovo !== domAtual) {
+          s.perfil.autoAssunto[id] = domNovo;
+          domMudanca = { domAnterior: domAtual, domNovo: domNovo };
+        }
+      }
+    }
     tirar(s.ciclo.reestudar, id); tirar(s.ciclo.adiantados, id); tirar(s.ciclo.pulados, id);
     E.marcarFeito(s, id);
     E.registrarEstudo(s);
     var x = E.assunto(id);
     if (x && x.m.area === 'red') E.marcarFeito(s, 'red-livre');
     E.garantirVolta(s);
+    return domMudanca;
   };
   /* "Estudei por fora": conclui o assunto no ciclo sem passar pela teoria nem pelas questões do site.
      Vale também para assuntos ainda não publicados. Se o aluno já tinha feito as questões antes
@@ -468,6 +588,109 @@
   /* ---------- caderno de erros (revisão espaçada: 3 → 7 → 21 → 45 dias) ---------- */
   var INTERVALOS_REV = [3, 7, 21, 45];
   E.INTERVALOS_REV = INTERVALOS_REV;
+  E.questaoDiag = function (qid) {
+    var lista = M.diagnostico || [];
+    for (var i = 0; i < lista.length; i++) if (lista[i].id === qid) return lista[i];
+    return null;
+  };
+  E.rotuloDiag = function (q) {
+    if (!q) return { materia: 'Diagnóstico', titulo: 'Questão diagnóstica', cor: '#1D2A44', assunto: null };
+    if (q.assunto && E.assunto(q.assunto)) {
+      var r = E.rotulo(q.assunto);
+      return { materia: r.materia, titulo: r.titulo, cor: r.cor, assunto: q.assunto };
+    }
+    var m = E.materia(q.materia);
+    var ar = m ? E.area(m.area) : null;
+    return { materia: m ? m.nome : 'Diagnóstico', titulo: 'Teste diagnóstico', cor: ar ? ar.cor : '#1D2A44', assunto: null };
+  };
+  E.marcarDiagVisto = function (s, qid) {
+    if (!s || !qid) return;
+    if (!Array.isArray(s.testeVistos)) s.testeVistos = [];
+    var idx = s.testeVistos.indexOf(qid);
+    if (idx >= 0) s.testeVistos.splice(idx, 1);
+    s.testeVistos.push(qid);
+    if (s.testeVistos.length > 120) s.testeVistos = s.testeVistos.slice(-120);
+  };
+  E.slotsDiagnosticoAtivos = function (s, linguaOpt) {
+    var ling = linguaOpt || E.lingua(s);
+    var mapa = {}, ordem = [];
+    (M.diagnostico || []).forEach(function (q) {
+      var m = E.materia(q.materia);
+      if (m && m.lingua && m.lingua !== ling) return;
+      var sl = q.slot || q.id;
+      if (!mapa[sl]) {
+        mapa[sl] = {
+          slot: sl,
+          rodada: q.rodada || 1,
+          materia: q.materia,
+          area: m ? m.area : '',
+          variantes: []
+        };
+        ordem.push(mapa[sl]);
+      }
+      mapa[sl].variantes.push(q);
+    });
+    return ordem;
+  };
+  E.sortearDiagnostico = function (s, rng) {
+    var rand = typeof rng === 'function' ? rng : Math.random;
+    var vistos = (s && Array.isArray(s.testeVistos)) ? s.testeVistos : [];
+    var slots = E.slotsDiagnosticoAtivos(s);
+    var porRodada = {};
+    slots.forEach(function (sl) {
+      var naoVistas = sl.variantes.filter(function (q) { return vistos.indexOf(q.id) < 0; });
+      var candidatas = naoVistas;
+      if (!candidatas.length) {
+        var ordenadas = sl.variantes.slice().sort(function (a, b) {
+          return vistos.indexOf(a.id) - vistos.indexOf(b.id);
+        });
+        candidatas = ordenadas.length >= 2 ? ordenadas.slice(0, ordenadas.length - 1) : ordenadas;
+      }
+      var pick = candidatas[Math.floor(rand() * candidatas.length)];
+      var r = pick.rodada || sl.rodada || 1;
+      if (!porRodada[r]) porRodada[r] = [];
+      porRodada[r].push(pick);
+    });
+    function areaDe(q) {
+      var m = E.materia(q.materia);
+      return m ? m.area : q.materia;
+    }
+    var rodadas = Object.keys(porRodada).map(Number).sort(function (a, b) { return a - b; });
+    var out = [];
+    rodadas.forEach(function (r) {
+      var pool = porRodada[r].slice();
+      for (var i = pool.length - 1; i > 0; i--) {
+        var j = Math.floor(rand() * (i + 1));
+        var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+      }
+      var arr = [], ultima = null;
+      while (pool.length) {
+        var cnt = {};
+        pool.forEach(function (q) { var ar = areaDe(q); cnt[ar] = (cnt[ar] || 0) + 1; });
+        var candIdx = [];
+        for (var ci = 0; ci < pool.length; ci++) {
+          if (areaDe(pool[ci]) !== ultima) candIdx.push(ci);
+        }
+        if (!candIdx.length) { arr.push(pool.shift()); ultima = areaDe(arr[arr.length - 1]); continue; }
+        var critico = -1;
+        for (var m = 0; m < candIdx.length; m++) {
+          if (cnt[areaDe(pool[candIdx[m]])] * 2 >= pool.length) { critico = candIdx[m]; break; }
+        }
+        var pickIdx = critico >= 0 ? critico : candIdx[0];
+        var item = pool.splice(pickIdx, 1)[0];
+        arr.push(item);
+        ultima = areaDe(item);
+      }
+      out = out.concat(arr);
+    });
+    return out;
+  };
+  E.addErroDiag = function (s, qid) {
+    if (!s || !E.questaoDiag(qid)) return false;
+    var key = 'diag:' + qid, velho = s.erros[key];
+    s.erros[key] = { m: 'diag', q: qid, est: 0, prox: E.somarDias(E.hoje(), INTERVALOS_REV[0]), c: (velho && velho.c) || E.hoje(), mt: (velho && velho.mt) || null };
+    return true;
+  };
   E.addErro = function (s, missao, q, motivo) {
     var key = missao + ':' + q, velho = s.erros[key];
     s.erros[key] = { m: missao, q: q, est: 0, prox: E.somarDias(E.hoje(), INTERVALOS_REV[0]), c: (velho && velho.c) || E.hoje(), mt: (velho && velho.mt) || null };
@@ -539,6 +762,18 @@
       vn: v.n, vi: v.itens.map(encId), vf: v.feitos.map(encId), er: Object.keys(s.erros).length, ed: E.errosDevidos(s).length,
       rv: s.redacao.enviadas || 0, ts: Date.now()
     };
+    if (p.autoAssunto && typeof p.autoAssunto === 'object') {
+      var dd = [], dm = [], da = [];
+      Object.keys(p.autoAssunto).forEach(function (k) {
+        var dv = +p.autoAssunto[k];
+        if (dv === 3) dd.push(encId(k));
+        else if (dv === 1) dm.push(encId(k));
+        else if (dv === 2) da.push(encId(k));
+      });
+      if (dd.length) out.dd = dd;
+      if (dm.length) out.dm = dm;
+      if (da.length) out.da = da;
+    }
     var sims = (s.simulados || []).slice().sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); }).slice(-4);
     if (sims.length) {
       out.sm = sims.map(function (x) {
@@ -598,12 +833,17 @@
       if (Object.keys(tmpE).length) enemClean = tmpE;
     }
     var tempos = { '40': '40', '60': '60', '90': '90' };
+    var autoAssuntoClean = {};
+    if (Array.isArray(p.da)) p.da.forEach(function (x) { var k = decId(x); if (k && E.assunto(k)) autoAssuntoClean[k] = 2; });
+    if (Array.isArray(p.dm)) p.dm.forEach(function (x) { var k = decId(x); if (k && E.assunto(k)) autoAssuntoClean[k] = 1; });
+    if (Array.isArray(p.dd)) p.dd.forEach(function (x) { var k = decId(x); if (k && E.assunto(k)) autoAssuntoClean[k] = 3; });
     s.perfil = {
       nome: String(p.n || '').slice(0, 120),
       lingua: p.l === 'esp' ? 'esp' : 'ing',
       dias: Math.max(1, Math.min(7, Math.round(num(p.d, 5)))),
       tempo: tempos[String(p.t)] || '60',
       auto: autoClean,
+      autoAssunto: autoAssuntoClean,
       enem: enemClean,
       metaNota: Math.max(400, Math.min(1000, Math.round(num(p.mn, 780))))
     };

@@ -178,5 +178,12 @@ html[data-theme="dark"] .m2-flash{animation-name:m2flashD}
   .prop-rodape .txt-ext{display:none}
   .tour-card{left:12px!important;right:12px;width:auto;padding:16px}
   .guia-item{min-height:52px}
+  .dom-it{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px}
+  .dom-seg{width:100%}
+  .dom-seg button{flex:1;min-height:42px;padding:8px 6px;font-size:.82rem}
+  .dom-bar-mat{padding:8px 14px}
+  .dom-mat-bts{width:100%}
+  .dom-mat-bts .btn.peq{flex:1 1 auto;min-height:36px}
+  .area-linha.diag-linha{grid-template-columns:86px minmax(0,1fr) 92px;gap:8px}
 }
 @keyframes m2sobe{from{transform:translateY(100%)}to{transform:none}}

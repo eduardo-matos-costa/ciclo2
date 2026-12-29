@@ -814,6 +814,7 @@
     '': { href: '#/', label: '← Início' },
     ciclo: { href: '#/ciclo', label: '← Meu ciclo' },
     biblioteca: { href: '#/biblioteca', label: '← Biblioteca' },
+    dominio: { href: '#/dominio', label: '← Mapa de domínio' },
     simulados: { href: '#/simulados', label: '← Simulados' },
     erros: { href: '#/erros', label: '← Erros' },
     redacao: { href: '#/redacao', label: '← Redação' }
@@ -837,6 +838,7 @@
       case 'perfil': res = A.views.onboarding(true); break;
       case 'teste': res = A.views.teste(); break;
       case 'ciclo': res = A.views.ciclo(); break;
+      case 'dominio': res = A.views.dominio ? A.views.dominio() : A.views.ciclo(); break;
       case 'biblioteca': res = A.views.biblioteca(); break;
       case 'simulados': res = A.views.simulados(); break;
       case 'missao': res = A.views.missao(arg); break;

@@ -50,8 +50,15 @@
         reg = A.S.missoes[mis.id];
         if (reg && reg.feita) tagReg = reg.total ? '<span class="tag ok">✓ já feita · 1ª tentativa ' + reg.primeira + '/' + reg.total + (reg.externo ? ' · estudou por fora' : '') + '</span>' : '<span class="tag ok">✓ estudado por fora' + (reg.fonte ? ' · ' + A.esc(reg.fonte) : '') + '</span> <span class="mute" style="font-size:.84rem">Que tal fazer as questões para conferir?</span>';
         var pend = E.pendente(A.S, mis.id);
+        var domMis = E.dominioAssunto(A.S, mis.id);
+        var tagDom = domMis === 3 ? ' <span class="tag dom-dif">🔴 Marcado como dificuldade</span>' : '';
+        var bannerDom = (domMis === 1 && pend && x.a.pub)
+          ? '<div class="dom-banner"><b>🟢 Você marcou que domina este assunto.</b> Quer ir direto para as questões ou provar com 2 questões para pular?' +
+            '<div class="acoes"><button type="button" class="btn peq" data-a="ir-praticar">Ir direto para as questões →</button>' +
+            '<button type="button" class="btn peq sec2" data-a="pular-dom">Provar com 2 questões</button></div></div>'
+          : '';
         var dicaGuia = A.tutorial && A.tutorial.htmlDicaMissao ? A.tutorial.htmlDicaMissao() : '';
-        h = dicaGuia + '<div class="m-cabeca"><div><div class="olho">Missão · cerca de ' + mis.minutos + ' min</div><h1>' + A.esc(mis.titulo) + '</h1><p class="mute">' + mis.gancho + '</p>' + tagReg +
+        h = dicaGuia + '<div class="m-cabeca"><div><div class="olho">Missão · cerca de ' + mis.minutos + ' min</div><h1>' + A.esc(mis.titulo) + '</h1><p class="mute">' + mis.gancho + '</p>' + tagReg + tagDom + bannerDom +
           (pend ? '<p style="margin:10px 0 0"><button class="linkbtn" data-a="externo">Já estudei por fora · marcar como concluído</button></p>' : '') + '</div>' + A.iconeArea(x.m.area) + '</div>' +
           '<div class="card"><span class="incid">📊 ' + ab.incidencia + '</span><h3>Por que cai</h3><p>' + ab.porque + '</p><h3 style="margin-top:16px">O que estudar primeiro</h3><ol class="lista-num">' + ab.estudar.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
           (ab.formulas ? '<div class="formulas">' + ab.formulas.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>' : '') +
@@ -90,6 +97,11 @@
           return;
         }
         var ex = e.target.closest('[data-a=externo]'); if (ex) { return A.estudeiFora(mis.id, function () { atual = 0; render(); }); }
+        var irPr = e.target.closest('[data-a=ir-praticar]'); if (irPr) { atual = ETAPAS.length - 1; return render(); }
+        var pulDom = e.target.closest('[data-a=pular-dom]');
+        if (pulDom && A.testePulo) {
+          return A.testePulo(mis.id, function (pulado) { if (pulado) A.go('/ciclo'); else render(); });
+        }
         var p = e.target.closest('[data-p]');
         if (p) {
           var destino = +p.getAttribute('data-p');
@@ -197,16 +209,17 @@
       A.guardaSaida = null;
       var tot = mis.praticar.length, ac = pratica.res.filter(Boolean).length, pct = Math.round(100 * ac / tot);
       var min = Math.max(1, Math.round((Date.now() - inicio) / 60000));
-      E.concluirMissao(A.S, mis.id, ac, tot, min);
+      var domUp = E.concluirMissao(A.S, mis.id, ac, tot, min);
       if (viaFora) { var rf = A.S.missoes[mis.id]; rf.externo = true; if (viaFora.fonte) rf.fonte = viaFora.fonte.slice(0, 40); viaFora = null; }
       A.salvar();
       var r = A.S.missoes[mis.id], prox = E.proximo(A.S);
       var msg = pct === 100 ? 'Gabaritou! Esse assunto está dominado.' : pct >= 75 ? 'Muito bem. O erro foi para o caderno e volta daqui a 3 dias.' : pct >= 50 ? 'Bom começo. Releia as pegadinhas: as questões erradas voltam em 3 dias.' : 'Este assunto pede mais uma rodada. As erradas voltam em 3 dias, e você pode marcar "Reestudar" na Biblioteca.';
+      var domUpHtml = domUp ? '<p style="margin:8px 0"><span class="tag ok">↑ Domínio atualizado: ' + E.DOMINIO[domUp.domAnterior] + ' → ' + E.DOMINIO[domUp.domNovo] + '</span></p>' : '';
       var C = 2 * Math.PI * 52;
       var proxBt = prox ? (function () { var ro = E.rotulo(prox); var href = prox === 'rev' ? '#/erros' : prox === 'red-livre' ? '#/redacao' : '#/missao/' + prox; return '<a class="btn" href="' + href + '">Próximo bloco: ' + A.esc(ro.materia) + ' →</a>'; })() : '';
       A.shell('<div class="sec resultado" style="--c:' + cor + '"><div class="card"><div class="olho">Missão concluída · ' + min + ' min</div>' +
         '<svg class="anel" viewBox="0 0 120 120"><circle class="anel-trilha" cx="60" cy="60" r="52" fill="none" stroke-width="12"/><circle id="anelp" cx="60" cy="60" r="52" fill="none" stroke="' + cor + '" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/><text class="anel-txt" x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" font-family="sans-serif">' + ac + '/' + tot + '</text></svg>' +
-        '<div class="grande">' + pct + '%</div><p>' + msg + '</p>' + (r.tent > 1 ? '<p class="mute">1ª tentativa: ' + r.primeira + '/' + tot + ' · melhor: ' + r.melhor + '/' + tot + '. O professor vê as duas.</p>' : '') +
+        '<div class="grande">' + pct + '%</div><p>' + msg + '</p>' + domUpHtml + (r.tent > 1 ? '<p class="mute">1ª tentativa: ' + r.primeira + '/' + tot + ' · melhor: ' + r.melhor + '/' + tot + '. O professor vê as duas.</p>' : '') +
         '<div class="acoes" style="justify-content:center">' + proxBt + '<button class="btn sec2" id="refazer">Refazer questões</button><a class="btn sec2" href="#/">Voltar ao início</a></div></div></div>', '');
       setTimeout(function () { var c = document.getElementById('anelp'); if (c) c.style.strokeDashoffset = (C * (1 - ac / tot)).toFixed(1); }, 60);
       if (pct >= 75) A.confete();
@@ -222,10 +235,17 @@
     var futuras = todas.filter(function (k) { return dev.indexOf(k) < 0; }).sort(function (a, b) { return s.erros[a].prox.localeCompare(s.erros[b].prox); });
     var revFeita = s.ciclo.volta && s.ciclo.volta.feitos.indexOf('rev') >= 0;
     var lista = futuras.slice(0, 10).map(function (k) {
-      var e = s.erros[k], r = E.rotulo(e.m);
+      var e = s.erros[k];
       var tagMt = e.mt && E.MOTIVOS[e.mt] ? ' <span class="tag">' + E.MOTIVOS[e.mt] + '</span>' : '';
+      if (e.m === 'diag') {
+        var dq = E.questaoDiag(e.q);
+        if (!dq) return '';
+        var rd = E.rotuloDiag(dq);
+        return '<div class="assunto"><span class="n">' + E.br(e.prox).slice(0, 5) + '</span><span class="t" style="color:' + rd.cor + '">' + A.esc(rd.materia) + ' <span style="color:var(--tinta)">· Diagnóstico · ' + A.esc(rd.titulo) + '</span>' + tagMt + '</span><span class="tag">' + ((e.est || 0) + 1) + 'ª revisão</span></div>';
+      }
+      var r = E.rotulo(e.m);
       return '<div class="assunto"><span class="n">' + E.br(e.prox).slice(0, 5) + '</span><span class="t" style="color:' + r.cor + '">' + r.materia + ' <span style="color:var(--tinta)">· ' + A.esc(r.titulo) + ' · questão ' + (e.q + 1) + '</span>' + tagMt + '</span><span class="tag">' + ((e.est || 0) + 1) + 'ª revisão</span></div>';
-    }).join('');
+    }).filter(Boolean).join('');
 
     var mot = s.motivos || {};
     var totMot = Object.keys(E.MOTIVOS).reduce(function (p, k) { return p + (mot[k] || 0); }, 0);
@@ -248,15 +268,22 @@
   };
   function revisao(chaves) {
     var s = A.S, ids = {}, i = 0, ac = 0;
-    chaves.forEach(function (k) { if (s.erros[k]) ids[s.erros[k].m] = 1; });
+    chaves.forEach(function (k) { var e = s.erros[k]; if (e && e.m && e.m !== 'diag') ids[e.m] = 1; });
     // uma missão que falhar ao carregar não derruba a revisão das outras
     Promise.all(Object.keys(ids).map(function (id) { return A.carregarMissao(id).catch(function () { return null; }); })).then(function () {
       // só fica o que ainda existe: questão apagada ou missão que não abriu sai da lista
       var perdidas = 0;
       chaves = chaves.filter(function (k) {
-        var e = s.erros[k], mis = e && window.MISSOES[e.m];
+        var e = s.erros[k];
+        if (!e) return false;
+        if (e.m === 'diag') {
+          var dq = E.questaoDiag(e.q);
+          if (!dq) { delete s.erros[k]; perdidas++; return false; }
+          return true;
+        }
+        var mis = window.MISSOES[e.m];
         var ok = !!(mis && mis.praticar && mis.praticar[e.q]);
-        if (e && mis && !ok) { delete s.erros[k]; perdidas++; } // a questão não existe mais na missão
+        if (mis && !ok) { delete s.erros[k]; perdidas++; } // a questão não existe mais na missão
         return ok;
       });
       if (perdidas) A.salvar();
@@ -267,9 +294,19 @@
       function tela() {
         if (i >= chaves.length) return fim();
         A.modoFoco = true;
-        var e = s.erros[chaves[i]], mis = window.MISSOES[e.m], q = mis.praticar[e.q], r = E.rotulo(e.m);
-        A.shell('<div class="sec" style="--c:' + r.cor + '"><div class="olho">Revisão · ' + (i + 1) + ' de ' + chaves.length + ' · ' + r.materia + '</div><div class="card" style="margin-top:12px"><div id="rq"></div><div id="rn"></div></div></div>', 'erros');
-        A.questao(document.getElementById('rq'), q, { rotulo: r.titulo }, function (ok) {
+        var e = s.erros[chaves[i]], q, r, subTitulo;
+        if (e.m === 'diag') {
+          q = E.questaoDiag(e.q);
+          r = E.rotuloDiag(q);
+          subTitulo = 'Diagnóstico · ' + r.titulo;
+        } else {
+          var mis = window.MISSOES[e.m];
+          q = mis.praticar[e.q];
+          r = E.rotulo(e.m);
+          subTitulo = r.titulo;
+        }
+        A.shell('<div class="sec" style="--c:' + r.cor + '"><div class="olho">Revisão · ' + (i + 1) + ' de ' + chaves.length + ' · ' + A.esc(r.materia) + '</div><div class="card" style="margin-top:12px"><div id="rq"></div><div id="rn"></div></div></div>', 'erros');
+        A.questao(document.getElementById('rq'), q, { rotulo: subTitulo }, function (ok) {
           if (ok) ac++; E.revisar(s, chaves[i], ok); A.salvar();
           document.getElementById('rn').innerHTML = '<div class="acoes"><button class="btn" id="rnx">' + (i + 1 < chaves.length ? 'Próxima →' : 'Concluir') + '</button></div>';
           var btnRnx = document.getElementById('rnx');

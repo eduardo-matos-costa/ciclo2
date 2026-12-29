@@ -65,9 +65,12 @@
         '<button class="opcao' + (!ob.jaFez ? ' sel' : '') + '" data-a="jafez" data-v="0"><span class="emo">🆕</span>Ainda não</button><button class="opcao' + (ob.jaFez ? ' sel' : '') + '" data-a="jafez" data-v="1"><span class="emo">📄</span>Já fiz</button></div>' +
         (ob.jaFez ? '<div class="notas">' + M.areas.map(function (a) { return '<label>' + a.curto + '<input class="campo" type="number" min="0" max="1000" data-nota="' + a.id + '" value="' + A.esc(ob.enem && ob.enem[a.id] || '') + '" placeholder="0 a 1000"></label>'; }).join('') + '</div>' : '');
     } else if (k === 'teste') {
-      var n = M.diagnostico.filter(function (q) { var m = E.materia(q.materia); return !m.lingua || m.lingua === (ob.lingua || 'ing'); }).length;
+      var linguaOb = ob.lingua || 'ing';
+      var slotsOb = E.slotsDiagnosticoAtivos(A.S, linguaOb);
+      var n = slotsOb.length;
+      var nR1 = slotsOb.filter(function (sl) { return (sl.rodada || 1) === 1; }).length;
       h = prog + '<div class="olho">Pergunta 8 de 8 · opcional</div><h2>Quer fazer um teste rápido?</h2>' +
-        '<p>São <b>' + n + ' questões estilo ENEM</b> (cerca de 15–20 minutos) cobrindo todas as suas matérias, incluindo Sociologia e ' + (ob.lingua === 'esp' ? 'Espanhol' : 'Inglês') + '. O resultado pesa mais que a autoavaliação na hora de montar o ciclo.</p>' +
+        '<p>São <b>' + n + ' questões estilo ENEM em 3 rodadas</b> (começando pela Base TRI de todas as matérias), sorteadas de um banco com variantes e ordem embaralhada a cada tentativa. Mesmo que pare após a 1ª rodada (' + nR1 + ' questões), todas as matérias já ficam calibradas — e você também pode ajustar assunto por assunto depois.</p>' +
         '<div class="opcoes"><button class="opcao" data-a="fim" data-v="teste"><span class="emo">🎯</span>Fazer o teste agora<small>recomendado</small></button><button class="opcao" data-a="fim" data-v="pular"><span class="emo">⏭</span>Pular por enquanto<small>dá para fazer depois</small></button></div>';
     }
     var nav = (k !== 'boas' && k !== 'teste') ? '<div class="acoes" style="justify-content:space-between"><button class="btn sec2" data-a="volta">← Voltar</button><button class="btn" data-a="prox" ' + (pronto() ? '' : 'disabled') + '>Continuar →</button></div>' :
@@ -113,7 +116,7 @@
     var enem = null;
     if (ob.jaFez && ob.enem) { enem = {}; Object.keys(ob.enem).forEach(function (k) { if (ob.enem[k]) enem[k] = +ob.enem[k]; }); if (!Object.keys(enem).length) enem = null; }
     var velho = A.S.perfil || {};
-    A.S.perfil = { nome: ob.nome.trim().replace(/\s+/g, ' '), lingua: ob.lingua, dias: +ob.dias, tempo: ob.tempo, auto: ob.auto, enem: enem, metaNota: +ob.metaNota || velho.metaNota || 780, criado: velho.criado || E.hoje() };
+    A.S.perfil = { nome: ob.nome.trim().replace(/\s+/g, ' '), lingua: ob.lingua, dias: +ob.dias, tempo: ob.tempo, auto: ob.auto, autoAssunto: velho.autoAssunto || {}, enem: enem, metaNota: +ob.metaNota || velho.metaNota || 780, criado: velho.criado || E.hoje() };
     if (A.S.ciclo.volta) E.recalcularVolta(A.S); else E.garantirVolta(A.S);
     A.salvar();
     montando(function () { A.go(fazerTeste ? '/teste' : '/'); });
@@ -135,21 +138,67 @@
   A.views.onboarding = function (refazer) { iniciar(refazer); render(); };
 
   /* ---------- teste diagnóstico ---------- */
+  function fmtSeg(seg) {
+    var s = Math.max(0, Math.round(seg || 0));
+    var m = Math.floor(s / 60), sc = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (sc < 10 ? '0' : '') + sc;
+  }
+  var NOME_RODADA = { 1: 'Base TRI', 2: 'Núcleo', 3: 'Aprofundamento' };
   A.views.teste = function () {
-    var qs = M.diagnostico.filter(function (q) { var m = E.materia(q.materia); return !m.lingua || m.lingua === E.lingua(A.S); });
-    var i = 0, res = {};
+    var qs = E.sortearDiagnostico(A.S);
+    var tinhaAnterior = Object.keys(A.S.teste || {}).some(function (k) { return A.S.teste[k] && A.S.teste[k][1] > 0; });
+    var i = 0, res = {}, resAssuntos = {}, temposPorMat = {}, totalSeg = 0, respTotal = 0, erradas = [];
+    var timerId = null, inicioQ = 0;
+
+    function pararTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+    function iniciarTimer() {
+      pararTimer();
+      inicioQ = Date.now();
+      var el = document.getElementById('qTimerDiag');
+      if (!el) return;
+      el.className = 'timer-q';
+      el.textContent = '⏱ 00:00 · ref 3:00';
+      timerId = setInterval(function () {
+        if (!el.isConnected) return pararTimer();
+        var seg = Math.floor((Date.now() - inicioQ) / 1000);
+        el.textContent = '⏱ ' + fmtSeg(seg) + ' · ref 3:00';
+        el.className = 'timer-q' + (seg >= 240 ? ' over' : seg >= 180 ? ' warn' : '');
+      }, 1000);
+    }
+
     A.guardaSaida = function () {
-      var resp = Object.keys(res).reduce(function (acc, k) { return acc + res[k][1]; }, 0);
-      return resp > 0 ? 'Você respondeu ' + resp + ' questão(ões) do teste diagnóstico. Se sair agora pelo menu, essas respostas não serão salvas (use "Parar o teste e usar o que já respondi" para aproveitar).' : null;
+      return respTotal > 0 ? 'Você respondeu ' + respTotal + ' questão(ões) do teste diagnóstico. Se sair agora pelo menu, essas respostas não serão salvas (use "Parar o teste e usar o que já respondi" para aproveitar).' : null;
     };
     function tela() {
       if (i >= qs.length) return fim();
       var q = qs[i], m = E.materia(q.materia), cor = E.area(m.area).cor;
-      A.shell('<div class="sec" style="--c:' + cor + '"><div class="olho">Teste diagnóstico · ' + (i + 1) + ' de ' + qs.length + '</div><div class="barra" style="margin:8px 0 18px;--c:' + cor + '"><i style="width:' + Math.round(100 * i / qs.length) + '%"></i></div>' +
-        '<div class="card"><span class="chip" style="color:' + cor + '">' + m.nome + '</span><div id="qbox" style="margin-top:10px"></div><div id="qnext"></div></div>' +
+      var rod = q.rodada || 1;
+      var nomeRod = NOME_RODADA[rod] || 'Geral';
+      var dicaRetake = (tinhaAnterior && i === 0)
+        ? '<p class="mute diag-meta">Você está refazendo o teste: ao concluir ao menos a 1ª rodada (todas as matérias), o resultado anterior é substituído.</p>'
+        : '';
+      A.shell('<div class="sec" style="--c:' + cor + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+        '<div class="olho">Teste diagnóstico · Rodada ' + rod + ' de 3 (' + nomeRod + ') · ' + (i + 1) + ' de ' + qs.length + '</div>' +
+        '<span class="timer-q" id="qTimerDiag">⏱ 00:00 · ref 3:00</span></div>' +
+        '<div class="barra" style="margin:8px 0 14px;--c:' + cor + '"><i style="width:' + Math.round(100 * i / qs.length) + '%"></i></div>' +
+        dicaRetake +
+        '<div class="card"><span class="chip" style="color:' + cor + '">' + m.nome + (q.nivel ? ' · Nível ' + q.nivel : '') + '</span><div id="qbox" style="margin-top:10px"></div><div id="qnext"></div></div>' +
         '<div class="acoes"><button class="linkbtn" id="sair">Parar o teste e usar o que já respondi</button></div></div>', '');
+      iniciarTimer();
       A.questao(document.getElementById('qbox'), q, {}, function (ok) {
-        res[q.materia] = res[q.materia] || [0, 0]; res[q.materia][1]++; if (ok) res[q.materia][0]++;
+        pararTimer();
+        E.marcarDiagVisto(A.S, q.id);
+        A.salvar();
+        var seg = Math.max(1, Math.round((Date.now() - inicioQ) / 1000));
+        totalSeg += seg;
+        respTotal++;
+        temposPorMat[q.materia] = (temposPorMat[q.materia] || 0) + seg;
+        res[q.materia] = res[q.materia] || [0, 0];
+        res[q.materia][1]++;
+        if (ok) res[q.materia][0]++;
+        else erradas.push(q.id);
+        if (q.assunto) resAssuntos[q.assunto] = ok ? 1 : 0;
         document.getElementById('qnext').innerHTML = '<div class="acoes"><button class="btn" id="nx">' + (i + 1 < qs.length ? 'Próxima →' : 'Ver resultado →') + '</button></div>';
         var btnNx = document.getElementById('nx');
         btnNx.onclick = function () { i++; tela(); };
@@ -158,12 +207,80 @@
       document.getElementById('sair').onclick = fim;
     }
     function fim() {
+      pararTimer();
       A.guardaSaida = null;
-      Object.keys(res).forEach(function (k) { A.S.teste[k] = res[k]; });
-      E.recalcularVolta(A.S); A.salvar();
-      var linhas = Object.keys(res).map(function (k) { var m = E.materia(k), r = res[k]; return '<div class="area-linha"><b>' + m.nome + '</b><div class="barra" style="--c:' + E.area(m.area).cor + '"><i style="width:' + Math.round(100 * r[0] / r[1]) + '%"></i></div><span>' + r[0] + '/' + r[1] + '</span></div>'; }).join('');
-      A.shell('<div class="sec"><div class="card resultado"><div class="olho">Teste concluído</div><h1>Seu ciclo foi ajustado 🎯</h1><p class="mute">As matérias em que você errou mais ganharam mais espaço no ciclo.</p></div><div class="card">' + (linhas || '<p>Nenhuma questão respondida.</p>') + '</div><div class="acoes"><a class="btn" href="#/">Ver meu ciclo →</a></div></div>', '');
-      if (Object.keys(res).length) A.confete();
+      var ativas = E.materiasAtivas(A.S).map(function (m) { return m.id; });
+      var cobriuTodas = ativas.every(function (id) { return !!res[id]; });
+      var antigasMantidas = [];
+      if (respTotal > 0) {
+        if (cobriuTodas || !tinhaAnterior) {
+          A.S.teste = {};
+          A.S.testeAssuntos = {};
+          Object.keys(res).forEach(function (k) { A.S.teste[k] = res[k]; });
+          Object.keys(resAssuntos).forEach(function (k) { A.S.testeAssuntos[k] = resAssuntos[k]; });
+        } else {
+          Object.keys(res).forEach(function (k) { A.S.teste[k] = res[k]; });
+          Object.keys(resAssuntos).forEach(function (k) { A.S.testeAssuntos[k] = resAssuntos[k]; });
+          antigasMantidas = ativas.filter(function (id) { return !res[id] && A.S.teste[id] && A.S.teste[id][1] > 0; });
+        }
+        A.S.testeTempo = { data: E.hoje(), totalSeg: totalSeg, mediaSeg: Math.round(totalSeg / respTotal), respondidas: respTotal };
+        E.recalcularVolta(A.S);
+        A.salvar();
+      }
+      var mediaSeg = respTotal > 0 ? Math.round(totalSeg / respTotal) : 0;
+      var ritmoMsg = respTotal > 0
+        ? '<p class="diag-meta"><b>Ritmo médio:</b> ' + fmtSeg(mediaSeg) + '/questão (' + respTotal + ' respondida' + (respTotal > 1 ? 's' : '') + ' em ' + fmtSeg(totalSeg) + ') — ' +
+          (mediaSeg <= 180 ? 'dentro da meta de 3:00/questão do ENEM.' : 'acima da referência de 3:00/questão do ENEM; vale treinar ritmo nos simulados.') + '</p>'
+        : '';
+      var avisoAntigas = antigasMantidas.length
+        ? '<div class="alerta-item warn" id="avisoRetake"><b>Teste parcial:</b> mantivemos o resultado anterior de <b>' +
+          antigasMantidas.map(function (id) { return A.esc(E.materia(id).nome); }).join(', ') +
+          '</b>.<div class="acoes" style="margin-top:8px"><button type="button" class="btn peq sec2" id="limparAntigos">Limpar resultados antigos dessas matérias</button></div></div>'
+        : '';
+      var btErros = erradas.length
+        ? '<button type="button" class="btn sec2" id="enviarErros">📒 Enviar ' + erradas.length + ' errada' + (erradas.length > 1 ? 's' : '') + ' para o Caderno de Erros</button>'
+        : '';
+      var linhas = Object.keys(res).map(function (k) {
+        var m = E.materia(k), r = res[k];
+        var tMat = temposPorMat[k] ? Math.round(temposPorMat[k] / r[1]) : 0;
+        return '<div class="area-linha diag-linha"><b>' + m.nome + '</b><div class="barra" style="--c:' + E.area(m.area).cor + '"><i style="width:' + Math.round(100 * r[0] / r[1]) + '%"></i></div><span>' + r[0] + '/' + r[1] + (tMat ? ' · ' + fmtSeg(tMat) : '') + '</span></div>';
+      }).join('');
+      A.shell('<div class="sec"><div class="card resultado"><div class="olho">' + (respTotal ? 'Teste concluído' : 'Teste encerrado') + '</div><h1>' + (respTotal ? 'Seu ciclo foi ajustado 🎯' : 'Nenhuma questão respondida') + '</h1><p class="mute">' +
+        (respTotal ? 'As matérias em que você errou mais ganharam mais espaço no ciclo. Com o tempo, seu desempenho real nas missões substitui gradualmente o diagnóstico inicial.' : 'Seu resultado anterior não foi alterado. Você pode refazer o teste quando quiser.') + '</p>' +
+        ritmoMsg + '</div>' +
+        avisoAntigas +
+        '<div class="card">' + (linhas || '<p class="mute">Nenhuma questão respondida nesta tentativa.</p>') + '</div>' +
+        '<div class="acoes">' + btErros + '<a class="btn" href="#/ciclo">Ver meu ciclo →</a><a class="btn sec2" href="#/dominio">Ajustar por assunto (Mapa de domínio)</a></div></div>', '');
+      if (respTotal) A.confete();
+      var bLimpar = document.getElementById('limparAntigos');
+      if (bLimpar) {
+        bLimpar.onclick = function () {
+          antigasMantidas.forEach(function (id) {
+            delete A.S.teste[id];
+            if (A.S.testeAssuntos) {
+              Object.keys(A.S.testeAssuntos).forEach(function (aid) {
+                var info = E.assunto(aid);
+                if (info && info.m.id === id) delete A.S.testeAssuntos[aid];
+              });
+            }
+          });
+          E.recalcularVolta(A.S); A.salvar();
+          var boxAv = document.getElementById('avisoRetake');
+          if (boxAv) { boxAv.className = 'alerta-item'; boxAv.innerHTML = '✓ Resultados antigos das matérias não respondidas foram removidos.'; }
+          A.toast('Resultados antigos removidos');
+        };
+      }
+      var bErros = document.getElementById('enviarErros');
+      if (bErros) {
+        bErros.onclick = function () {
+          var add = 0;
+          erradas.forEach(function (qid) { if (E.addErroDiag(A.S, qid)) add++; });
+          A.salvar();
+          bErros.disabled = true;
+          bErros.textContent = '✓ Adicionadas ao Caderno de Erros (' + add + ')';
+          A.toast('✓ ' + add + ' questão(ões) enviada(s) ao Caderno de Erros');
+        };
+      }
     }
     tela();
   };

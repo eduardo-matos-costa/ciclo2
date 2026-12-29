@@ -180,8 +180,8 @@
     A.shell('<div class="sec"><div class="olho">Meu ciclo · Meta ' + E.metaNota(s) + '+</div><h1>Volta ' + v.n + ' · ' + v.feitos.length + ' de ' + v.itens.length + ' blocos</h1><p class="mute">Uma volta são os blocos de uma semana: ' + s.perfil.dias + ' dias × ' + E.blocosDia(s) + ' bloco(s) por dia, com 1 bloco de Redação e a revisão no fim. Estude cada bloco aqui ou pela sua fonte (livro, aula, cursinho) e toque em "Estudei por fora". Perdeu um dia? Continue de onde parou: o ciclo não acumula atraso.</p></div>' +
       '<div class="hero" style="margin-top:0"><div>' + lista + '</div>' + A.roda(s) + '</div>' +
       '<div class="grid g2 sec"><div class="card"><h3>Próximos na fila</h3><p class="mute" style="font-size:.84rem;margin-top:-6px">"Adiantar" traz o assunto para esta volta. Já estudou por fora? Marque aqui e ele sai da fila. Para pular com teste ou reestudar, use a Biblioteca.</p>' + (prox || '<p class="mute">A fila acabou. Você chegou ao fim do conteúdo!</p>') + '</div>' +
-      '<div class="card"><h3>Suas prioridades</h3><p class="mute" style="font-size:.84rem;margin-top:-6px">Peso ajustado à sua meta (' + E.metaNota(s) + '+), dificuldade e últimos simulados.</p>' + prio + '<p class="mute" style="font-size:.84rem;margin-top:12px">Fim estimado do conteúdo: <b>' + E.br(est.fim) + '</b> (' + est.blocos + ' blocos restantes).</p>' +
-      '<div class="acoes"><a class="btn peq sec2" href="#/perfil">Refazer questionário</a><a class="btn peq sec2" href="#/teste">Refazer teste</a></div></div></div>', 'ciclo');
+      '<div class="card"><h3>Suas prioridades</h3><p class="mute" style="font-size:.84rem;margin-top:-6px">Peso ajustado à sua meta (' + E.metaNota(s) + '+), dificuldade e últimos simulados. Redação tem bloco fixo toda semana (fora dessa divisão).</p>' + prio + '<p class="mute" style="font-size:.84rem;margin-top:12px">Fim estimado do conteúdo: <b>' + E.br(est.fim) + '</b> (' + est.blocos + ' blocos restantes).</p>' +
+      (function () { var rd = E.resumoDominio(s); return '<div class="acoes"><a class="btn peq sec2" href="#/perfil">Refazer questionário</a><a class="btn peq sec2" href="#/teste">Refazer teste</a><a class="btn peq sec2" href="#/dominio">🎯 Mapa de domínio' + (rd.avaliados ? ' (' + rd.avaliados + ')' : '') + '</a></div>'; })() + '</div></div>', 'ciclo');
     A.app().onclick = function (e) {
       var b = e.target.closest('[data-a]'); if (!b) return;
       var id = b.getAttribute('data-id');
@@ -254,6 +254,7 @@
 
     A.shell('<div class="sec"><div class="olho">Biblioteca</div><h1>Mapa completo do ENEM</h1>' +
       '<p class="mute">Siga o ciclo, estude por aqui ou marque o que já estudou por fora. Os selos mostram a incidência no Dossiê ENEM 2025 (nota 1 a 10) e o nível TRI de cada assunto.</p>' +
+      '<div class="acoes" style="margin:8px 0 12px"><a class="btn peq sec2" href="#/dominio">🎯 Avaliar domínio por assunto</a></div>' +
       barraFiltros + '</div><div id="bibLista">' + renderLista() + '</div>', 'biblioteca');
 
     var inpBusca = document.getElementById('buscaBib');

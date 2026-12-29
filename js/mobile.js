@@ -14,7 +14,7 @@
   function rota() { return location.hash.replace(/^#\/?/, '').split('/'); }
 
   /* ---------- 1. rolagem ---------- */
-  var MANTER = { '': 1, ciclo: 1, biblioteca: 1, redacao: 1, enviar: 1 };
+  var MANTER = { '': 1, ciclo: 1, biblioteca: 1, dominio: 1, redacao: 1, enviar: 1 };
   var ultimaRota = null;
   A.topo = function () {
     var r = rota(), chave = r.slice(0, 2).join('/'), mesma = chave === ultimaRota;
@@ -34,7 +34,7 @@
     sino: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'
   };
   function svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[n] + '</svg>'; }
-  var NO_MAIS = { simulados: 1, redacao: 1, enviar: 1, perfil: 1, teste: 1 };
+  var NO_MAIS = { simulados: 1, redacao: 1, enviar: 1, perfil: 1, teste: 1, dominio: 1 };
 
   function op(x, ic, titulo, desc) {
     return '<button type="button" class="m2-op" data-x="' + x + '"><i aria-hidden="true">' + ic + '</i><span><b>' + titulo + '</b><small>' + desc + '</small></span></button>';
@@ -100,6 +100,7 @@
     var box = A.modal('<div class="olho">Mais opções</div><h2>Outras seções</h2>' +
       opLink('#/simulados', '📊', 'Simulados', 'Registrar notas TRI e treinar retenção') +
       opLink('#/redacao', '📝', 'Redação', 'Temas oficiais, metas, C1 a C5 e checklist') +
+      opLink('#/dominio', '🎯', 'Mapa de domínio', 'Marque dificuldade, médio ou domino por assunto') +
       opLink('#/enviar', '💬', 'Enviar ao professor', 'Progresso, plano e backup do seu progresso') +
       '<div class="m2-grupo">Ajustes</div>' +
       op('lembretes', '🔔', 'Horários e notificações', descLemb) +
@@ -194,6 +195,7 @@
     if (k === 'base') return nivel(a) === 1;
     if (k === 'top') return (a.notaInc || 0) >= 9;
     if (k === 'liberados') return !!a.pub;
+    if (k === 'dificuldade') return E.dominioAssunto(s, a.id) === 3;
     return true;
   }
   function temFiltro() { return !!F.busca || Object.keys(F.chips).some(function (k) { return F.chips[k]; }); }
@@ -214,6 +216,11 @@
     else if (st.re) out += '<span class="tag re">reestudar</span>';
     else if (st.feita) out += '<span class="tag ok">✓ ' + E.marcaFeita(s.missoes[a.id]) + '</span>';
     else if (st.volta) out += '<span class="tag re">nesta volta</span>';
+    if (!st.feita && !st.pul) {
+      var dom = E.dominioAssunto(s, a.id);
+      if (dom === 3) out += '<span class="tag dom-dif">Dificuldade</span>';
+      else if (dom === 1) out += '<span class="tag dom-ok">Domino</span>';
+    }
     if (!a.pub) out += '<span class="tag breve">questões em breve</span>';
     return out;
   }
@@ -264,7 +271,11 @@
   }
 
   function htmlChips(s) {
-    var h = CHIPS.map(function (c) {
+    var listaChips = CHIPS.slice();
+    var temDif = false;
+    cadaAssunto(s, function (_, a) { if (E.dominioAssunto(s, a.id) === 3) temDif = true; });
+    if (temDif || F.chips.dificuldade) listaChips.push(['dificuldade', '🔴 Dificuldades']);
+    var h = listaChips.map(function (c) {
       var n = 0;
       cadaAssunto(s, function (m, a) { if (passa(s, m, a, c[0]) && testa(c[0], s, a)) n++; });
       return '<button type="button" class="m2-chip" data-chip="' + c[0] + '" aria-pressed="' + !! F.chips[c[0]] + '">' + c[1] + ' <small>' + n + '</small></button>';
@@ -297,8 +308,10 @@
 
   A.views.biblioteca = function () {
     var s = A.S;
+    var rd = E.resumoDominio(s);
     A.shell('<div class="sec m2-cab" style="margin-bottom:8px"><div class="olho">Biblioteca</div><h1>Mapa completo do ENEM</h1>' +
-      '<p class="mute">Toque num assunto para estudar. No <b>⋯</b> você marca o que estudou por fora, prova que já sabe ou traz o assunto para esta volta.</p></div>' +
+      '<p class="mute">Toque num assunto para estudar. No <b>⋯</b> você marca o que estudou por fora, prova que já sabe, avalia seu domínio ou traz o assunto para esta volta.</p>' +
+      '<div class="acoes" style="margin:10px 0 6px"><a class="btn peq sec2" href="#/dominio">🎯 Avaliar domínio por assunto' + (rd.avaliados ? ' (' + rd.avaliados + ')' : '') + '</a></div></div>' +
       '<div class="m2-ferr" id="m2Ferr"><label class="m2-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
       '<input class="campo" id="buscaBib" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar assunto ou matéria" aria-label="Buscar assunto ou matéria" value="' + A.esc(F.busca) + '"></label>' +
       '<div class="m2-chips" id="m2Chips"></div><div class="m2-areas" id="m2Areas"></div></div>' +
@@ -336,10 +349,16 @@
 
   function opcoes(id) {
     var s = A.S, x = E.assunto(id); if (!x) return;
-    var a = x.a, st = estado(s, a);
+    var a = x.a, st = estado(s, a), dom = E.dominioAssunto(s, id);
     var podeFora = E.pendente(s, id) && !st.pul, podePular = a.pub && !st.feita && !st.pul;
+    var domCtrl = '<div class="dom-modal-box"><div class="m2-grupo">Meu domínio neste assunto</div><div class="dom-seg" role="group" aria-label="Meu domínio neste assunto">' +
+      [[1, 'Domino'], [2, 'Médio'], [3, 'Dificuldade']].map(function (o) {
+        var on = dom === o[0];
+        return '<button type="button" class="' + (on ? 'on dom-' + o[0] : '') + '" data-mdom="' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>';
+      }).join('') + '</div></div>';
     var h = '<div class="olho">' + A.esc(x.m.nome) + '</div><h2 style="margin-bottom:6px">' + A.esc(a.nome) + '</h2>' +
-      '<div class="m2-meta" style="margin-bottom:4px">' + selos(s, a, st) + '</div>' +
+      '<div class="m2-meta" style="margin-bottom:4px" id="m2OpSelos">' + selos(s, a, st) + '</div>' +
+      domCtrl +
       opLink('#/missao/' + id, '▶', st.feita ? 'Revisar a missão' : 'Estudar agora',
         a.pub ? 'Teoria, questões e dicas do professor.' : 'A teoria já abre. As questões entram na etapa ' + (a.etapa || x.m.etapa) + '.', true);
     if (podePular || podeFora) h += '<div class="m2-grupo">Já sei este assunto</div>';
@@ -353,6 +372,24 @@
     h += '<div class="acoes"><button type="button" class="btn sec2 full" data-x="fechar">Fechar</button></div>';
     var box = A.modal(h);
     box.addEventListener('click', function (e) {
+      var md = e.target.closest('[data-mdom]');
+      if (md) {
+        var v = +md.getAttribute('data-mdom');
+        var novo = E.dominioAssunto(A.S, id) === v ? 0 : v;
+        E.setDominioAssunto(A.S, id, novo);
+        A.salvar();
+        Array.prototype.forEach.call(box.querySelectorAll('[data-mdom]'), function (bt) {
+          var bv = +bt.getAttribute('data-mdom');
+          var on = bv === novo;
+          bt.setAttribute('aria-pressed', String(on));
+          bt.className = on ? 'on dom-' + bv : '';
+        });
+        var sEl = box.querySelector('#m2OpSelos');
+        if (sEl) sEl.innerHTML = selos(A.S, a, estado(A.S, a));
+        pintar(A.S);
+        A.toast(novo ? ('Marcado como ' + E.DOMINIO[novo]) : 'Marcação removida');
+        return;
+      }
       var b = e.target.closest('[data-x]'); if (!b) return;
       var k = b.getAttribute('data-x'), s2 = A.S;
       if (k === 'fechar') return A.fecharModal();
@@ -370,6 +407,7 @@
       '<div><span><span class="tag base">' + A.esc(nomeNivel(1)) + '</span></span><span>Questões mais fáceis. Na TRI, errar o fácil pesa muito, então estes vêm primeiro.</span></div>' +
       '<div><span><span class="tag nucleo">' + A.esc(nomeNivel(2)) + '</span></span><span>Dificuldade média. É onde a maior parte dos pontos se decide.</span></div>' +
       '<div><span><span class="tag elite">' + A.esc(nomeNivel(3)) + '</span></span><span>Questões difíceis, para quem já domina a base e mira 780 pontos ou mais.</span></div>' +
+      '<div><span><span class="tag dom-dif">Dificuldade</span></span><span>Assunto marcado no Mapa de domínio: sobe na prioridade dentro do nível.</span></div>' +
       '<div><span><span class="tag re">nesta volta</span></span><span>Já está no seu ciclo desta semana.</span></div>' +
       '<div><span><span class="tag breve">questões em breve</span></span><span>A teoria já abre. As questões entram numa próxima etapa.</span></div>' +
       '</div><div class="acoes"><button type="button" class="btn full" id="m2LegOk">Entendi</button></div>');
@@ -409,11 +447,11 @@
     });
   }
 
-  function testePulo(id) {
+  function testePulo(id, depois) {
     A.carregarMissao(id).then(function (mis) {
       var n = Math.min(2, (mis.praticar || []).length);
       if (!n) return A.toast('Este assunto ainda não tem questões para o teste.');
-      var qs = mis.praticar.slice().sort(function () { return Math.random() - 0.5; }).slice(0, n), i = 0, acertos = 0;
+      var qs = mis.praticar.slice().sort(function () { return Math.random() - .5; }).slice(0, n), i = 0, acertos = 0;
       var box = A.modal('<div class="olho">Provar que já sabe · ' + A.esc(mis.titulo) + '</div><h2>Mostre que você já sabe</h2>' +
         '<p class="mute">Acerte as ' + n + ' questões e o assunto sai do seu ciclo. Se errar, nada muda.</p><div id="pq"></div><div id="pn"></div>' +
         '<div class="acoes"><button class="linkbtn" id="pc">Cancelar</button></div>');
@@ -428,17 +466,20 @@
         });
       }
       function fim() {
-        if (acertos === n) {
+        var pulou = acertos === n;
+        var aoFechar = function () { A.fecharModal(); if (depois) depois(pulou); else redesenhar(id); };
+        if (pulou) {
           E.pular(A.S, id); A.salvar();
           box.innerHTML = '<div class="resultado"><div class="grande">' + n + '/' + n + ' ✓</div><h2>Assunto dispensado</h2><p class="mute">Ele saiu do seu ciclo. Se mudar de ideia, toque no ⋯ dele e escolha "Voltar à fila".</p><div class="acoes"><button class="btn full" id="ok">Fechar</button></div></div>';
           A.confete();
         } else {
           box.innerHTML = '<div class="resultado"><div class="grande">' + acertos + '/' + n + '</div><h2>Melhor estudar este assunto</h2><p class="mute">Ele continua no seu ciclo. Quer trazer para esta volta?</p><div class="acoes"><button class="btn" id="adi">Trazer para esta volta</button><button class="btn sec2" id="ok">Fechar</button></div></div>';
-          box.querySelector('#adi').onclick = function () { E.adiantar(A.S, id); A.salvar(); A.fecharModal(); redesenhar(id); A.toast('Trazido para esta volta'); };
+          box.querySelector('#adi').onclick = function () { E.adiantar(A.S, id); A.salvar(); aoFechar(); A.toast('Trazido para esta volta'); };
         }
-        box.querySelector('#ok').onclick = function () { A.fecharModal(); redesenhar(id); };
+        box.querySelector('#ok').onclick = aoFechar;
       }
       tela();
     }).catch(function () { A.toast('Não foi possível abrir este assunto agora.'); });
   }
+  A.testePulo = testePulo;
 })();
