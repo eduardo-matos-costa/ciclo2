@@ -285,7 +285,7 @@
         u.errosVenc || 0
       ].join(';'));
     });
-    baixarCsv(linhas, 'carteira-mentoria-promover-' + E.hoje() + '.csv');
+    baixarCsv(linhas, 'carteira-promover-enem-' + E.hoje() + '.csv');
   }
 
   function exportarCSVNuvem() {

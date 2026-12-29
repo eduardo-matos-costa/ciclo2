@@ -1,6 +1,6 @@
 /* Missão · Química 07 · Radioatividade
    Roteiro baseado na apostila de referência, com texto próprio.
-   A apostila não traz questões para este assunto: os exercícios aqui são da Mentoria, no formato do ENEM. */
+   A apostila não traz questões para este assunto: os exercícios aqui são do Promover ENEM, no formato do ENEM. */
 window.MISSOES = window.MISSOES || {};
 window.MISSOES['qui-07'] = {
   id: 'qui-07',
@@ -9,7 +9,7 @@ window.MISSOES['qui-07'] = {
   gancho: 'O que um núcleo instável emite, e em que ele se transforma depois de emitir.',
   minutos: 30,
   rotuloPratica: ' exercícios de fixação',
-  avisoPratica: 'Exercícios da Mentoria no formato do ENEM. A apostila de referência não traz questões oficiais deste assunto.',
+  avisoPratica: 'Exercícios do Promover ENEM no formato do ENEM. A apostila de referência não traz questões oficiais deste assunto.',
 
   abertura: {
     incidencia: 'Dois números resolvem qualquer equação nuclear: o número de massa (A) e o número atômico (Z)',
@@ -90,7 +90,7 @@ window.MISSOES['qui-07'] = {
   resolvidos: [
     {
       questao: {
-        ano: 'Exercício da Mentoria',
+        ano: 'Exercício Promover ENEM',
         enunciado: '<p>Areias de algumas praias do litoral do Espírito Santo contêm monazita, mineral com tório-232 (Z = 90). A radioatividade dessas areias vem principalmente do tório-232, que é emissor de partículas alfa.</p><p>O núcleo formado após uma emissão alfa do tório-232 é</p>',
         alternativas: { A: 'rádio-228 (Z = 88).', B: 'urânio-236 (Z = 92).', C: 'actínio-232 (Z = 89).', D: 'tório-228 (Z = 90).', E: 'rádio-232 (Z = 88).' },
         correta: 'A'
@@ -105,7 +105,7 @@ window.MISSOES['qui-07'] = {
     },
     {
       questao: {
-        ano: 'Exercício da Mentoria',
+        ano: 'Exercício Promover ENEM',
         enunciado: '<p>O iodo-131 é usado em medicina nuclear no diagnóstico e no tratamento de doenças da tireoide. Sua meia-vida é de aproximadamente 8 dias.</p><p>Um hospital recebe uma amostra com 100 mg de iodo-131. Depois de 24 dias, a massa de iodo-131 que ainda resta na amostra é de aproximadamente</p>',
         alternativas: { A: '50 mg.', B: '33 mg.', C: '25 mg.', D: '12,5 mg.', E: '0 mg.' },
         correta: 'D'
@@ -134,28 +134,28 @@ window.MISSOES['qui-07'] = {
 
   praticar: [
     {
-      ano: 'Exercício da Mentoria',
+      ano: 'Exercício Promover ENEM',
       enunciado: '<p>O carbono-14 (Z = 6) presente nos seres vivos decai e se transforma em nitrogênio-14 (Z = 7). Esse decaimento é a base da datação de fósseis.</p><p>A emissão que transforma o carbono-14 em nitrogênio-14 é a</p>',
       alternativas: { A: 'alfa.', B: 'beta negativa.', C: 'beta positiva.', D: 'gama.', E: 'emissão de um nêutron.' },
       correta: 'B',
       comentario: 'O número de massa ficou igual (14) e o número atômico subiu 1 (6 → 7). Isso é beta negativa: um nêutron virou próton. Alfa mudaria A em 4; beta positiva baixaria Z; gama não muda nada.'
     },
     {
-      ano: 'Exercício da Mentoria',
+      ano: 'Exercício Promover ENEM',
       enunciado: '<p>Num laboratório, uma fonte emite radiações alfa, beta e gama. Entre a fonte e um detector são colocadas, em sequência, uma folha de papel e uma placa fina de alumínio. O detector, posicionado depois da placa de alumínio, continua registrando radiação.</p><p>A radiação registrada pelo detector é a</p>',
       alternativas: { A: 'alfa, porque é a mais ionizante.', B: 'beta, porque tem carga negativa.', C: 'gama, porque é a mais penetrante.', D: 'alfa e beta, porque têm massa.', E: 'alfa, beta e gama, porque nenhuma é barrada.' },
       correta: 'C',
       comentario: 'O papel segura a alfa e o alumínio segura a beta. Só a gama, sem massa e sem carga, atravessa os dois. Ser a mais ionizante (A) é justamente o que faz a alfa parar logo.'
     },
     {
-      ano: 'Exercício da Mentoria',
+      ano: 'Exercício Promover ENEM',
       enunciado: '<p>Num sítio arqueológico foi encontrado um pedaço de carvão de uma fogueira antiga. A análise mostrou que ele tem 25% do carbono-14 que teria a madeira viva. A meia-vida do carbono-14 é de cerca de 5 730 anos.</p><p>A idade aproximada desse carvão é de</p>',
       alternativas: { A: '1 430 anos.', B: '2 865 anos.', C: '5 730 anos.', D: '11 460 anos.', E: '22 920 anos.' },
       correta: 'D',
       comentario: '100% → 50% → 25%: foram 2 meias-vidas. 2 × 5 730 = 11 460 anos. A alternativa C é de quem parou num pulo; a E, de quem contou quatro.'
     },
     {
-      ano: 'Exercício da Mentoria',
+      ano: 'Exercício Promover ENEM',
       enunciado: '<p>Numa usina nuclear, a energia vem da fissão do urânio-235, representada pela equação:</p><p class="q-eq">²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + x ¹₀n</p><p>Os nêutrons liberados atingem outros núcleos de urânio e mantêm a reação em cadeia. O valor de x é</p>',
       alternativas: { A: '1', B: '2', C: '3', D: '4', E: '5' },
       correta: 'C',
