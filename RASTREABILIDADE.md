@@ -192,10 +192,10 @@
 
 Nenhum item abaixo bloqueia a produção atual (`0c36884`); são apenas decisões e melhorias futuras para alinhar com a equipe:
 
-1. **Regenerar `apresentacao.pdf`:** o arquivo `apresentacao.pdf` na raiz ainda é o snapshot diagramado da tag `v1.0-local` (antes da camada de nuvem e das +139 questões). O `apresentacao.md` já está atualizado — falta apenas confirmar se a equipe quer reexportar o PDF.
-2. **Branch `feat/supabase-login` já mergeada:** avaliar se pode ser apagada do remoto para manter o repositório limpo (o histórico completo permanece em `main`, e `v1.0-local` segue intacta em `88afdd0`).
-3. **Domínio próprio (opcional):** hoje em `https://promover-enem.pages.dev`. Se houver compra de domínio, conectar em *Custom domains* na Cloudflare Pages e atualizar `og:url` / `og:image` se aplicável.
-4. **Checkout de pagamento futuro:** definir gateway hospedado (Asaas, Mercado Pago Checkout Pro, Stripe Checkout, Kiwify ou Hotmart) antes de criar a futura Edge Function `webhook-pagamento`.
-5. **Logo oficial em imagem (`og:image`):** se uma nova logo rasterizada (`png`/`webp`) for definida, adicionar `og:image` em `index.html` e `professor.html` e atualizar ícones PWA (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`).
-6. **Observabilidade de backup semanal:** no Supabase Free não há backup automático; definir responsável e dia fixo da semana para clicar em **"Backup completo da turma (.json)"** no painel `/professor`.
+1. **Regenerar `apresentacao.pdf` — Concluído:** reexportado em A4 editorial a partir do `apresentacao.md` atualizado (`20261229cloud8`).
+2. **Branch `feat/supabase-login` já mergeada — Concluído:** branch remota e local removidas após confirmação do dono do projeto (histórico integral preservado em `main` e tag `v1.0-local` intacta em `88afdd0`).
+3. **Domínio próprio (opcional) — Em definição:** hoje em `https://promover-enem.pages.dev`; plataforma/domínio a ser decidido posteriormente.
+4. **Checkout de pagamento futuro — Em definição:** gateway hospedado (Asaas, Mercado Pago Checkout Pro, Stripe Checkout, Kiwify ou Hotmart) será escolhido posteriormente antes da futura Edge Function `webhook-pagamento`.
+5. **Logo oficial em imagem (`og:image`) — Em definição:** se uma nova logo rasterizada (`png`/`webp`) for definida, adicionar `og:image` em `index.html` e `professor.html` e atualizar ícones PWA (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`).
+6. **Observabilidade de backup semanal — Em definição:** no Supabase Free não há backup automático; o dono do projeto avalia executar pessoalmente todo **sábado** o **"Backup completo da turma (.json)"** no painel `/professor`.
 7. **Limpeza/verificação de `data` do ENEM 2027:** atualizar `MAPA.enem.data` em `js/mapa.js` assim que o edital oficial do INEP confirmar a data exata.

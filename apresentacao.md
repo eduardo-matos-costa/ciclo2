@@ -5,9 +5,6 @@
 
 **Versão de assets atual:** `20261229cloud8` · **`MAPA.versao`:** `2026-12-29promover2` · **Produção:** `https://promover-enem.pages.dev` (`/professor` para o mentor) · **Data de referência ENEM no mapa:** `2027-11-07` (estimada, ENEM 2027) · **Operação:** PWA local-first com nuvem opcional **Supabase Free + Cloudflare Pages Free (R$ 0/mês)**, zero build · **Tag local preservada:** `v1.0-local` (`88afdd0`).
 
-> [!NOTE]
-> O arquivo `apresentacao.pdf` na raiz é o snapshot editorial gerado na tag `v1.0-local` (antes da camada de nuvem e das +139 questões). Este `apresentacao.md` e o [`RASTREABILIDADE.md`](RASTREABILIDADE.md) refletem integralmente a produção atual (`0c36884`).
-
 ---
 
 ## Sumário
@@ -129,7 +126,7 @@ ciclo2/
 ├── RASTREABILIDADE.md            # Linhagem Git, matriz RF/RNF/SEC, lotes ENEM e ADRs
 ├── README.md                     # Documentação resumida para desenvolvedores
 ├── apresentacao.md               # Esta apresentação completa em Markdown
-└── apresentacao.pdf              # Snapshot editorial em PDF (gerado na v1.0-local)
+└── apresentacao.pdf              # Versão editorial diagramada em PDF (A4, atualizada em 20261229cloud8)
 ```
 
 ### 2.3 Ordem crítica de carregamento (`index.html`)
@@ -805,7 +802,7 @@ Com **carga cheia (87 missões ativas)**, o payload gera apenas **~2.284 caracte
 Executando `node scripts/validar.js`, o QA permanente verifica:
 1. Integridade de `pub`, `inc`, `notaInc`, `nivel` e `prereqs` nos **90 assuntos**.
 2. Carga em sandbox VM de todas as **90 missões**: presença/mínimo de `abertura.formulas`, `teoria (>=3)`, `dica (>=4)`, `resolvidos (>=2)`, `pegadinhas (>=4)`, `checagem (>=4)`, `praticar (>=5)`, alternativas/gabaritos e comentários; bloqueia textos residuais de figura adaptada.
-3. Integridade de todos os `34` gráficos (`q.grafico`) e existência em disco de todas as `44` imagens (`t.imagem`/`t.imagens`/`q.imagem`).
+3. Integridade de todos os `34` gráficos (`q.grafico`) e existência em disco de todas as `63` imagens (`t.imagem`/`t.imagens`/`q.imagem`).
 4. Roundtrip completo de codificação/decodificação do **payload v3** com carga cheia (**87 missões**).
 5. Consistência exata do parâmetro `?v=` entre `index.html`, `professor.html` e `sw.js`, existência física de todos os arquivos no `CORE` e presença obrigatória dos módulos essenciais (`css/mobile.css`, `js/mobile.js`, `js/vendor/chart.umd.min.js`, `js/temas.js`, `js/temas-redacao.js`, `js/lembretes.js`, `js/tutorial.js`, `js/dominio.js`).
 6. Integridade das **13 propostas oficiais de Redação** (campos obrigatórios, ausência de campos opinativos residuais, tipos válidos e existência em disco das 13 folhas e 13 miniaturas).

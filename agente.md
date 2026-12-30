@@ -63,7 +63,7 @@
 | `AGENTS.md` | Ponteiro curto de entrada para agentes de IA |
 | `RASTREABILIDADE.md` | Matriz completa de rastreabilidade (releases Git, RF/RNF, segurança, 139 questões, contratos e ADRs) |
 | `DEPLOY_CLOUD.md` | Passo a passo de ativação e operação no Supabase Free e Cloudflare Pages Free |
-| `apresentacao.md` / `apresentacao.pdf` | Documentação completa da plataforma (`apresentacao.md` atualizado; `apresentacao.pdf` mantém snapshot editorial da `v1.0-local`) |
+| `apresentacao.md` / `apresentacao.pdf` | Documentação completa da plataforma (ambos atualizados na versão `20261229cloud8`) |
 
 ---
 

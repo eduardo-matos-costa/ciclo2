@@ -157,7 +157,7 @@ Recursos integrados: cronômetro por questão (`3:00` / `4:00`), atalhos `A–E`
 ├── DEPLOY_CLOUD.md                           # Guia de deploy e limites do plano gratuito
 ├── RASTREABILIDADE.md                        # Matriz de rastreabilidade, lotes e ADRs
 ├── apresentacao.md                           # Documentação integral em Markdown
-└── apresentacao.pdf                          # Snapshot editorial em PDF (v1.0-local)
+└── apresentacao.pdf                          # Versão editorial em PDF (A4, atualizada em 20261229cloud8)
 ```
 
 ### Ordem de carregamento dos scripts (`index.html`)
