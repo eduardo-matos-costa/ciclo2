@@ -9,9 +9,10 @@
 - **Nome:** Promover ENEM (`ciclo2`).
 - **Idioma da UI e da comunicação:** Português do Brasil (`pt-BR`).
 - **Privacidade do repositório:** **NUNCA** altere a visibilidade/privacidade do repositório no GitHub.
-- **Git seguro:** A branch `main` no commit `88afdd0` possui a tag anotada **`v1.0-local`** (última versão 100% local antes da camada de nuvem). Alterações da camada Supabase ficam em **`feat/supabase-login`** até aprovação explícita do dono do projeto para commit/merge/push.
+- **Git seguro:** A branch `main` está em **produção com a camada de nuvem Supabase** (publicada na Cloudflare Pages em `https://promover-enem.pages.dev` e `/professor`, versão `?v=20261229cloud8`). A tag anotada **`v1.0-local`** (`88afdd0`) preserva a última versão 100% local e **nunca** deve ser removida ou alterada. Para histórico detalhado, consulte [`RASTREABILIDADE.md`](./RASTREABILIDADE.md).
+- **Regra fixa de custo (R$ 0/mês):** use **somente** **Cloudflare Pages Free** + **Supabase Free** (sem add-ons, cartão de crédito, trial pago ou migração de provedor sem aprovação explícita).
 - **Segredos:** **NUNCA** grave `service_role`, tokens ou chaves privadas no frontend, em `js/config-cloud.js` ou em commits. `js/config-cloud.js` recebe apenas `url` e `anonKey` (pública).
-- **Hospedagem alvo:** **Cloudflare Pages Free** (permite uso comercial, banda e requisições estáticas ilimitadas; proíbe apenas processar cartão diretamente — pagamentos futuros devem usar checkout hospedado + webhook).
+- **Hospedagem em produção:** **Cloudflare Pages Free** (permite uso comercial, banda e requisições estáticas ilimitadas; proíbe apenas processar cartão diretamente — pagamentos futuros devem usar checkout hospedado + webhook).
 
 ---
 
@@ -32,15 +33,15 @@
 | `index.html` | Entrada do aluno (SPA + PWA) |
 | `professor.html` | Painel do mentor (modo local legado `#c=` **ou** painel autenticado em nuvem) |
 | `manifest.json` | Manifesto PWA |
-| `sw.js` | Service Worker (`CACHE`, `CORE`, cache-first para `?v=`/`/img/`, network-first para HTML) |
+| `sw.js` | Service Worker (`CACHE`, `CORE`, cache-first para `?v=`/`/img/`, network-first com `no-cache` para HTML, install redirect-safe para 308 da Cloudflare e auto-update em `controllerchange`) |
 | `css/style.css` | Estilos principais, 7 temas, All Black Alto Contraste, classes `.auth-*` e `.prof-*` |
 | `css/mobile.css` | Ajustes responsivos mobile — **ATENÇÃO: usa CRLF (`\r\n`)** |
-| `js/mapa.js` | Catálogo ENEM (`window.MAPA`): áreas, matérias, 90 assuntos, pesos, `inc`, `notaInc`, `nivel`, `prereqs` |
+| `js/mapa.js` | Catálogo ENEM (`window.MAPA`): áreas, matérias, 90 assuntos, 87 questões diagnósticas, pesos, `inc`, `notaInc`, `nivel`, `prereqs` |
 | `js/motor.js` | Núcleo lógico (`window.MOTOR`): estado, migração v2, prioridades, voltas, caderno de erros, TRI, payload v3, `E.hashConteudo`, `E.resumoCarteira`, `E.setStorageKey` |
 | `js/temas.js` | 7 predefinições de tema (`window.TEMAS`), cores fixas do ENEM e cores de gráficos |
 | `js/config-cloud.js` | Configuração pública `window.PROMOVER_CLOUD_CONFIG` (`url`, `anonKey`, `modoVisitante`) |
 | `js/supabase-lite.js` | Cliente REST Supabase (`window.SUPABASE_LITE`): Auth, auto-refresh com mutex, PostgREST, RPC e Edge Functions |
-| `js/cloud.js` | Camada local-first (`window.CLOUD`): login, cadastro 1º acesso, troca obrigatória de senha, tela pendente/pausado, migração do legado, conflito otimista, debounce 4s, sync online/visibility |
+| `js/cloud.js` | Camada local-first (`window.CLOUD`): login, cadastro 1º acesso, troca obrigatória de senha, teste 3 dias + expiração em sessão, migração do legado, `baixarVersaoRemota()` (otimização de egress), conflito otimista, debounce 4s, sync online/visibility |
 | `js/ui.js` | Utilitários de UI (`window.APP`): `A.salvar(opts)` (funil único), `A.shell`, modais, toast, `#btnConta` |
 | `js/temas-redacao.js` | 13 propostas oficiais de redação do ENEM (2020–2026) — folhas reais do PDF |
 | `js/lembretes.js` | Rotina de estudo/redação e notificações |
@@ -53,14 +54,16 @@
 | `js/mobile.js` | Shell/tabbar mobile e menu "Mais" — **ATENÇÃO: usa CRLF (`\r\n`)** |
 | `js/app.js` | Views `redacao`, `enviar`, `erros`, roteador hash `A.router()` e boot via `CLOUD.iniciarApp` |
 | `js/professor.js` | Painel do mentor (4 abas na nuvem + fallback legado `#c=...`) |
-| `missoes/<id>.js` | 90 módulos de conteúdo (`window.MISSOES[id]`), com teoria, fórmulas, dicas, resolvidos, pegadinhas, checagem e praticar |
-| `img/` | Ícones PWA, ilustrações de teoria/questões e folhas/thumbs de redação (`img/redacao/`) |
+| `missoes/<id>.js` | 90 módulos de conteúdo (`window.MISSOES[id]`): 224 resolvidos + 560 praticar (todas as 355 questões ENEM da apostila cobertas), teoria, fórmulas, dicas, pegadinhas e checagem |
+| `img/` | Ícones PWA, 63 ilustrações de teoria/questões (`54 WebP` + `9 SVG`) e 13 folhas/thumbs de redação (`img/redacao/`) |
 | `supabase/schema.sql` | Schema idempotente Postgres, triggers, RLS e RPC `salvar_estado_aluno` |
 | `supabase/functions/cadastro-aluno/index.ts` | Edge Function pública (`--no-verify-jwt`) para cadastro sem SMTP |
 | `supabase/functions/mentor-alunos/index.ts` | Edge Function autenticada do mentor (8 ações administrativas) |
 | `scripts/validar.js` | Script permanente de QA (conteúdo, imagens, payload v3, `?v=`, `sw.js CORE`, arquivos obrigatórios) |
-| `DEPLOY_CLOUD.md` | Passo a passo de ativação no Supabase e Cloudflare Pages |
-| `apresentacao.md` / `apresentacao.pdf` | Documentação completa da plataforma (gerada antes da camada de nuvem) |
+| `AGENTS.md` | Ponteiro curto de entrada para agentes de IA |
+| `RASTREABILIDADE.md` | Matriz completa de rastreabilidade (releases Git, RF/RNF, segurança, 139 questões, contratos e ADRs) |
+| `DEPLOY_CLOUD.md` | Passo a passo de ativação e operação no Supabase Free e Cloudflare Pages Free |
+| `apresentacao.md` / `apresentacao.pdf` | Documentação completa da plataforma (`apresentacao.md` atualizado; `apresentacao.pdf` mantém snapshot editorial da `v1.0-local`) |
 
 ---
 
@@ -126,11 +129,13 @@
 
 ## 6. Arquitetura em Nuvem (Supabase — Pré-liberação + Fila de Aprovação)
 
-### Fluxo de conta (sem depender de SMTP)
+### Fluxo de conta (sem depender de SMTP) e otimização de egress
 - A tela de login (`js/cloud.js`) possui abas **`Entrar`** e **`Criar conta (1º acesso)`**.
 - O cadastro chama a Edge Function pública **`cadastro-aluno`** (`--no-verify-jwt`), que valida nome completo (≥2 palavras), e-mail e senha (6–72 caracteres), cria o usuário com `email_confirm: true` e verifica `public.alunos_autorizados`:
-  - E-mail pré-liberado (`ativo = true`) → `status_acesso = 'ativo'` confirmado (`origem_acesso = 'pre_liberado'`).
-  - E-mail não pré-liberado → `status_acesso = 'ativo'` automaticamente por **3 dias** (`origem_acesso = 'teste_3d'`, `acesso_ate = now() + 72h`). Se o mentor não confirmar em 3 dias, o acesso é bloqueado pelo RLS e marcado como `'cancelado'` ao abrir o painel (progresso preservado).
+  - E-mail pré-liberado (`ativo = true`) → `status_acesso = 'ativo'` confirmado (`origem_acesso = 'pre_liberado'`, `acesso_ate = null` ou validade da lista).
+  - E-mail não pré-liberado → `status_acesso = 'ativo'` automaticamente por **3 dias** (`origem_acesso = 'teste_3d'`, `acesso_ate = now() + 72h`). Se o mentor não confirmar em 3 dias, o acesso é bloqueado pelo RLS, encerrado em sessão pelo `js/cloud.js` e marcado como `'cancelado'` ao abrir o painel `/professor` (progresso preservado). Ao confirmar em `/professor` (`aprovar_aluno`), `acesso_ate` vira **`NULL`** (acesso definitivo).
+- **Economia de egress Supabase Free:** `baixarVersaoRemota()` em `js/cloud.js` consulta apenas `versao`, `conteudo_hash` e `updated_at` antes de baixar o `estado_json` completo — reduzindo ~95% das leituras em sessões recorrentes.
+- **URL limpa na Cloudflare Pages:** `professor.html` redireciona (308) para `/professor`. Por isso o `sw.js` usa `fetch` redirect-safe no `install`, `cache: 'no-cache'` em navegações e `updateViaCache: 'none'` com reload automático em `controllerchange`.
 - **Em Authentication → Providers → Email no Supabase**, mantenha *"Enable Sign Ups"* **desligado** para impedir criação direta fora da Edge Function.
 - **Pronto para pagamentos futuros:** colunas `status_acesso`, `acesso_ate` e `gateway_id` já existem em `alunos_autorizados` e `perfis` para conexão futura com checkout hospedado + webhook (Asaas, Mercado Pago, Stripe, Kiwify).
 
@@ -164,6 +169,7 @@
 10. **Propostas de redação:** `js/temas-redacao.js` deve manter exatamente as 13 propostas oficiais do PDF, **sem** campos opinativos (`repertorios`, `alertaC2`, `recorte`, `pecas`, `eixo`). O validador falha se eles existirem.
 11. **Roteador hash (`js/app.js`):** ignore hashes OAuth/erro (`#access_token=`, `#refresh_token=`, `#error=`) para não cair erroneamente na rota padrão.
 12. **Isolamento por conta:** nunca misture dados de contas diferentes nem sobrescreva `promover_enem_v1` ao logar em conta nuvem.
+13. **Append-only em `praticar` e figuras reais:** ao acrescentar novas questões em `missoes/<id>.js`, adicione **sempre ao final** do array para não deslocar chaves `s.erros["mid:qIdx"]` já salvas pelos alunos. Nunca escreva `"figura original"`, `"substituída pela descrição"`, `"descrição da figura"` ou `"imagem original"` (`scripts/validar.js` falha) — use `.webp` real em `img/missoes/<id>/...`, `<table class="tab">` ou `q.grafico`.
 
 ---
 
@@ -197,7 +203,7 @@
    ```bash
    node scripts/validar.js
    ```
-   Deve retornar `"status": "OK"` (90 assuntos, 465 questões praticar, 180 resolvidos, 13 temas de redação, `?v=` consistente entre `index.html`/`professor.html`/`sw.js`, arquivos do `CORE` e arquivos de nuvem/documentação presentes).
+   Deve retornar `"status": "OK"` (**90 assuntos**, **560 questões praticar**, **224 resolvidos**, **63 imagens**, **34 gráficos**, **13 temas de redação**, `?v=20261229cloud8` consistente entre `index.html`/`professor.html`/`sw.js`, arquivos do `CORE` e arquivos de nuvem/documentação presentes).
 3. **Verificação visual e funcional:**
    - Testar **desktop (`1280×800`)** e **mobile (`390×844`)**.
    - Testar tema claro e **All Black · Alto Contraste**.

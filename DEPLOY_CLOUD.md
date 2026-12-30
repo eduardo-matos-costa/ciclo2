@@ -2,6 +2,12 @@
 
 Tempo estimado: **~10 minutos**. Custo inicial: **R$ 0/mês** dentro das regras de uso comercial do Cloudflare Pages Free e do Supabase Free (ideal para 50 a 300+ alunos/dia).
 
+> **Status atual (em produção):** a camada de nuvem já está **ativa em `main`** (commit `0c36884`, `?v=20261229cloud8`) no projeto Supabase Free (`sa-east-1`, São Paulo) e publicada na Cloudflare Pages Free:
+> - **App do aluno:** `https://promover-enem.pages.dev`
+> - **Painel do mentor:** `https://promover-enem.pages.dev/professor` (`/professor.html` redireciona via 308 para `/professor`)
+> - **Tag local preservada:** `v1.0-local` (`88afdd0`) — última versão 100% local antes da nuvem.
+> - **Documentação relacionada:** [`agente.md`](agente.md) (regras e arquitetura) · [`RASTREABILIDADE.md`](RASTREABILIDADE.md) (histórico completo, requisitos, segurança e ADRs).
+
 > **Modo local preservado:** enquanto `js/config-cloud.js` estiver com `url` e `anonKey` vazias, o app funciona **100% no modo local** (igual à tag `v1.0-local`). A nuvem só liga quando você preencher as duas chaves públicas.
 
 ---
@@ -103,7 +109,18 @@ Depois faça `git commit` e `git push` na branch que será publicada.
 
 ---
 
-## Passo 7 — Como gerenciar os 50 alunos no dia a dia
+## Operação e Limites do Plano Gratuito (Custo R$ 0/mês)
+
+- **Regra fixa de custo:** este projeto opera exclusivamente em **Cloudflare Pages Free** + **Supabase Free**. Nunca ative add-ons, cartão de crédito ou trials pagos.
+- **Pausa automática do Supabase Free:** projetos gratuitos pausam após **7 dias sem atividade**. Caso aconteça, basta abrir o painel do Supabase e clicar em **Restore project** (nenhum dado é perdido).
+- **Backup semanal obrigatório:** o plano Supabase Free **não** oferece backup automático diário. Clique em **Backup completo da turma (.json)** na aba `👥 Turma` do painel `/professor` toda semana e guarde em local seguro.
+- **Economia de egress já ativa:** `baixarVersaoRemota()` em `js/cloud.js` verifica `versao`/`conteudo_hash` antes de baixar o `estado_json` completo (~95% menos leitura em reaberturas).
+- **Domínio próprio (opcional):** use `*.pages.dev` gratuitamente até decidir conectar domínio próprio em *Custom domains* na Cloudflare Pages.
+- **Redirect 308 da Cloudflare + Cache PWA:** `sw.js` usa `fetch` redirect-safe no `install`, `no-cache` para navegações HTML e `updateViaCache: 'none'` com reload automático ao ativar nova versão `?v=`.
+
+---
+
+## Passo 7 — Como gerenciar os alunos no dia a dia
 
 1. Acesse `https://seu-dominio/professor.html` e entre com sua conta de mentor.
 2. **Aba `✅ E-mails pré-liberados`:** cole os 50 e-mails (um por linha ou separados por vírgula), defina uma validade opcional e clique em **Liberar e-mails**. Quando esses alunos acessarem **"Criar conta"** na tela de login, eles entram **na hora**.

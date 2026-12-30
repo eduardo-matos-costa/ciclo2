@@ -3,7 +3,10 @@
 > **Guia técnico, pedagógico e funcional integral da plataforma.**
 > Este documento explica absolutamente tudo o que existe na plataforma **Promover ENEM**: proposta pedagógica, arquitetura, código, algoritmos matemáticos, mapa curricular completo (90 missões), diagnóstico adaptativo, mapa de domínio, simulados e curva TRI, redação oficial (2020–2026), rotina com notificações, tutorial, sistema de 7 temas (incluindo **All Black · Alto Contraste**), painel do professor e guias práticos de uso.
 
-**Versão de assets atual:** `20261229temas1` · **Data de referência ENEM no mapa:** `2027-11-07` (estimada, ENEM 2027) · **Tamanho total do projeto:** ~11 MB (incluindo todas as folhas oficiais WebP em alta resolução) · **Licença / Operação:** 100% client-side, zero servidor, zero build, privacidade local-first.
+**Versão de assets atual:** `20261229cloud8` · **`MAPA.versao`:** `2026-12-29promover2` · **Produção:** `https://promover-enem.pages.dev` (`/professor` para o mentor) · **Data de referência ENEM no mapa:** `2027-11-07` (estimada, ENEM 2027) · **Operação:** PWA local-first com nuvem opcional **Supabase Free + Cloudflare Pages Free (R$ 0/mês)**, zero build · **Tag local preservada:** `v1.0-local` (`88afdd0`).
+
+> [!NOTE]
+> O arquivo `apresentacao.pdf` na raiz é o snapshot editorial gerado na tag `v1.0-local` (antes da camada de nuvem e das +139 questões). Este `apresentacao.md` e o [`RASTREABILIDADE.md`](RASTREABILIDADE.md) refletem integralmente a produção atual (`0c36884`).
 
 ---
 
@@ -23,6 +26,7 @@
 12. [Sistema de Temas (7 Predefinições + All Black), Acessibilidade e Camada Mobile](#12-sistema-de-temas-7-predefinições--all-black-acessibilidade-e-camada-mobile)
 13. [Comunicação com o Mentor, Backup JSON, Payload v3 e Página do Professor](#13-comunicação-com-o-mentor-backup-json-payload-v3-e-página-do-professor)
 14. [Qualidade (QA), Execução Local, Publicação e Guias Práticos](#14-qualidade-qa-execução-local-publicação-e-guias-práticos)
+15. [Camada de Nuvem (Supabase + Cloudflare Pages Free), Acesso de 3 Dias e Rastreabilidade](#15-camada-de-nuvem-supabase--cloudflare-pages-free-acesso-de-3-dias-e-rastreabilidade)
 
 ---
 
@@ -37,7 +41,7 @@ A **Promover ENEM** (`ciclo2`) é uma aplicação web estática progressiva (**P
 - **Autonomia com *"Estudei por fora"*:** o aluno pode aprender a teoria pela apostila, cursinho, YouTube ou livro e apenas marcar a conclusão no site (ou pular direto para as questões, ou provar domínio com 2 questões).
 - **Aprendizagem ativa e revisão espaçada:** todo erro vai automaticamente para o **Caderno de Erros** com agenda de revisão **3 → 7 → 21 → 45 dias** e registro opcional da causa do erro (`Faltou conteúdo`, `Interpretação`, `Desatenção/conta`, `Faltou tempo`).
 - **Calibração contínua em 4 fontes:** autoavaliação inicial por matéria, **Mapa de Domínio** opcional assunto por assunto, **Teste Diagnóstico** com decaimento progressivo, desempenho real nas missões e últimos **3 simulados** registrados.
-- **Privacidade local-first e custo zero de infraestrutura:** não exige login, banco de dados nem servidor backend. Todos os dados vivem no `localStorage` do próprio aparelho, com backup em `.json` e compartilhamento compactado via WhatsApp (payload v3 verificado por hash).
+- **Privacidade local-first e custo zero de infraestrutura:** funciona 100% offline/local quando sem configuração de nuvem (`v1.0-local`) e, em produção, sincroniza via **Supabase Free** + **Cloudflare Pages Free (R$ 0/mês)** com bloqueio RLS, teste automático de 3 dias e backup completo `.json`.
 
 ### Acervo oficial e métricas verificadas
 
@@ -52,12 +56,12 @@ A **Promover ENEM** (`ciclo2`) é uma aplicação web estática progressiva (**P
 | **Cartões de teoria** | **270** | 3 cartões diretos por missão com box *"GUARDE ISTO"* |
 | **Fórmulas e quadros-chave** | **408** | Agregados também no modal *Fórmulas / Quadros* da Biblioteca |
 | **Dicas do Prof + Mnemônicos** | **360 + 90** | 4 atalhos de resolução e 1 mnemônico por missão |
-| **Exercícios resolvidos** | **180** | 2 por missão, com passos revelados sob demanda + atalho |
+| **Exercícios resolvidos** | **224** | Mínimo 2 por missão (+44 adicionados da apostila), com passos revelados sob demanda + atalho |
 | **Pegadinhas da prova** | **360** | 4 confusões clássicas em acordeão por missão |
 | **Itens de checagem (30s)** | **360** | 4 verificações rápidas antes de marcar a alternativa |
-| **Questões de prática** | **465** | Todas com gabarito comentado e distratores explicados |
+| **Questões de prática** | **560** | Todas com gabarito comentado (+95 da apostila; **352** ENEM oficiais + **3** redações adaptadas = **100%** da apostila) |
 | **Banco diagnóstico inicial** | **87** | **29 slots × 3 variantes calibradas** (**81 ativas** por idioma; **27 por tentativa**) |
-| **Ilustrações das missões** | **44** | **35 WebP** + **9 diagramas SVG** com zoom em tela cheia |
+| **Ilustrações das missões** | **63** | **54 WebP** + **9 diagramas SVG** com zoom em tela cheia |
 | **Gráficos interativos (`q.grafico`)** | **34** | Renderizados localmente via Chart.js (com fallback em tabela HTML) |
 | **Propostas oficiais de Redação** | **13** | ENEM 2020–2026 (1ª, 2ª Aplicação e Belém/PA) em folhas WebP + miniaturas |
 | **Checklist de Redação + Repertório** | **20 + 9** | 20 itens de autocorreção (inclui nota zero) e 9 repertórios coringa |
@@ -80,40 +84,52 @@ A **Promover ENEM** (`ciclo2`) é uma aplicação web estática progressiva (**P
 
 ```text
 ciclo2/
-├── index.html                    # App principal do aluno (52 linhas)
-├── professor.html                # Página do professor / mentor (26 linhas)
+├── index.html                    # App principal do aluno (SPA + PWA + Open Graph)
+├── professor.html                # Página do professor / mentor (nuvem ou legado #c=)
 ├── manifest.json                 # Manifesto PWA (standalone, ícones, cores)
-├── sw.js                         # Service Worker (84 linhas, cache promover-enem-20261229temas1)
+├── sw.js                         # Service Worker (cache promover-enem-20261229cloud8, redirect-safe)
 ├── css/
-│   ├── style.css                 # Estilos base, tokens fixos/adaptáveis, 7 temas e seletor (656 linhas)
-│   └── mobile.css                # Camada responsiva <=760px, Biblioteca v2, tabbar e bottom sheets (189 linhas)
+│   ├── style.css                 # Estilos base, tokens fixos/adaptáveis, 7 temas, auth e painel mentor
+│   └── mobile.css                # Camada responsiva <=760px, Biblioteca v2, tabbar e bottom sheets (CRLF)
 ├── js/
-│   ├── mapa.js                   # Dados do ENEM, áreas, pesos TRI, 12 matérias, 90 assuntos e 87 diag (529 linhas)
-│   ├── motor.js                  # Motor matemático, estado, voltas, erros, TRI, payload v3 e backup (1.004 linhas)
+│   ├── mapa.js                   # Dados do ENEM, áreas, pesos TRI, 12 matérias, 90 assuntos e 87 diag
+│   ├── motor.js                  # Motor matemático, estado, voltas, erros, TRI, hash estável e payload v3
 │   ├── vendor/chart.umd.min.js   # Chart.js 4.4.7 local para gráficos offline
-│   ├── temas.js                  # Catálogo de 7 temas, troca ao vivo, meta theme-color e modal (388 linhas)
-│   ├── ui.js                     # Shell, modal, confirmação, toast, confete, zoom, Chart.js, questão (598 linhas)
-│   ├── temas-redacao.js          # 13 propostas oficiais ENEM 2020–2026 em imagem (123 linhas)
-│   ├── lembretes.js              # Rotina de estudo/redação, notificações Web/PWA e exportação .ics (556 linhas)
-│   ├── tutorial.js               # Primeiros passos, dica na 1ª missão e tour spotlight de 5 passos (475 linhas)
-│   ├── onboarding.js             # Questionário inicial de 8 passos e teste diagnóstico de 3 rodadas (287 linhas)
-│   ├── painel.js                 # Início, Meu ciclo, Biblioteca base e modais de fórmulas/pulo (315 linhas)
-│   ├── missao.js                 # Player de 6 etapas e Caderno de Erros (326 linhas)
-│   ├── simulados.js              # Registro TRI, gráficos, maior retorno TRI e Mini-Simulado (459 linhas)
-│   ├── dominio.js                # Mapa de Domínio opcional por assunto e matéria (315 linhas)
-│   ├── mobile.js                 # Sobrescritas mobile: rolagem, tabbar, Mais, bottom sheet, Biblioteca v2 (484 linhas)
-│   ├── app.js                    # Redação C1–C5, leitor oficial com zoom, Enviar/Backup e roteador (880 linhas)
-│   └── professor.js              # Decodificador v3, carteira local, 5 alertas, gráficos e CSV (393 linhas)
+│   ├── temas.js                  # Catálogo de 7 temas, troca ao vivo, meta theme-color e modal
+│   ├── config-cloud.js           # Configuração pública Supabase (url, anonKey, modoVisitante)
+│   ├── supabase-lite.js          # Cliente REST/Auth/RPC/Edge Functions próprio (zero CDN)
+│   ├── cloud.js                  # Sync local-first, baixarVersaoRemota, teste 3d, login e expiração
+│   ├── ui.js                     # Shell, modal, confirmação, toast, confete, zoom, Chart.js, questão
+│   ├── temas-redacao.js          # 13 propostas oficiais ENEM 2020–2026 em imagem
+│   ├── lembretes.js              # Rotina de estudo/redação, notificações Web/PWA e exportação .ics
+│   ├── tutorial.js               # Primeiros passos, dica na 1ª missão e tour spotlight de 5 passos
+│   ├── onboarding.js             # Questionário inicial de 8 passos e teste diagnóstico de 3 rodadas
+│   ├── painel.js                 # Início, Meu ciclo, Biblioteca base e modais de fórmulas/pulo
+│   ├── missao.js                 # Player de 6 etapas e Caderno de Erros
+│   ├── simulados.js              # Registro TRI, gráficos, maior retorno TRI e Mini-Simulado
+│   ├── dominio.js                # Mapa de Domínio opcional por assunto e matéria
+│   ├── mobile.js                 # Sobrescritas mobile: rolagem, tabbar, Mais, bottom sheet (CRLF)
+│   ├── app.js                    # Redação C1–C5, leitor oficial com zoom, Enviar/Backup e roteador
+│   └── professor.js              # Painel do mentor autenticado (4 abas) + fallback legado #c=
 ├── img/
 │   ├── icon.svg, icon-192.png, icon-512.png, apple-touch-icon.png
-│   ├── missoes/                  # 28 pastas com 44 ilustrações (35 WebP + 9 SVG)
+│   ├── missoes/                  # 63 ilustrações (54 WebP + 9 SVG)
 │   └── redacao/                  # 13 folhas WebP + thumb/ (13 miniaturas WebP)
-├── missoes/                      # 90 arquivos JS independentes carregados sob demanda (lazy script injection)
+├── missoes/                      # 90 arquivos JS independentes (224 res / 560 prat)
+├── supabase/
+│   ├── schema.sql                # Schema Postgres, RLS, triggers e RPC salvar_estado_aluno
+│   └── functions/
+│       ├── cadastro-aluno/       # Edge Function pública (--no-verify-jwt) sem SMTP
+│       └── mentor-alunos/        # Edge Function autenticada do mentor (8 ações)
 ├── scripts/
-│   └── validar.js                # QA automatizado de todas as missões, mídias, payload v3, SW e temas (163 linhas)
+│   └── validar.js                # QA automatizado de todas as missões, mídias, payload v3, SW e nuvem
+├── AGENTS.md                     # Ponteiro rápido para agentes de IA
+├── agente.md                     # Regras invioláveis e arquitetura detalhada
+├── DEPLOY_CLOUD.md               # Deploy e limites do plano gratuito (R$ 0)
+├── RASTREABILIDADE.md            # Linhagem Git, matriz RF/RNF/SEC, lotes ENEM e ADRs
 ├── README.md                     # Documentação resumida para desenvolvedores
 ├── apresentacao.md               # Esta apresentação completa em Markdown
-└── apresentacao.pdf              # Versão editorial diagramada em PDF (A4)
+└── apresentacao.pdf              # Snapshot editorial em PDF (gerado na v1.0-local)
 ```
 
 ### 2.3 Ordem crítica de carregamento (`index.html`)
@@ -121,11 +137,11 @@ ciclo2/
 A arquitetura estende progressivamente os globais `window.MAPA`, `window.MOTOR`, `window.TEMAS` e `window.APP`:
 
 1. `js/mapa.js` → `js/motor.js` → `js/vendor/chart.umd.min.js` (`defer`)
-2. `js/temas.js` *(aplica imediatamente o tema salvo para evitar flash visual branco)*
+2. `js/temas.js` *(aplica imediatamente o tema salvo)* → `js/config-cloud.js` → `js/supabase-lite.js` → `js/cloud.js`
 3. `js/ui.js` → `js/temas-redacao.js` → `js/lembretes.js` → `js/tutorial.js`
 4. `js/onboarding.js` → `js/painel.js` → `js/missao.js` → `js/simulados.js` → `js/dominio.js`
 5. `js/mobile.js` *(estende `A.shell`, `A.modal`, `A.topo` e substitui `A.views.biblioteca`, expondo `A.testePulo`)*
-6. `js/app.js` *(adiciona `A.views.redacao`, `A.views.enviar`, inicia o roteador e `A.lembretes.iniciar()`, marca `window.APP_OK = true`)*
+6. `js/app.js` *(adiciona `A.views.redacao`, `A.views.enviar`, inicia via `CLOUD.iniciarApp`, ativa `A.lembretes.iniciar()`, marca `window.APP_OK = true`)*
 
 Em `index.html` existe ainda um **salvaguarda de inicialização** (`window.__erroSite`): se qualquer erro de script ocorrer ou o app não sinalizar `window.APP_OK` em 8 segundos, uma mensagem legível orienta o aluno a recarregar ou enviar um print ao professor.
 
@@ -151,12 +167,16 @@ Todas as telas usam hash routing (`#/...`) em `js/app.js`:
 - **`A.origemMissao`:** guarda de qual seção o aluno abriu a missão (`← Início`, `← Meu ciclo`, `← Biblioteca`, `← Mapa de domínio`, etc.) para que o botão de retorno no topo do player volte exatamente ao ponto de origem.
 - **`A.modoFoco`:** no celular (`<= 760px`), oculta automaticamente a barra inferior durante missões, revisões, teste diagnóstico e mini-simulados para evitar toques acidentais.
 
-### 2.5 Persistência no `localStorage` (4 chaves)
+### 2.5 Persistência no `localStorage` (8 chaves)
 
 | Chave | Escopo | Conteúdo salvo |
 |---|---|---|
-| `promover_enem_v1` | App do aluno | Estado completo (`versaoSchema: 2`), automaticamente completado por `E.migrar(s)` sem apagar dados antigos |
-| `promover_prof_v1` | Página do professor | Carteira local de mentorados (nome, meta, último código, até 10 snapshots por aluno) |
+| `promover_enem_v1` | App do aluno (legado) | Estado local legado (também oferecido na migração ao primeiro login em nuvem) |
+| `promover_enem_u_<uid>` | App do aluno (nuvem) | Estado isolado por conta autenticada (`versaoSchema: 2`) |
+| `promover_sync_u_<uid>` | App do aluno (nuvem) | Metadados de sync (`{ versao, hash, dirty, lastSyncAt }`) |
+| `promover_perfil_u_<uid>` | App do aluno (nuvem) | Cache offline do perfil para abertura instantânea |
+| `promover_auth_v1` | App do aluno / mentor | Sessão JWT Supabase (`access_token`, `refresh_token`, `expires_at`, `user`) |
+| `promover_prof_v1` | Página do professor | Carteira local de mentorados (somente no modo legado `#c=...`) |
 | `promover_tema` | Compartilhada (aluno + prof) | ID da predefinição ativa (`allblack`, `light`, `sepia`, `menta`, `dark`, `oceano` ou `roxo`) |
 | `promover_guia_v1` | App do aluno | Flags leves do tutorial (`tourVisto`, `cardDispensado`, `dicaMissaoVista`, `abriuMissao`, `horarioToc`, `celebrou`) |
 
@@ -201,16 +221,16 @@ Todas as telas usam hash routing (`#/...`) em `js/app.js`:
 | `mat` | **Matemática** | Matemática | 100,0% | 11 | 4 / 4 / 3 | 22 | 55 | 43 | 4 | 2 |
 | `red` | **Redação** | Redação | 100,0% | 5 | 2 / 3 / 0 | 10 | 25 | 15 | 0 | 0 |
 | `por` | **Português** | Linguagens | 88,9% | 10 | 5 / 5 / 0 | 20 | 57 | 39 | 0 | 7 |
-| `fis` | **Física** | Ciências da Natureza | 33,3% | 8 | 1 / 3 / 4 | 16 | 40 | 28 | 7 | 6 |
+| `fis` | **Física** | Ciências da Natureza | 33,3% | 8 | 1 / 3 / 4 | 16 | 46 | 28 | 7 | 12 |
 | `his` | **História** | Ciências Humanas | 35,0% | 8 | 2 / 6 / 0 | 16 | 40 | 44 | 0 | 0 |
-| `qui` | **Química** | Ciências da Natureza | 33,3% | 13 | 5 / 4 / 4 | 26 | 65 | 62 | 12 | 9 |
+| `qui` | **Química** | Ciências da Natureza | 33,3% | 13 | 5 / 4 / 4 | 28 | 66 | 62 | 12 | 12 |
 | `geo` | **Geografia** | Ciências Humanas | 35,0% | 8 | 4 / 4 / 0 | 16 | 40 | 40 | 2 | 9 |
-| `bio` | **Biologia** | Ciências da Natureza | 33,3% | 9 | 3 / 5 / 1 | 18 | 45 | 45 | 7 | 3 |
-| `fil` | **Filosofia** | Ciências Humanas | 15,0% | 5 | 1 / 3 / 1 | 10 | 25 | 27 | 0 | 0 |
-| `soc` | **Sociologia** | Ciências Humanas | 15,0% | 7 | 4 / 3 / 0 | 14 | 35 | 35 | 2 | 0 |
-| `ing` | **Inglês** *(apenas Inglês)* | Linguagens | 11,1% | 3 | 2 / 1 / 0 | 6 | 20 | 15 | 0 | 5 |
-| `esp` | **Espanhol** *(apenas Espanhol)* | Linguagens | 11,1% | 3 | 2 / 1 / 0 | 6 | 18 | 15 | 0 | 3 |
-| **Total** | **12 matérias** | **5 áreas** | **—** | **90** | **35 / 42 / 13** | **180** | **465** | **408** | **34** | **44** |
+| `bio` | **Biologia** | Ciências da Natureza | 33,3% | 9 | 3 / 5 / 1 | 30 | 69 | 45 | 7 | 12 |
+| `fil` | **Filosofia** | Ciências Humanas | 15,0% | 5 | 1 / 3 / 1 | 20 | 45 | 27 | 0 | 0 |
+| `soc` | **Sociologia** | Ciências Humanas | 15,0% | 7 | 4 / 3 / 0 | 26 | 59 | 35 | 2 | 1 |
+| `ing` | **Inglês** *(apenas Inglês)* | Linguagens | 11,1% | 3 | 2 / 1 / 0 | 9 | 30 | 15 | 0 | 5 |
+| `esp` | **Espanhol** *(apenas Espanhol)* | Linguagens | 11,1% | 3 | 2 / 1 / 0 | 11 | 28 | 15 | 0 | 3 |
+| **Total** | **12 matérias** | **5 áreas** | **—** | **90** | **35 / 42 / 13** | **224** | **560** | **408** | **34** | **63** |
 
 > **Observação sobre `qui-07` (Radioatividade):** utiliza 5 exercícios de fixação da Mentoria no formato do ENEM, pois a apostila de referência não traz questões oficiais desse tema.
 
@@ -815,3 +835,14 @@ Executando `node scripts/validar.js`, o QA permanente verifica:
 2. Leia primeiro o bloco **Diagnóstico automático do mentor** (ritmo, erros acumulados, excesso de *por fora*, causa dominante de erro e competência mais fraca).
 3. Cruze o **Mapa de Domínio declarado** (`Dificuldades` / `Dominados`) com o desempenho real nas missões e nos simulados.
 4. Ao final do mês ou fechamento de turma, clique em **`⬇ Exportar CSV`** para consolidar o acompanhamento de toda a carteira.
+
+---
+
+## 15. Camada de Nuvem (Supabase + Cloudflare Pages Free), Acesso de 3 Dias e Rastreabilidade
+
+- **Infraestrutura em produção (R$ 0/mês):** frontend estático na **Cloudflare Pages Free** (`https://promover-enem.pages.dev` e `/professor`) e backend **Supabase Free** em São Paulo (`sa-east-1`).
+- **Cadastro sem SMTP e teste automático de 3 dias:** a Edge Function pública `cadastro-aluno` (`--no-verify-jwt`) libera definitivamente quem está em `alunos_autorizados` e concede **3 dias automáticos** (`origem_acesso = 'teste_3d'`, `acesso_ate = now() + 72h`) aos demais. Sem confirmação do mentor em `/professor`, o acesso expira e passa para `'cancelado'` preservando o progresso; ao confirmar, `acesso_ate` torna-se **`NULL`** (sem expiração).
+- **Segurança e egress otimizado:** sign-up público desligado no Supabase Auth; `js/config-cloud.js` contém apenas `url` e `anonKey` públicas; RLS com `SECURITY DEFINER` + trigger `proteger_colunas_perfil()`; `baixarVersaoRemota()` consulta apenas `versao`/`conteudo_hash` antes de baixar `estado_json` (~95% menos leitura em reaberturas).
+- **Cache PWA redirect-safe:** `sw.js` (`20261229cloud8`) trata redirecionamentos 308 da Cloudflare Pages, usa `no-cache` em navegações HTML e recarrega automaticamente via `controllerchange`.
+- **Open Graph:** meta tags `og:*` e Twitter Card garantem a exibição **Promover ENEM** em prévias de links no WhatsApp.
+- **Rastreabilidade integral:** consulte [`RASTREABILIDADE.md`](RASTREABILIDADE.md) para a tabela completa de commits (`v1.0-local` → `0c36884`), matriz `RF`/`RNF`/`SEC`, inventário das **139 questões oficiais** e **19 imagens `.webp`** adicionadas, contratos de dados e ADRs.
