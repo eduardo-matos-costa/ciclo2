@@ -370,7 +370,7 @@
   function opcoes(id) {
     var s = A.S, x = E.assunto(id); if (!x) return;
     var a = x.a, st = estado(s, a), dom = E.dominioAssunto(s, id);
-    var podeFora = E.pendente(s, id) && !st.pul, podePular = a.pub && !st.feita && !st.pul;
+    var podeFora = E.pendente(s, id) && !st.pul, podePular = a.pub && !st.feita && !st.pul && s.ciclo.adiantados.indexOf(id) < 0;
     var domCtrl = '<div class="dom-modal-box"><div class="m2-grupo">Meu domínio neste assunto</div><div class="dom-seg" role="group" aria-label="Meu domínio neste assunto">' +
       [[1, 'Domino'], [2, 'Médio'], [3, 'Dificuldade']].map(function (o) {
         var on = dom === o[0];
@@ -382,7 +382,7 @@
       opLink('#/missao/' + id, '▶', st.feita ? 'Revisar a missão' : 'Estudar agora',
         a.pub ? 'Teoria, questões e dicas do professor.' : 'A teoria já abre. As questões entram na etapa ' + (a.etapa || x.m.etapa) + '.', true);
     if (podePular || podeFora) h += '<div class="m2-grupo">Já sei este assunto</div>';
-    if (podePular) h += op('pular', '✓✓', 'Provar com 2 questões', 'Acertou as duas, o assunto sai do seu ciclo. Errou, nada muda.');
+    if (podePular) h += op('pular', '✓✓', 'Provar com 2 questões', 'Acertou as duas, o assunto sai do seu ciclo. Errou, ele segue para estudo.');
     if (podeFora) h += op('externo', '📖', 'Estudei por fora', 'Livro, apostila, videoaula ou cursinho. O ciclo segue em frente.');
     var plano = '';
     if (!st.feita && !st.pul && !st.volta) plano += op('adiantar', '⇡', 'Trazer para esta volta', 'Entra no ciclo desta semana. Avisamos se faltar pré-requisito.');
@@ -473,7 +473,7 @@
       if (!n) return A.toast('Este assunto ainda não tem questões para o teste.');
       var qs = mis.praticar.slice().sort(function () { return Math.random() - .5; }).slice(0, n), i = 0, acertos = 0;
       var box = A.modal('<div class="olho">Provar que já sabe · ' + A.esc(mis.titulo) + '</div><h2>Mostre que você já sabe</h2>' +
-        '<p class="mute">Acerte as ' + n + ' questões e o assunto sai do seu ciclo. Se errar, nada muda.</p><div id="pq"></div><div id="pn"></div>' +
+        '<p class="mute">Acerte as ' + n + ' questões e o assunto sai do seu ciclo. Se errar, ele segue no ciclo para você estudar.</p><div id="pq"></div><div id="pn"></div>' +
         '<div class="acoes"><button class="linkbtn" id="pc">Cancelar</button></div>');
       box.querySelector('#pc').onclick = A.fecharModal;
       function tela() {
@@ -494,7 +494,10 @@
           A.confete();
           if (A.motivacao) { A.motivacao.som('conquista'); A.motivacao.flutuar('🏆 Assunto dominado!', 'venceu'); }
         } else {
-          box.innerHTML = '<div class="resultado"><div class="grande">' + acertos + '/' + n + '</div><h2>Melhor estudar este assunto</h2><p class="mute">Ele continua no seu ciclo. Quer trazer para esta volta?</p><div class="acoes"><button class="btn" id="adi">Trazer para esta volta</button><button class="btn sec2" id="ok">Fechar</button></div></div>';
+          var eraDom = E.dominioAssunto(A.S, id) === 1;
+          if (eraDom) { E.setDominioAssunto(A.S, id, 2); A.salvar(); }
+          var msg = eraDom ? 'Ajustamos seu domínio para Médio e ele continua no seu ciclo. Quer trazer para esta volta?' : 'Ele continua no seu ciclo. Quer trazer para esta volta?';
+          box.innerHTML = '<div class="resultado"><div class="grande">' + acertos + '/' + n + '</div><h2>Melhor estudar este assunto</h2><p class="mute">' + msg + '</p><div class="acoes"><button class="btn" id="adi">Trazer para esta volta</button><button class="btn sec2" id="ok">Fechar</button></div></div>';
           box.querySelector('#adi').onclick = function () { E.adiantar(A.S, id); A.salvar(); aoFechar(); A.toast('Trazido para esta volta'); };
         }
         box.querySelector('#ok').onclick = aoFechar;

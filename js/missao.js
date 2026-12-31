@@ -52,7 +52,7 @@
         var pend = E.pendente(A.S, mis.id);
         var domMis = E.dominioAssunto(A.S, mis.id);
         var tagDom = domMis === 3 ? ' <span class="tag dom-dif">🔴 Marcado como dificuldade</span>' : '';
-        var bannerDom = (domMis === 1 && pend && x.a.pub)
+        var bannerDom = (domMis === 1 && pend && x.a.pub && A.S.ciclo.adiantados.indexOf(mis.id) < 0)
           ? '<div class="dom-banner"><b>🟢 Você marcou que domina este assunto.</b> Quer ir direto para as questões ou provar com 2 questões para pular?' +
             '<div class="acoes"><button type="button" class="btn peq" data-a="ir-praticar">Ir direto para as questões →</button>' +
             '<button type="button" class="btn peq sec2" data-a="pular-dom">Provar com 2 questões</button></div></div>'

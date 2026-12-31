@@ -266,7 +266,7 @@
             if (!a.pub) tag += ' <span class="tag breve">questões em breve · etapa ' + (a.etapa || m.etapa) + '</span>';
             var bts = '<a class="btn peq" href="#/missao/' + a.id + '">Abrir</a>';
             if (E.pendente(s, a.id) && !pul) bts += btFora(a.id);
-            if (a.pub && !feita && !pul) bts += '<button class="btn peq sec2" data-a="pular" data-id="' + a.id + '">Pular</button>';
+            if (a.pub && !feita && !pul && s.ciclo.adiantados.indexOf(a.id) < 0) bts += '<button class="btn peq sec2" data-a="pular" data-id="' + a.id + '">Pular</button>';
             if (pul) bts += '<button class="btn peq sec2" data-a="despular" data-id="' + a.id + '">Voltar à fila</button>';
             if (feita && !re) bts += '<button class="btn peq sec2" data-a="reestudar" data-id="' + a.id + '">Reestudar</button>';
             if (!feita && !pul) bts += '<button class="btn peq sec2" data-a="adiantar" data-id="' + a.id + '">Adiantar</button>';
@@ -332,7 +332,10 @@
           A.confete();
           if (A.motivacao) { A.motivacao.som('conquista'); A.motivacao.flutuar('🏆 Assunto dominado!', 'venceu'); }
         } else {
-          box.innerHTML = '<div class="resultado"><div class="grande">' + acertos + '/' + n + '</div><h2>Melhor estudar este assunto</h2><p class="mute">Ele continua no seu ciclo. Que tal adiantá-lo para esta volta?</p><div class="acoes" style="justify-content:center"><button class="btn" id="adi">Adiantar</button><button class="btn sec2" id="ok">Fechar</button></div></div>';
+          var eraDom = E.dominioAssunto(A.S, id) === 1;
+          if (eraDom) { E.setDominioAssunto(A.S, id, 2); A.salvar(); }
+          var msg = eraDom ? 'Ajustamos seu domínio para Médio e ele continua no seu ciclo. Que tal adiantá-lo para esta volta?' : 'Ele continua no seu ciclo. Que tal adiantá-lo para esta volta?';
+          box.innerHTML = '<div class="resultado"><div class="grande">' + acertos + '/' + n + '</div><h2>Melhor estudar este assunto</h2><p class="mute">' + msg + '</p><div class="acoes" style="justify-content:center"><button class="btn" id="adi">Adiantar</button><button class="btn sec2" id="ok">Fechar</button></div></div>';
           box.querySelector('#adi').onclick = function () { E.adiantar(A.S, id); A.salvar(); A.fecharModal(); A.views.biblioteca(); A.toast('Assunto adiantado'); };
         }
         box.querySelector('#ok').onclick = function () { A.fecharModal(); A.views.biblioteca(); };

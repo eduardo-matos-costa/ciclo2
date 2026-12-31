@@ -9,7 +9,7 @@
 - **Nome:** Promover ENEM (`ciclo2`).
 - **Idioma da UI e da comunicação:** Português do Brasil (`pt-BR`).
 - **Privacidade do repositório:** **NUNCA** altere a visibilidade/privacidade do repositório no GitHub.
-- **Git seguro:** A branch `main` está em **produção com a camada de nuvem Supabase** (publicada na Cloudflare Pages em `https://promover-enem.pages.dev` e `/professor`, versão `?v=20261231cloud12`). A tag anotada **`v1.0-local`** (`88afdd0`) preserva a última versão 100% local e **nunca** deve ser removida ou alterada. Para histórico detalhado, consulte [`RASTREABILIDADE.md`](./RASTREABILIDADE.md).
+- **Git seguro:** A branch `main` está em **produção com a camada de nuvem Supabase** (publicada na Cloudflare Pages em `https://promover-enem.pages.dev` e `/professor`, versão `?v=20261231cloud13`). A tag anotada **`v1.0-local`** (`88afdd0`) preserva a última versão 100% local e **nunca** deve ser removida ou alterada. Para histórico detalhado, consulte [`RASTREABILIDADE.md`](./RASTREABILIDADE.md).
 - **Regra fixa de custo (R$ 0/mês):** use **somente** **Cloudflare Pages Free** + **Supabase Free** (sem add-ons, cartão de crédito, trial pago ou migração de provedor sem aprovação explícita).
 - **Segredos:** **NUNCA** grave `service_role`, tokens ou chaves privadas no frontend, em `js/config-cloud.js` ou em commits. `js/config-cloud.js` recebe apenas `url` e `anonKey` (pública).
 - **Hospedagem em produção:** **Cloudflare Pages Free** (permite uso comercial, banda e requisições estáticas ilimitadas; proíbe apenas processar cartão diretamente — pagamentos futuros devem usar checkout hospedado + webhook).
@@ -165,7 +165,7 @@
 4. **7 temas + All Black:** `allblack`, `light`, `sepia`, `menta`, `dark`, `oceano`, `roxo`. Sempre use `data-theme="<id>"` + `data-mode="light"|"dark"` (e CSS variables). Novas telas/modais devem ser validadas tanto em modo claro quanto em **All Black · Alto Contraste** (`#000`, bordas brancas/amarelo `#FFE600`, foco visível).
 5. **Segurança RLS + Trigger:** nunca remova `public.is_mentor()` (`SECURITY DEFINER`), `public.aluno_tem_acesso(uid)` ou o trigger `proteger_colunas_perfil()`. Nunca use `service_role` no cliente.
 6. **Lock otimista `versao`:** toda escrita em `estados_alunos` pelo cliente aluno deve passar pela RPC `salvar_estado_aluno`.
-7. **Sincronização de `?v=` nos 3 arquivos:** `index.html`, `professor.html` e `sw.js` **devem** compartilhar exatamente a mesma string `?v=<versao>` (atual: `20261231cloud12`). Sempre que alterar CSS/JS — **e obrigatoriamente depois de preencher `js/config-cloud.js`** — troque `?v=` nos 3 arquivos e no `CACHE` de `sw.js` e rode `node scripts/validar.js`. Como o `sw.js` serve URLs com `?v=` em modo *cache-first*, navegadores que já abriram o site continuarão usando a configuração vazia ou código antigo se a versão não mudar.
+7. **Sincronização de `?v=` nos 3 arquivos:** `index.html`, `professor.html` e `sw.js` **devem** compartilhar exatamente a mesma string `?v=<versao>` (atual: `20261231cloud13`). Sempre que alterar CSS/JS — **e obrigatoriamente depois de preencher `js/config-cloud.js`** — troque `?v=` nos 3 arquivos e no `CACHE` de `sw.js` e rode `node scripts/validar.js`. Como o `sw.js` serve URLs com `?v=` em modo *cache-first*, navegadores que já abriram o site continuarão usando a configuração vazia ou código antigo se a versão não mudar.
 8. **Estratégia do `sw.js`:** ignore `/api/`; use `cache-first` para URLs com `?v=` ou `/img/`; use `network-first` para HTML/raiz/manifest.
 9. **Terminações de linha CRLF:** `css/mobile.css` e `js/mobile.js` usam `\r\n`. Preserve CRLF ao editá-los para evitar diffs ruidosos.
 10. **Propostas de redação:** `js/temas-redacao.js` deve manter exatamente as 13 propostas oficiais do PDF, **sem** campos opinativos (`repertorios`, `alertaC2`, `recorte`, `pecas`, `eixo`). O validador falha se eles existirem.
@@ -205,7 +205,7 @@
    ```bash
    node scripts/validar.js
    ```
-   Deve retornar `"status": "OK"` (**90 assuntos**, **560 questões praticar**, **224 resolvidos**, **63 imagens**, **34 gráficos**, **13 temas de redação**, `?v=20261231cloud12` consistente entre `index.html`/`professor.html`/`sw.js`, arquivos do `CORE` e arquivos de nuvem/documentação presentes).
+   Deve retornar `"status": "OK"` (**90 assuntos**, **560 questões praticar**, **224 resolvidos**, **63 imagens**, **34 gráficos**, **13 temas de redação**, `?v=20261231cloud13` consistente entre `index.html`/`professor.html`/`sw.js`, arquivos do `CORE` e arquivos de nuvem/documentação presentes).
 3. **Verificação visual e funcional:**
    - Testar **desktop (`1280×800`)** e **mobile (`390×844`)**.
    - Testar tema claro e **All Black · Alto Contraste**.

@@ -83,7 +83,7 @@
     if (s.ciclo.pulados.indexOf(a.id) >= 0) out += ' <span class="tag pulo">⏭ pulado</span>';
     else if (E.feita(s, a.id)) out += ' <span class="tag ok">✓ ' + E.marcaFeita(s.missoes[a.id]) + '</span>';
     else if (v && v.itens.indexOf(a.id) >= 0) out += ' <span class="tag re">nesta volta</span>';
-    if (dom === 1 && E.pendente(s, a.id) && a.pub) {
+    if (dom === 1 && E.pendente(s, a.id) && a.pub && s.ciclo.adiantados.indexOf(a.id) < 0) {
       out += ' <button type="button" class="linkbtn dom-pular" data-dom-pular="' + a.id + '">Pular com 2 questões</button>';
     }
     return out;
