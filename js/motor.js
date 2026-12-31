@@ -48,6 +48,13 @@
     if (!Array.isArray(s.diasEstudo)) s.diasEstudo = [];
     if (s.ultimoBackup === undefined) s.ultimoBackup = null;
     s.motivos = Object.assign({ conteudo: 0, interpretacao: 0, desatencao: 0, tempo: 0 }, s.motivos || {});
+    var motIn = (s.motivacao && typeof s.motivacao === 'object') ? s.motivacao : {};
+    s.motivacao = {
+      errosVencidos: Math.max(0, Math.round(Number(motIn.errosVencidos) || 0)),
+      revanches: Math.max(0, Math.round(Number(motIn.revanches) || 0)),
+      melhorSeq: Math.max(0, Math.round(Number(motIn.melhorSeq) || 0)),
+      conquistas: Array.isArray(motIn.conquistas) ? motIn.conquistas.filter(function (x) { return typeof x === 'string'; }) : []
+    };
     var rotIn = (s.rotina && typeof s.rotina === 'object') ? s.rotina : {};
     var normHora = function (v, def) {
       var str = String(v || '');
@@ -86,6 +93,9 @@
     var h = E.hoje();
     if (s.diasEstudo.indexOf(h) < 0) s.diasEstudo.push(h);
     if (s.diasEstudo.length > 90) s.diasEstudo = s.diasEstudo.slice(-90);
+    s.motivacao = s.motivacao || { errosVencidos: 0, revanches: 0, melhorSeq: 0, conquistas: [] };
+    var c = E.constanciaSemana(s);
+    if (c.sequencia > (s.motivacao.melhorSeq || 0)) s.motivacao.melhorSeq = c.sequencia;
   };
   E.constanciaSemana = function (s) {
     var set = {}; (s.diasEstudo || []).forEach(function (d) { set[d] = 1; });
@@ -101,10 +111,36 @@
       if (ok) feitosSemana++;
       dias.push({ nome: nomes[i], iso: iso, ok: ok, hoje: iso === hojeIso });
     }
-    var seq = 0, cur = hojeIso;
-    if (!set[cur]) cur = E.somarDias(cur, -1);
-    while (set[cur]) { seq++; cur = E.somarDias(cur, -1); }
-    return { dias: dias, feitosSemana: feitosSemana, sequencia: seq };
+    var estudouHoje = !!set[hojeIso];
+    var metaDias = Math.max(1, Math.min(7, +((s.perfil && s.perfil.dias) || 5)));
+    var escudosSemana = Math.max(1, 7 - metaDias);
+    var seq = 0, cur = estudouHoje ? hojeIso : E.somarDias(hojeIso, -1);
+    var falhasSeguidas = 0, escudosUsadosJanela = 0, escudosUsadosTotal = 0, diasJanela = 0;
+    for (var g = 0; g < 90; g++) {
+      if (set[cur]) {
+        seq++;
+        falhasSeguidas = 0;
+      } else if (falhasSeguidas === 0 && escudosUsadosJanela < escudosSemana && set[E.somarDias(cur, -1)]) {
+        falhasSeguidas = 1;
+        escudosUsadosJanela++;
+        escudosUsadosTotal++;
+      } else {
+        break;
+      }
+      diasJanela++;
+      if (diasJanela >= 7) { diasJanela = 0; escudosUsadosJanela = 0; }
+      cur = E.somarDias(cur, -1);
+    }
+    return {
+      dias: dias,
+      feitosSemana: feitosSemana,
+      sequencia: seq,
+      estudouHoje: estudouHoje,
+      metaDias: metaDias,
+      escudosSemana: escudosSemana,
+      escudosUsados: escudosUsadosTotal,
+      escudosRestantes: Math.max(0, escudosSemana - escudosUsadosTotal)
+    };
   };
   E.diasEntre = function (isoA, isoB) {
     if (!isoA || !isoB) return null;
@@ -715,11 +751,52 @@
     return Object.keys(s.erros).filter(function (k) { return s.erros[k].prox <= h; });
   };
   E.revisar = function (s, key, acertou) {
-    var e = s.erros[key]; if (!e) return;
+    var e = s.erros[key]; if (!e) return null;
+    s.motivacao = s.motivacao || { errosVencidos: 0, revanches: 0, melhorSeq: 0, conquistas: [] };
     if (acertou) {
-      if (e.est >= INTERVALOS_REV.length - 1) delete s.erros[key];
-      else { e.est++; e.prox = E.somarDias(E.hoje(), INTERVALOS_REV[e.est]); }
-    } else { e.est = 0; e.prox = E.somarDias(E.hoje(), INTERVALOS_REV[0]); }
+      s.motivacao.revanches = (s.motivacao.revanches || 0) + 1;
+      if (e.est >= INTERVALOS_REV.length - 1) {
+        delete s.erros[key];
+        s.motivacao.errosVencidos = (s.motivacao.errosVencidos || 0) + 1;
+        return { ok: true, venceu: true, estagio: INTERVALOS_REV.length, totalEstagios: INTERVALOS_REV.length, proxDias: 0 };
+      }
+      e.est++;
+      e.prox = E.somarDias(E.hoje(), INTERVALOS_REV[e.est]);
+      return { ok: true, venceu: false, estagio: e.est, totalEstagios: INTERVALOS_REV.length, proxDias: INTERVALOS_REV[e.est] };
+    } else {
+      e.est = 0;
+      e.prox = E.somarDias(E.hoje(), INTERVALOS_REV[0]);
+      return { ok: false, venceu: false, estagio: 0, totalEstagios: INTERVALOS_REV.length, proxDias: INTERVALOS_REV[0] };
+    }
+  };
+  E.conquistas = function (s) {
+    if (!s || !s.perfil) return [];
+    var st = E.stats(s);
+    var c = E.constanciaSemana(s);
+    var mot = s.motivacao || {};
+    var voltaN = (s.ciclo && s.ciclo.volta && s.ciclo.volta.n) || 1;
+    var melhorSeq = Math.max(c.sequencia || 0, mot.melhorSeq || 0);
+    var baseFeitas = 0;
+    E.materiasAtivas(s).forEach(function (m) {
+      m.assuntos.forEach(function (a) {
+        if ((a.nivel || a.trilha || 1) === 1 && E.feita(s, a.id)) baseFeitas++;
+      });
+    });
+    var reds = (s.redacao && Array.isArray(s.redacao.historico)) ? s.redacao.historico : [];
+    var maxRed = reds.reduce(function (mx, h) { return Math.max(mx, +(h && h.total) || 0); }, 0);
+    var sims = (Array.isArray(s.simulados) ? s.simulados : []).slice().sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); });
+    var meta = E.metaNota(s);
+    var simSubiu = (sims.length >= 2 && (+sims[sims.length - 1].media > +sims[0].media)) || sims.some(function (x) { return +x.media >= meta; });
+    return [
+      { id: 'primeira_missao', ico: '🚀', titulo: 'Primeiro Passo', desc: 'Conclua sua 1ª missão no ciclo', ok: st.feitas >= 1, valorCard: st.feitas + (st.feitas === 1 ? ' missão concluída' : ' missões concluídas'), subCard: 'Jornada iniciada no ciclo adaptativo' },
+      { id: 'volta_1', ico: '🔄', titulo: 'Volta Completa', desc: 'Feche uma volta inteira da roda do ciclo', ok: voltaN >= 2, valorCard: 'Volta ' + Math.max(1, voltaN - 1) + ' fechada', subCard: 'Ritmo completo com revisão e redação' },
+      { id: 'constancia_7', ico: '🔥', titulo: '7 Dias no Ritmo', desc: 'Alcance 7 dias de ofensiva com constância', ok: melhorSeq >= 7, valorCard: melhorSeq + ' dias seguidos', subCard: 'Constância protegida pelo ciclo' },
+      { id: 'revanche_1', ico: '⚔️', titulo: 'Primeira Revanche', desc: 'Acerte uma revisão no Caderno de Erros', ok: (mot.revanches || 0) >= 1 || (mot.errosVencidos || 0) >= 1, valorCard: (mot.revanches || 0) + ((mot.revanches || 0) === 1 ? ' revanche' : ' revanches'), subCard: 'Transformando erros em pontos na TRI' },
+      { id: 'erros_vencidos_5', ico: '🏆', titulo: 'Caçador de Erros', desc: 'Vença 5 erros de vez (4/4 acertos no caderno)', ok: (mot.errosVencidos || 0) >= 5, valorCard: (mot.errosVencidos || 0) + ' erros vencidos', subCard: 'Erre aqui, não no ENEM' },
+      { id: 'base_tri', ico: '🎯', titulo: 'Base TRI Forte', desc: 'Conclua 10 assuntos de nível Base TRI', ok: baseFeitas >= 10, valorCard: baseFeitas + ' blocos Base TRI', subCard: 'Blindando os pontos mais valiosos da TRI' },
+      { id: 'redacao_900', ico: '📝', titulo: 'Redação 900+', desc: 'Alcance 900 pontos ou mais em uma redação', ok: maxRed >= 900, valorCard: maxRed + ' pts na Redação', subCard: 'Rumo à nota mil nas 5 competências' },
+      { id: 'simulado_up', ico: '📈', titulo: 'Evolução Real', desc: 'Suba sua média entre simulados ou bata a meta', ok: simSubiu, valorCard: 'Evolução confirmada', subCard: 'Subindo na curva TRI com estratégia' }
+    ];
   };
 
   /* ---------- estatísticas ---------- */

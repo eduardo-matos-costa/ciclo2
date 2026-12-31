@@ -830,6 +830,8 @@
     A.app().onclick = null;
     var h = location.hash.replace(/^#\/?/, '');
     if (/^(access_token|refresh_token|error|error_description)=/i.test(h)) h = '';
+    var qIdx = h.indexOf('?'), query = '';
+    if (qIdx >= 0) { query = h.slice(qIdx + 1); h = h.slice(0, qIdx); }
     var partes = h.split('/'), v = partes[0], arg = partes[1];
     if (v !== 'missao' && v !== 'perfil' && v !== 'teste') {
       A.origemMissao = ORIGENS[v] || ORIGENS[''];
@@ -844,7 +846,7 @@
       case 'biblioteca': res = A.views.biblioteca(); break;
       case 'simulados': res = A.views.simulados(); break;
       case 'missao': res = A.views.missao(arg); break;
-      case 'erros': res = A.views.erros(); break;
+      case 'erros': res = A.views.erros(/(?:^|&)rapida=1(?:&|$)/.test(query) ? { rapida: true } : null); break;
       case 'redacao': res = A.views.redacao(); break;
       case 'enviar': res = A.views.enviar(arg); break;
       default: res = A.views.painel(); break;

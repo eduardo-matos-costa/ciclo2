@@ -2,7 +2,7 @@
    Carregar DEPOIS de css/style.css. Não altera nada no computador além da nova Biblioteca. */
 :root{--topo-h:58px;--barra-h:64px;--seg-b:env(safe-area-inset-bottom,0px);--seg-t:env(safe-area-inset-top,0px)}
 a,button{-webkit-tap-highlight-color:transparent}
-.tabbar,.topo-acao,.topo-acoes{display:none}
+.tabbar,.topo-acao,.topo-acoes,.topo-fogo{display:none}
 
 /* toque: sem efeitos de "passar o mouse" que grudam no celular */
 @media (hover:none){
@@ -100,6 +100,10 @@ html[data-mode="dark"] .m2-flash{animation-name:m2flashD}
   .topo-acao svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .topo-acao i{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--amarelo);border:1.5px solid var(--tinta)}
   .topo-acao i.on-verde{background:var(--verde)}
+  .topo-fogo{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 10px;border:2px solid var(--tinta);border-radius:12px;background:var(--branco);color:var(--tinta);font-weight:800;font-size:.86rem;white-space:nowrap}
+  .topo-fogo.on{background:var(--amarelo);color:var(--destaque-tinta)}
+  html[data-theme="allblack"] .topo-fogo{background:#0A0A0D;color:#FFFFFF;border-color:#FFFFFF}
+  html[data-theme="allblack"] .topo-fogo.on{background:#FFE600;color:#000000;border-color:#FFFFFF}
   .m-topo{top:var(--topo-real,calc(var(--topo-h) + var(--seg-t) + 2px))}
 
   /* modo foco: esconde a barra inferior dentro de missão/teste/mini-simulado */

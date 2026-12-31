@@ -78,7 +78,9 @@
   }
 
   A.views.painel = function () {
-    var s = A.S; E.garantirVolta(s); A.salvar();
+    var s = A.S; E.garantirVolta(s);
+    if (A.motivacao && A.motivacao.sincronizarSilencioso) A.motivacao.sincronizarSilencioso(s);
+    A.salvar();
     var prox = E.proximo(s), st = E.stats(s), est = E.estimativa(s), v = s.ciclo.volta;
     var primeiro = s.perfil.nome.split(' ')[0];
     var cardProx;
@@ -98,6 +100,33 @@
     var diasEnem = E.diasParaEnem();
     var ritmo = E.alertaRitmo(s);
     var constancia = E.constanciaSemana(s);
+    var mot = s.motivacao || { errosVencidos: 0, revanches: 0, melhorSeq: 0, conquistas: [] };
+    var listaConq = (typeof E.conquistas === 'function') ? E.conquistas(s) : [];
+    var desbConq = listaConq.filter(function (x) { return x.ok; }).length;
+    var totConq = listaConq.length || 8;
+    var txtSeq = constancia.sequencia >= 2
+      ? ('🔥 <b>' + constancia.sequencia + ' dias seguidos</b>')
+      : (constancia.sequencia === 1 ? '🔥 <b>1 dia no ritmo</b>' : '⚡ <b>Comece sua ofensiva hoje</b>');
+    var escudoTxt = '🛡️ Escudo: ' + constancia.escudosRestantes + ' folga' + (constancia.escudosRestantes === 1 ? '' : 's') + '/sem';
+    var acaoRapidaHtml = '';
+    if (constancia.estudouHoje) {
+      acaoRapidaHtml = '<span class="tag ok">✓ Meta de hoje garantida</span>';
+    } else if (st.devidos > 0) {
+      acaoRapidaHtml = '<a class="btn peq" href="#/erros?rapida=1">⚡ Revisão rápida (2 min)</a>';
+    } else if (prox && prox !== 'rev' && prox !== 'red-livre') {
+      acaoRapidaHtml = '<a class="btn peq" href="#/missao/' + prox + '">⚡ Começar hoje (5 min)</a>';
+    }
+    var motStripHtml = '<div class="card mot-strip mot-topo">' +
+      '<div class="mot-stat">' +
+      '<span class="mot-seq">' + txtSeq + '</span>' +
+      '<span class="tag" title="Até ' + constancia.escudosSemana + ' dia(s) de folga por semana não quebram sua ofensiva">' + escudoTxt + '</span>' +
+      (mot.errosVencidos > 0 ? '<span class="tag ok">⚔️ ' + mot.errosVencidos + (mot.errosVencidos === 1 ? ' erro vencido' : ' erros vencidos') + '</span>' : '') +
+      '</div>' +
+      '<div class="mot-acoes">' +
+      acaoRapidaHtml +
+      '<button type="button" class="btn peq sec2" data-a="conquistas">🏅 Conquistas (' + desbConq + '/' + totConq + ')</button>' +
+      ((st.feitas >= 1 || constancia.sequencia >= 2) ? '<button type="button" class="btn peq sec2" data-a="card-progresso">📸 Card</button>' : '') +
+      '</div></div>';
     var simsOrd = (s.simulados || []).slice().sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); });
     var ultSim = simsOrd.length ? simsOrd[simsOrd.length - 1] : null;
     var redsOrd = (s.redacao && s.redacao.historico ? s.redacao.historico : []).slice().sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); });
@@ -123,7 +152,7 @@
       '</div></div>'
     ) : '';
     var cardRitmo = '<div class="grid g2 sec">' +
-      '<div class="card"><h3>Constância desta semana</h3><p class="mute" style="font-size:.82rem;margin-top:-6px">' + constancia.feitosSemana + ' de ' + (s.perfil.dias || 5) + ' dias da meta semanal' + (constancia.sequencia >= 2 ? ' · 🔥 ' + constancia.sequencia + ' dias seguidos' : '') + '</p>' +
+      '<div class="card"><h3>Constância desta semana</h3><p class="mute" style="font-size:.82rem;margin-top:-6px">' + constancia.feitosSemana + ' de ' + (s.perfil.dias || 5) + ' dias da meta semanal' + (constancia.sequencia >= 2 ? ' · 🔥 ' + constancia.sequencia + ' dias seguidos' : '') + ' · 🛡️ ' + constancia.escudosSemana + ' folga(s)/sem não quebra</p>' +
       '<div class="semana-bar">' + constancia.dias.map(function (d) {
         return '<div class="dia-dot' + (d.ok ? ' ok' : '') + (d.hoje ? ' hoje' : '') + '" title="' + E.br(d.iso) + '"><span>' + d.nome + '</span><span>' + (d.ok ? '✓' : '·') + '</span></div>';
       }).join('') + '</div>' + lembHtml + '</div>' +
@@ -134,6 +163,7 @@
     var proxHref = prox ? (prox === 'rev' ? '#/erros' : prox === 'red-livre' ? '#/redacao' : '#/missao/' + prox) : '#/ciclo';
     var guiaHtml = A.tutorial ? A.tutorial.htmlPrimeirosPassos(s, proxHref, prox) : '';
     A.shell(
+      motStripHtml +
       '<section class="hero"><div><div class="olho">ENEM ' + M.enem.ano + (diasEnem ? ' · faltam ~' + diasEnem + ' dias' : '') + ' · Meta ' + meta + '+</div><h1>Olá, ' + A.esc(primeiro) + '! <span class="marca-texto">Volta ' + v.n + '</span> do seu ciclo.</h1>' +
       '<p class="mute" style="margin-top:-4px">O site organiza a ordem do que estudar e cuida da sua revisão. A teoria você pode aprender onde preferir (livro, aula, cursinho): é só registrar aqui o que concluiu.</p>' + cardProx + '</div>' + A.roda(s) + '</section>' +
       guiaHtml +
@@ -146,6 +176,8 @@
       '<div class="card"><h3>Mantenha o professor por dentro</h3><p class="mute">Mande o seu plano quando montar ou mudar o ciclo, e o progresso quando terminar uma volta.</p><div class="acoes"><a class="btn zap" href="#/enviar/progresso">💬 Enviar progresso</a><a class="btn sec2" href="#/enviar/plano">Enviar plano</a>' + (!A.ambiente().standalone ? '<button type="button" class="btn sec2" data-a="instalar">📲 Instalar no celular</button>' : '') + '<button type="button" class="btn sec2" data-a="tour">❓ Como usar</button></div></div></div>', '');
     A.app().onclick = function (e) {
       var tour = e.target.closest('[data-a=tour]'); if (tour) return A.tutorial && A.tutorial.iniciarTour();
+      var conq = e.target.closest('[data-a=conquistas]'); if (conq) return A.motivacao && A.motivacao.abrirModalConquistas(s);
+      var cprog = e.target.closest('[data-a=card-progresso]'); if (cprog) return A.motivacao && A.motivacao.abrirCardProgresso(s);
       var dg = e.target.closest('[data-a=dispensar-guia]');
       if (dg && A.tutorial) {
         A.tutorial.dispensarCard();
@@ -303,6 +335,7 @@
           E.pular(A.S, id); A.salvar();
           box.innerHTML = '<div class="resultado"><div class="grande">' + n + '/' + n + ' ✓</div><h2>Assunto pulado</h2><p class="mute">Ele saiu do seu ciclo. Se mudar de ideia, use "Voltar à fila" na Biblioteca.</p><div class="acoes" style="justify-content:center"><button class="btn" id="ok">Fechar</button></div></div>';
           A.confete();
+          if (A.motivacao) { A.motivacao.som('conquista'); A.motivacao.flutuar('🏆 Assunto dominado!', 'venceu'); }
         } else {
           box.innerHTML = '<div class="resultado"><div class="grande">' + acertos + '/' + n + '</div><h2>Melhor estudar este assunto</h2><p class="mute">Ele continua no seu ciclo. Que tal adiantá-lo para esta volta?</p><div class="acoes" style="justify-content:center"><button class="btn" id="adi">Adiantar</button><button class="btn sec2" id="ok">Fechar</button></div></div>';
           box.querySelector('#adi').onclick = function () { E.adiantar(A.S, id); A.salvar(); A.fecharModal(); A.views.biblioteca(); A.toast('Assunto adiantado'); };

@@ -72,6 +72,15 @@
     if (wrap) {
       var acoes = document.createElement('div');
       acoes.className = 'topo-acoes';
+      var constMob = (typeof E.constanciaSemana === 'function') ? E.constanciaSemana(A.S) : { sequencia: 0, estudouHoje: false };
+      var fogoMob = document.createElement('button');
+      fogoMob.type = 'button';
+      fogoMob.className = 'topo-fogo' + (constMob.estudouHoje ? ' on' : '');
+      fogoMob.id = 'btnFogoMob';
+      fogoMob.setAttribute('aria-label', 'Ofensiva: ' + constMob.sequencia + ' dia(s). Abrir conquistas');
+      fogoMob.innerHTML = '🔥 ' + constMob.sequencia;
+      fogoMob.onclick = function () { if (A.motivacao && A.motivacao.abrirModalConquistas) A.motivacao.abrirModalConquistas(A.S); };
+      acoes.appendChild(fogoMob);
       var lembOn = !!(A.S.rotina && A.S.rotina.ativo && A.lembretes && A.lembretes.statusPermissao() === 'granted');
       var sino = document.createElement('button');
       sino.type = 'button';
@@ -99,13 +108,18 @@
     var descLemb = resLemb ? (resLemb.ativo ? 'Estudo: ' + resLemb.estudoTxt + ' · Redação: ' + resLemb.redacaoTxt : 'Defina horários e ative notificações') : 'Defina horários e lembretes';
     var cloudAtivo = !!(window.CLOUD && window.CLOUD.ativo);
     var cloudDesc = cloudAtivo ? (window.CLOUD.textoSync ? window.CLOUD.textoSync() : 'Sincronização em nuvem') : '';
+    var conqLista = (A.S && typeof E.conquistas === 'function') ? E.conquistas(A.S) : [];
+    var conqDesb = conqLista.filter(function (c) { return c.ok; }).length;
+    var somOn = !(A.motivacao && A.motivacao.somAtivo && !A.motivacao.somAtivo());
     var box = A.modal('<div class="olho">Mais opções</div><h2>Outras seções</h2>' +
       opLink('#/simulados', '📊', 'Simulados', 'Registrar notas TRI e treinar retenção') +
       opLink('#/redacao', '📝', 'Redação', 'Temas oficiais, metas, C1 a C5 e checklist') +
       opLink('#/dominio', '🎯', 'Mapa de domínio', 'Marque dificuldade, médio ou domino por assunto') +
+      op('conquistas', '🏅', 'Conquistas e cards', conqDesb + ' de ' + (conqLista.length || 8) + ' desbloqueadas · gere cards pros Stories') +
       opLink('#/enviar', '💬', 'Enviar ao professor', 'Progresso, plano e backup do seu progresso') +
       '<div class="m2-grupo">Ajustes</div>' +
       (cloudAtivo ? op('conta', window.CLOUD.iconeSync ? window.CLOUD.iconeSync() : '☁️', 'Minha conta e nuvem', A.esc(cloudDesc)) : '') +
+      op('som', somOn ? '🔊' : '🔇', 'Micro-sons de estudo', somOn ? 'Ativados · toque para silenciar' : 'Silenciados · toque para ativar') +
       op('lembretes', '🔔', 'Horários e notificações', descLemb) +
       op('tutorial', '❓', 'Como usar o site', 'Tour rápido de 30s pelo painel e ciclo') +
       op('tema', '🎨', 'Temas e aparência', 'Atual: ' + A.esc(temaAtual.nome) + ' · 7 predefinições + All Black') +
@@ -119,6 +133,8 @@
       var x = b.getAttribute('data-x');
       if (x === 'fechar') return A.fecharModal();
       if (x === 'conta') { return window.CLOUD && window.CLOUD.abrirConta && window.CLOUD.abrirConta(); }
+      if (x === 'conquistas') { return A.motivacao && A.motivacao.abrirModalConquistas(A.S); }
+      if (x === 'som') { if (A.motivacao) A.motivacao.toggleSom(); return abrirMais(); }
       if (x === 'lembretes') { A.fecharModal(); return A.lembretes && A.lembretes.abrirModal(); }
       if (x === 'tutorial') { A.fecharModal(); return A.tutorial && A.tutorial.iniciarTour(); }
       if (x === 'tema') { return A.abrirTemas ? A.abrirTemas() : A.alternarTema(); }
@@ -476,6 +492,7 @@
           E.pular(A.S, id); A.salvar();
           box.innerHTML = '<div class="resultado"><div class="grande">' + n + '/' + n + ' ✓</div><h2>Assunto dispensado</h2><p class="mute">Ele saiu do seu ciclo. Se mudar de ideia, toque no ⋯ dele e escolha "Voltar à fila".</p><div class="acoes"><button class="btn full" id="ok">Fechar</button></div></div>';
           A.confete();
+          if (A.motivacao) { A.motivacao.som('conquista'); A.motivacao.flutuar('🏆 Assunto dominado!', 'venceu'); }
         } else {
           box.innerHTML = '<div class="resultado"><div class="grande">' + acertos + '/' + n + '</div><h2>Melhor estudar este assunto</h2><p class="mute">Ele continua no seu ciclo. Quer trazer para esta volta?</p><div class="acoes"><button class="btn" id="adi">Trazer para esta volta</button><button class="btn sec2" id="ok">Fechar</button></div></div>';
           box.querySelector('#adi').onclick = function () { E.adiantar(A.S, id); A.salvar(); aoFechar(); A.toast('Trazido para esta volta'); };

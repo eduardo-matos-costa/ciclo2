@@ -27,7 +27,7 @@
   };
 
   function player(mis, x, cor) {
-    var inicio = Date.now(), atual = 0, vistos = {}, pratica = { i: 0, res: [] };
+    var inicio = Date.now(), atual = 0, vistos = {}, pratica = { i: 0, res: [], combo: 0 };
     var reg = A.S.missoes[mis.id];
     // veio de "Estudei por fora → Ir direto para as questões"
     var viaFora = A.abrirEm && A.abrirEm.id === mis.id ? A.abrirEm : null;
@@ -80,7 +80,7 @@
         h = '<div class="sec"><div class="olho">Onde a prova derruba</div><h2>As ' + mis.pegadinhas.length + ' confusões que custam ponto</h2>' + mis.pegadinhas.map(function (p, i) { return '<details class="peg"' + (i === 0 ? ' open' : '') + '><summary>' + p[0] + '</summary><div>' + p[1] + '</div></details>'; }).join('') +
           (mis.checagem ? '<div class="card"><h3>Checagem de 30 segundos antes de marcar</h3><ul class="check" style="padding:0;margin:0">' + mis.checagem.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul></div>' : '') + '</div>';
       } else if (k === 'praticar') {
-        h = '<div class="sec"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div class="olho">Hora de praticar · sem consulta<span class="so-teclado"> · teclas A–E + Enter</span></div><h2 style="margin-bottom:4px">' + mis.praticar.length + (mis.rotuloPratica || (mis.materia === 'red' ? ' exercícios de diagnóstico' : ' questões do ENEM')) + '</h2></div><span class="timer-q" id="qTimer">⏱ 00:00 · meta 3:00</span></div>' + (mis.avisoPratica ? '<p class="mute">' + mis.avisoPratica + '</p>' : '') + '<div class="placar" id="placar">' + mis.praticar.map(function () { return '<i></i>'; }).join('') + '</div><div class="card" style="margin-top:14px"><div id="pq"></div><div id="pn"></div></div></div>';
+        h = '<div class="sec"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div class="olho">Hora de praticar · sem consulta<span class="so-teclado"> · teclas A–E + Enter</span></div><h2 style="margin-bottom:4px">' + mis.praticar.length + (mis.rotuloPratica || (mis.materia === 'red' ? ' exercícios de diagnóstico' : ' questões do ENEM')) + '</h2></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="combo-live" id="qCombo" style="display:none"></span><span class="timer-q" id="qTimer">⏱ 00:00 · meta 3:00</span></div></div>' + (mis.avisoPratica ? '<p class="mute">' + mis.avisoPratica + '</p>' : '') + '<div class="placar" id="placar">' + mis.praticar.map(function () { return '<i></i>'; }).join('') + '</div><div class="card" style="margin-top:14px"><div id="pq"></div><div id="pn"></div></div></div>';
       }
       return h;
     }
@@ -123,7 +123,7 @@
       };
       if (ETAPAS[atual][0] === 'resolvidos') mis.resolvidos.forEach(function (r, i) { resolvido(r, i); });
       if (ETAPAS[atual][0] === 'praticar') {
-        pratica = { i: 0, res: [] };
+        pratica = { i: 0, res: [], combo: 0 };
         A.guardaSaida = function () {
           var resp = pratica ? pratica.res.filter(function (v) { return v !== undefined; }).length : 0;
           return (resp > 0 && pratica.i < mis.praticar.length)
@@ -149,17 +149,18 @@
         };
       });
     }
-    var timerId = null;
+    var timerId = null, segQuestao = 0;
     function pararTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
     function iniciarTimer() {
       pararTimer();
       var seg = 0, el = document.getElementById('qTimer');
+      segQuestao = 0;
       if (!el) return;
       el.className = 'timer-q';
       el.textContent = '⏱ 00:00 · meta 3:00';
       timerId = setInterval(function () {
         if (!el.isConnected) return pararTimer();
-        seg++;
+        seg++; segQuestao = seg;
         var m = Math.floor(seg / 60), sc = seg % 60;
         el.textContent = '⏱ ' + (m < 10 ? '0' : '') + m + ':' + (sc < 10 ? '0' : '') + sc + ' · meta 3:00';
         el.className = 'timer-q' + (seg >= 240 ? ' over' : seg >= 180 ? ' warn' : '');
@@ -177,10 +178,38 @@
       var qs = mis.praticar, i = pratica.i;
       var marcas = document.querySelectorAll('#placar i');
       iniciarTimer();
-      A.questao(document.getElementById('pq'), qs[i], { rotulo: 'Questão ' + (i + 1) + ' de ' + qs.length }, function (ok) {
+      A.questao(document.getElementById('pq'), qs[i], { rotulo: 'Questão ' + (i + 1) + ' de ' + qs.length, semSomAuto: true }, function (ok) {
         pararTimer();
         pratica.res[i] = ok; marcas[i].className = ok ? 'ok' : 'no';
-        if (!ok) E.addErro(A.S, mis.id, i); else if (A.S.erros[mis.id + ':' + i]) E.revisar(A.S, mis.id + ':' + i, true);
+        var revRes = null, motPillHtml = '';
+        if (!ok) {
+          pratica.combo = 0;
+          E.addErro(A.S, mis.id, i);
+        } else {
+          if (segQuestao >= 10) pratica.combo = (pratica.combo || 0) + 1;
+          else pratica.combo = 0;
+          if (A.S.erros[mis.id + ':' + i]) revRes = E.revisar(A.S, mis.id + ':' + i, true);
+          if (revRes && revRes.venceu) {
+            if (A.motivacao) { A.motivacao.som('conquista'); A.motivacao.flutuar('🏆 Erro vencido!', 'venceu'); }
+            A.confete();
+            motPillHtml = '<div class="revanche-banner venceu">🏆 <b>Erro vencido! (4/4)</b> — Saiu do seu Caderno de Erros!</div>';
+          } else if (revRes) {
+            if (A.motivacao) { A.motivacao.som('revanche'); A.motivacao.flutuar('⚔️ Revanche!', 'revanche'); }
+            motPillHtml = '<div class="revanche-banner">⚔️ <b>Revanche no Caderno!</b> Estágio ' + revRes.estagio + '/' + revRes.totalEstagios + ' · volta em ' + revRes.proxDias + ' dias</div>';
+          } else if (pratica.combo >= 3) {
+            if (A.motivacao) { A.motivacao.som('combo'); A.motivacao.flutuar('🔥 Combo ×' + pratica.combo + '!', 'combo'); }
+            motPillHtml = '<div class="mot-pill">🔥 <b>Combo ×' + pratica.combo + '!</b> Foco real nas questões</div>';
+          } else {
+            if (A.motivacao) { A.motivacao.som('acerto'); A.motivacao.flutuar('+1 Acerto ✓', 'acerto'); }
+          }
+        }
+        var elCombo = document.getElementById('qCombo');
+        if (elCombo) {
+          if (pratica.combo >= 3) { elCombo.style.display = ''; elCombo.textContent = '🔥 COMBO ×' + pratica.combo + '!'; elCombo.className = 'combo-live hot'; }
+          else if (pratica.combo === 2) { elCombo.style.display = ''; elCombo.textContent = '🔥 2 seguidas · +1 pro Combo!'; elCombo.className = 'combo-live'; }
+          else if (pratica.combo === 1) { elCombo.style.display = ''; elCombo.textContent = '🔥 1 seguida'; elCombo.className = 'combo-live'; }
+          else { elCombo.style.display = 'none'; }
+        }
         A.salvar();
         var ult = i + 1 >= qs.length;
         var motivoHtml = !ok ? (
@@ -189,7 +218,7 @@
             return '<button type="button" class="motivo-btn" data-mt="' + k + '">' + E.MOTIVOS[k] + '</button>';
           }).join('') + '</div></div>'
         ) : '';
-        document.getElementById('pn').innerHTML = motivoHtml + '<div class="acoes"><button class="btn" id="pnx">' + (ult ? 'Ver resultado →' : 'Próxima questão →') + '</button></div>';
+        document.getElementById('pn').innerHTML = motPillHtml + motivoHtml + '<div class="acoes"><button class="btn" id="pnx">' + (ult ? 'Ver resultado →' : 'Próxima questão →') + '</button></div>';
         if (!ok) {
           Array.prototype.forEach.call(document.querySelectorAll('#motivoBox [data-mt]'), function (b) {
             b.onclick = function () {
@@ -209,20 +238,47 @@
       A.guardaSaida = null;
       var tot = mis.praticar.length, ac = pratica.res.filter(Boolean).length, pct = Math.round(100 * ac / tot);
       var min = Math.max(1, Math.round((Date.now() - inicio) / 60000));
+      var voltaAntes = (A.S.ciclo.volta && A.S.ciclo.volta.n) || 1;
       var domUp = E.concluirMissao(A.S, mis.id, ac, tot, min);
+      var voltaFechou = !!(A.S.ciclo.volta && A.S.ciclo.volta.n > voltaAntes);
       if (viaFora) { var rf = A.S.missoes[mis.id]; rf.externo = true; if (viaFora.fonte) rf.fonte = viaFora.fonte.slice(0, 40); viaFora = null; }
+      var novasConq = A.motivacao ? A.motivacao.verificarConquistas(A.S) : [];
       A.salvar({ imediato: true });
       var r = A.S.missoes[mis.id], prox = E.proximo(A.S);
       var msg = pct === 100 ? 'Gabaritou! Esse assunto está dominado.' : pct >= 75 ? 'Muito bem. O erro foi para o caderno e volta daqui a 3 dias.' : pct >= 50 ? 'Bom começo. Releia as pegadinhas: as questões erradas voltam em 3 dias.' : 'Este assunto pede mais uma rodada. As erradas voltam em 3 dias, e você pode marcar "Reestudar" na Biblioteca.';
       var domUpHtml = domUp ? '<p style="margin:8px 0"><span class="tag ok">↑ Domínio atualizado: ' + E.DOMINIO[domUp.domAnterior] + ' → ' + E.DOMINIO[domUp.domNovo] + '</span></p>' : '';
+      var voltaHtml = voltaFechou ? '<div class="volta-banner">🎉 <b>Volta ' + voltaAntes + ' concluída!</b> Você fechou todos os blocos da semana — a Volta ' + A.S.ciclo.volta.n + ' já começou.</div>' : '';
       var C = 2 * Math.PI * 52;
       var proxBt = prox ? (function () { var ro = E.rotulo(prox); var href = prox === 'rev' ? '#/erros' : prox === 'red-livre' ? '#/redacao' : '#/missao/' + prox; return '<a class="btn" href="' + href + '">Próximo bloco: ' + A.esc(ro.materia) + ' →</a>'; })() : '';
       A.shell('<div class="sec resultado" style="--c:' + cor + '"><div class="card"><div class="olho">Missão concluída · ' + min + ' min</div>' +
+        voltaHtml +
         '<svg class="anel" viewBox="0 0 120 120"><circle class="anel-trilha" cx="60" cy="60" r="52" fill="none" stroke-width="12"/><circle id="anelp" cx="60" cy="60" r="52" fill="none" stroke="' + cor + '" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/><text class="anel-txt" x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" font-family="sans-serif">' + ac + '/' + tot + '</text></svg>' +
         '<div class="grande">' + pct + '%</div><p>' + msg + '</p>' + domUpHtml + (r.tent > 1 ? '<p class="mute">1ª tentativa: ' + r.primeira + '/' + tot + ' · melhor: ' + r.melhor + '/' + tot + '. O professor vê as duas.</p>' : '') +
-        '<div class="acoes" style="justify-content:center">' + proxBt + '<button class="btn sec2" id="refazer">Refazer questões</button><a class="btn sec2" href="#/">Voltar ao início</a></div></div></div>', '');
+        '<div class="acoes" style="justify-content:center">' + proxBt + '<button class="btn sec2" id="cardRes">📸 Card pro Stories</button><button class="btn sec2" id="refazer">Refazer questões</button><a class="btn sec2" href="#/">Voltar ao início</a></div></div></div>', '');
       setTimeout(function () { var c = document.getElementById('anelp'); if (c) c.style.strokeDashoffset = (C * (1 - ac / tot)).toFixed(1); }, 60);
-      if (pct >= 75) A.confete();
+      if (voltaFechou || (!novasConq.length && pct >= 75)) {
+        A.confete();
+        if (A.motivacao) A.motivacao.som('conquista');
+      }
+      var btnCard = document.getElementById('cardRes');
+      if (btnCard && A.motivacao) {
+        btnCard.onclick = function () {
+          var prim = (A.S.perfil && A.S.perfil.nome) ? A.S.perfil.nome.split(' ')[0] : '';
+          A.motivacao.abrirCard(voltaFechou ? {
+            badge: 'VOLTA CONCLUÍDA',
+            ico: '🎉',
+            aluno: prim,
+            destaque: 'Volta ' + voltaAntes + ' fechada!',
+            subtitulo: 'Todos os blocos da semana concluídos no ciclo adaptativo'
+          } : {
+            badge: 'MISSÃO CONCLUÍDA',
+            ico: pct === 100 ? '🏆' : '🚀',
+            aluno: prim,
+            destaque: ac + '/' + tot + ' (' + pct + '%)',
+            subtitulo: x.m.nome + ' · ' + mis.titulo
+          });
+        };
+      }
       document.getElementById('refazer').onclick = function () { inicio = Date.now(); atual = ETAPAS.length - 1; vistos = {}; render(); };
       if (A.S.ciclo.volta && E.voltaCompleta(A.S.ciclo.volta)) E.garantirVolta(A.S);
     }
@@ -230,8 +286,13 @@
   }
 
   /* ---------- caderno de erros ---------- */
-  A.views.erros = function () {
+  A.views.erros = function (opts) {
     var s = A.S, dev = E.errosDevidos(s), todas = Object.keys(s.erros);
+    if (opts && opts.rapida && dev.length) return revisao(dev.slice(0, 2), { rapida: true });
+    var mot = s.motivacao || { errosVencidos: 0, revanches: 0 };
+    var kpiRevanche = ((mot.errosVencidos || 0) > 0 || (mot.revanches || 0) > 0)
+      ? '<div class="card mot-strip sec"><div class="mot-stat"><span>🏆 <b>' + (mot.errosVencidos || 0) + '</b> erro(s) vencido(s) (4/4)</span><span>⚔️ <b>' + (mot.revanches || 0) + '</b> revanche(s) acertada(s)</span></div></div>'
+      : '';
     var futuras = todas.filter(function (k) { return dev.indexOf(k) < 0; }).sort(function (a, b) { return s.erros[a].prox.localeCompare(s.erros[b].prox); });
     var revFeita = s.ciclo.volta && s.ciclo.volta.feitos.indexOf('rev') >= 0;
     var lista = futuras.slice(0, 10).map(function (k) {
@@ -247,27 +308,32 @@
       return '<div class="assunto"><span class="n">' + E.br(e.prox).slice(0, 5) + '</span><span class="t" style="color:' + r.cor + '">' + r.materia + ' <span style="color:var(--tinta)">· ' + A.esc(r.titulo) + ' · questão ' + (e.q + 1) + '</span>' + tagMt + '</span><span class="tag">' + ((e.est || 0) + 1) + 'ª revisão</span></div>';
     }).filter(Boolean).join('');
 
-    var mot = s.motivos || {};
-    var totMot = Object.keys(E.MOTIVOS).reduce(function (p, k) { return p + (mot[k] || 0); }, 0);
+    var motCausas = s.motivos || {};
+    var totMot = Object.keys(E.MOTIVOS).reduce(function (p, k) { return p + (motCausas[k] || 0); }, 0);
     var coresMot = { conteudo: '#3D5A98', interpretacao: '#E4572E', desatencao: '#E8A33D', tempo: '#8E5BB5' };
     var cardMotivos = totMot ? (
       '<div class="card sec"><h3>Diagnóstico: por que você tem errado?</h3><p class="mute" style="font-size:.82rem;margin-top:-6px">Baseado nas ' + totMot + ' causas marcadas durante a prática.</p>' +
       Object.keys(E.MOTIVOS).map(function (k) {
-        var n = mot[k] || 0, pct = Math.round(100 * n / totMot);
+        var n = motCausas[k] || 0, pct = Math.round(100 * n / totMot);
         return '<div class="area-linha motivo-linha"><b>' + E.MOTIVOS[k] + '</b><div class="barra" style="--c:' + coresMot[k] + '"><i style="width:' + pct + '%"></i></div><span>' + pct + '% (' + n + ')</span></div>';
       }).join('') + '</div>'
     ) : '';
 
-    A.shell('<div class="sec"><div class="olho">Caderno de erros</div><h1>' + (dev.length ? dev.length + ' questões para revisar hoje' : 'Nada vencido hoje ✨') + '</h1><p class="mute">Toda questão que você erra volta <b>3 dias</b> depois. Cada acerto empurra a próxima revisão: <b>7</b>, depois <b>21</b> e depois <b>45 dias</b>. Acertou as quatro revisões, ela sai do caderno. Errou, volta para 3 dias.</p>' +
-      '<div class="acoes">' + (dev.length ? '<button class="btn" id="comecar">Começar revisão →</button>' : (!revFeita ? '<button class="btn" id="marcar">Marcar a revisão da volta como feita</button>' : '<span class="tag ok">✓ revisão desta volta feita</span>')) + '</div></div>' +
+    var acoesErr = dev.length
+      ? '<button class="btn" id="comecar">Começar revisão →</button>' + (dev.length >= 3 ? '<button class="btn sec2" id="comecarRapida">⚡ Revisão rápida (2 questões · 2 min)</button>' : '')
+      : (!revFeita ? '<button class="btn" id="marcar">Marcar a revisão da volta como feita</button>' : '<span class="tag ok">✓ revisão desta volta feita</span>');
+    A.shell('<div class="sec"><div class="olho">Caderno de erros · Modo Revanche</div><h1>' + (dev.length ? dev.length + ' questões para revisar hoje' : 'Nada vencido hoje ✨') + '</h1><p class="mute">Erre aqui, não no ENEM: cada questão volta <b>3 dias</b> depois. Cada acerto avança a revanche (<b>7</b> → <b>21</b> → <b>45 dias</b>). Acertou 4/4, ela é vencida e sai do caderno!</p>' +
+      '<div class="acoes">' + acoesErr + '</div></div>' +
+      kpiRevanche +
       cardMotivos +
       (dev.length ? '' : '<div class="card"><h3>Sem questões vencidas?</h3><p class="mute">Use o bloco de revisão para reler a Dica do Prof e as pegadinhas das missões que você já fez. Dez minutos bastam.</p></div>') +
       '<div class="card"><h3>Próximas revisões (' + futuras.length + ')</h3>' + (lista || '<p class="mute">Nenhuma questão agendada.</p>') + '</div>', 'erros');
     var c = document.getElementById('comecar'); if (c) c.onclick = function () { revisao(dev); };
+    var cr = document.getElementById('comecarRapida'); if (cr) cr.onclick = function () { revisao(dev.slice(0, 2), { rapida: true }); };
     var mk = document.getElementById('marcar'); if (mk) mk.onclick = function () { E.marcarFeito(s, 'rev'); E.registrarEstudo(s); E.garantirVolta(s); A.salvar(); A.toast('Revisão marcada como feita'); A.views.erros(); };
   };
-  function revisao(chaves) {
-    var s = A.S, ids = {}, i = 0, ac = 0;
+  function revisao(chaves, opts) {
+    var s = A.S, ids = {}, i = 0, ac = 0, vencidosSessao = 0;
     chaves.forEach(function (k) { var e = s.erros[k]; if (e && e.m && e.m !== 'diag') ids[e.m] = 1; });
     // uma missão que falhar ao carregar não derruba a revisão das outras
     Promise.all(Object.keys(ids).map(function (id) { return A.carregarMissao(id).catch(function () { return null; }); })).then(function () {
@@ -305,10 +371,24 @@
           r = E.rotulo(e.m);
           subTitulo = r.titulo;
         }
-        A.shell('<div class="sec" style="--c:' + r.cor + '"><div class="olho">Revisão · ' + (i + 1) + ' de ' + chaves.length + ' · ' + A.esc(r.materia) + '</div><div class="card" style="margin-top:12px"><div id="rq"></div><div id="rn"></div></div></div>', 'erros');
-        A.questao(document.getElementById('rq'), q, { rotulo: subTitulo }, function (ok) {
-          if (ok) ac++; E.revisar(s, chaves[i], ok); A.salvar();
-          document.getElementById('rn').innerHTML = '<div class="acoes"><button class="btn" id="rnx">' + (i + 1 < chaves.length ? 'Próxima →' : 'Concluir') + '</button></div>';
+        A.shell('<div class="sec" style="--c:' + r.cor + '"><div class="olho">' + (opts && opts.rapida ? 'Revisão rápida · ' : 'Revanche · ') + (i + 1) + ' de ' + chaves.length + ' · ' + A.esc(r.materia) + '</div><div class="card" style="margin-top:12px"><div id="rq"></div><div id="rn"></div></div></div>', 'erros');
+        A.questao(document.getElementById('rq'), q, { rotulo: subTitulo, semSomAuto: true }, function (ok) {
+          var resRev = E.revisar(s, chaves[i], ok);
+          var bannerHtml = '';
+          if (ok) {
+            ac++;
+            if (resRev && resRev.venceu) {
+              vencidosSessao++;
+              if (A.motivacao) { A.motivacao.som('conquista'); A.motivacao.flutuar('🏆 Erro vencido!', 'venceu'); }
+              A.confete();
+              bannerHtml = '<div class="revanche-banner venceu">🏆 <b>ERRO VENCIDO! (4/4)</b> — Esta questão saiu do seu Caderno de Erros!</div>';
+            } else if (resRev) {
+              if (A.motivacao) { A.motivacao.som('revanche'); A.motivacao.flutuar('⚔️ Revanche!', 'revanche'); }
+              bannerHtml = '<div class="revanche-banner">⚔️ <b>Revanche!</b> Estágio ' + resRev.estagio + '/' + resRev.totalEstagios + ' · volta só em ' + resRev.proxDias + ' dias</div>';
+            }
+          }
+          A.salvar();
+          document.getElementById('rn').innerHTML = bannerHtml + '<div class="acoes"><button class="btn" id="rnx">' + (i + 1 < chaves.length ? 'Próxima →' : 'Concluir') + '</button></div>';
           var btnRnx = document.getElementById('rnx');
           btnRnx.onclick = function () { i++; tela(); };
           if (A.teclaAvancar) A.teclaAvancar(btnRnx);
@@ -316,9 +396,32 @@
       }
       function fim() {
         A.modoFoco = false;
-        E.marcarFeito(s, 'rev'); E.registrarEstudo(s); E.garantirVolta(s); A.salvar();
-        A.shell('<div class="sec resultado"><div class="card"><div class="olho">Revisão concluída</div><div class="grande">' + ac + '/' + chaves.length + '</div><p>As certas avançam no caderno; as erradas voltam em 3 dias.</p><div class="acoes" style="justify-content:center"><a class="btn" href="#/">Voltar ao início</a></div></div></div>', 'erros');
-        if (ac === chaves.length) A.confete();
+        E.registrarEstudo(s);
+        var restamDev = E.errosDevidos(s).length;
+        if (!(opts && opts.rapida && restamDev > 0)) E.marcarFeito(s, 'rev');
+        E.garantirVolta(s);
+        if (A.motivacao) A.motivacao.verificarConquistas(s);
+        A.salvar({ imediato: true });
+        var extraTxt = vencidosSessao ? (' 🏆 <b>' + vencidosSessao + ' erro(s) vencido(s) de vez!</b>') : '';
+        var avisoRap = (opts && opts.rapida && restamDev > 0) ? '<p class="mute">Sua ofensiva de hoje já está garantida! Ainda restam ' + restamDev + ' questão(ões) para revisar quando quiser.</p>' : '';
+        A.shell('<div class="sec resultado"><div class="card"><div class="olho">' + (opts && opts.rapida ? 'Revisão rápida concluída' : 'Revanche concluída') + '</div><div class="grande">' + ac + '/' + chaves.length + '</div><p>As certas avançam no caderno; as erradas voltam em 3 dias.' + extraTxt + '</p>' + avisoRap + '<div class="acoes" style="justify-content:center">' + (ac > 0 ? '<button class="btn sec2" id="cardRev">📸 Card de Revanche</button>' : '') + (restamDev > 0 ? '<a class="btn sec2" href="#/erros">Ver restantes (' + restamDev + ')</a>' : '') + '<a class="btn" href="#/">Voltar ao início</a></div></div></div>', 'erros');
+        if (ac === chaves.length && !vencidosSessao) {
+          A.confete();
+          if (A.motivacao) A.motivacao.som('conquista');
+        }
+        var bCr = document.getElementById('cardRev');
+        if (bCr && A.motivacao) {
+          bCr.onclick = function () {
+            var prim = (s.perfil && s.perfil.nome) ? s.perfil.nome.split(' ')[0] : '';
+            A.motivacao.abrirCard({
+              badge: 'MODO REVANCHE',
+              ico: vencidosSessao ? '🏆' : '⚔️',
+              aluno: prim,
+              destaque: vencidosSessao ? (vencidosSessao + (vencidosSessao === 1 ? ' erro vencido!' : ' erros vencidos!')) : (ac + '/' + chaves.length + ' na revanche!'),
+              subtitulo: 'Erre aqui, não no ENEM · revisão espaçada concluída'
+            });
+          };
+        }
       }
       tela();
     }).catch(function () { A.toast('Não consegui carregar as questões.'); });

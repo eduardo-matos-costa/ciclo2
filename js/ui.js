@@ -180,6 +180,12 @@
     var temaAtual = (window.TEMAS && typeof window.TEMAS.atual === 'function') ? window.TEMAS.atual() : { nome: 'Papel Clássico' };
     var lembOn = !!(A.S && A.S.rotina && A.S.rotina.ativo && A.lembretes && A.lembretes.statusPermissao() === 'granted');
     nav += '<button type="button" class="tema-btn" id="btnTutorial" aria-label="Como usar o site" title="Como usar o site (guia rápido de 30s)">?</button>';
+    if (A.S && A.S.perfil && typeof E.constanciaSemana === 'function') {
+      var constNav = E.constanciaSemana(A.S);
+      nav += '<button type="button" class="nav-fogo' + (constNav.estudouHoje ? ' on' : '') + '" id="btnFogo" aria-label="Ofensiva: ' + constNav.sequencia + ' dia(s). Abrir conquistas" title="Ofensiva protegida (' + constNav.escudosRestantes + ' folga(s)/sem) · Clique para ver Conquistas">🔥 ' + constNav.sequencia + '</button>';
+    }
+    var somOn = !(A.motivacao && A.motivacao.somAtivo && !A.motivacao.somAtivo());
+    nav += '<button type="button" class="tema-btn" id="btnSom" aria-label="' + (somOn ? 'Silenciar micro-sons de estudo' : 'Ativar micro-sons de estudo') + '" title="' + (somOn ? 'Micro-sons ativados (clique para silenciar)' : 'Micro-sons silenciados (clique para ativar)') + '">' + (somOn ? '🔊' : '🔇') + '</button>';
     nav += '<button type="button" class="tema-btn lemb-btn' + (lembOn ? ' on' : '') + '" id="btnLembretes" aria-label="Horários e notificações" title="' + (lembOn ? 'Lembretes ativos · Clique para editar horários' : 'Horários de estudo, redação e notificações') + '">🔔</button>';
     if (window.CLOUD && window.CLOUD.ativo) {
       var stC = window.CLOUD.statusSync ? window.CLOUD.statusSync() : 'idle';
@@ -190,6 +196,8 @@
     nav += '<button type="button" class="tema-btn" id="btnTema" aria-label="Escolher tema. Atual: ' + A.esc(temaAtual.nome) + '" title="Temas · atual: ' + A.esc(temaAtual.nome) + ' (clique para escolher)">🎨</button>';
     A.app().innerHTML = '<header class="topo"><div class="wrap"><a class="marca" href="#/"><b><em>Promover</em> ENEM</b></a><nav class="nav">' + nav + '</nav></div></header><main class="wrap">' + html + '<p class="rodape">Promover ENEM · ' + M.enem.ano + ' · ' + (window.CLOUD && window.CLOUD.ativo && !(window.CLOUD.modoVisitante && window.CLOUD.modoVisitante()) ? 'Sincronizado na nuvem e disponível offline.' : 'Seu progresso fica salvo só neste aparelho.') + '</p></main>';
     var btTut = document.getElementById('btnTutorial'); if (btTut) btTut.onclick = function () { if (A.tutorial && A.tutorial.iniciarTour) A.tutorial.iniciarTour(); };
+    var btFogo = document.getElementById('btnFogo'); if (btFogo) btFogo.onclick = function () { if (A.motivacao && A.motivacao.abrirModalConquistas) A.motivacao.abrirModalConquistas(A.S); };
+    var btSom = document.getElementById('btnSom'); if (btSom) btSom.onclick = function () { if (A.motivacao && A.motivacao.toggleSom) A.motivacao.toggleSom(); };
     var btL = document.getElementById('btnLembretes'); if (btL) btL.onclick = function () { if (A.lembretes) A.lembretes.abrirModal(); };
     var btC = document.getElementById('btnConta'); if (btC) btC.onclick = function () { if (window.CLOUD && window.CLOUD.abrirConta) window.CLOUD.abrirConta(); };
     var bt = document.getElementById('btnTema'); if (bt) bt.onclick = A.abrirTemas;
@@ -582,6 +590,10 @@
       travada = true;
       A.limparTecladoQuestao();
       var ok = escolha === q.correta;
+      if (ok && !(opts && opts.semSomAuto) && A.motivacao) {
+        if (A.motivacao.som) A.motivacao.som('acerto');
+        if (A.motivacao.flutuar) A.motivacao.flutuar('+1 Acerto ✓', 'acerto');
+      }
       Array.prototype.forEach.call(bts, function (x) {
         x.disabled = true; var l = x.getAttribute('data-l');
         if (l === q.correta) x.classList.add('certa');
