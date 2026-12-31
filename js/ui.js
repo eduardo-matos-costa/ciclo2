@@ -148,7 +148,7 @@
       A.avisoInApp() +
       btDireto +
       passos +
-      '<div class="alerta-item warn" style="margin-top:14px"><b>3 regras para nunca perder seu progresso:</b><br>• Não estude em aba anônima/privada.<br>• Use sempre o mesmo navegador (ou o ícone instalado).<br>• Faça um backup (.json) em <b>💬 Enviar</b> se for trocar de celular.</div>' +
+      '<div class="alerta-item warn" style="margin-top:14px"><b>3 regras para nunca perder seu progresso:</b><br>• Não estude em aba anônima/privada.<br>• Use sempre o mesmo navegador (ou o ícone instalado).<br>• Faça um backup (.json) em <b>💬 Ajuda</b> se quiser guardar uma cópia extra.</div>' +
       '<div class="acoes"><button class="btn sec2" id="fecharGuia">Entendi</button></div>'
     );
     box.querySelector('#fecharGuia').onclick = A.fecharModal;
@@ -176,7 +176,7 @@
   A.shell = function (html, ativo) {
     var it = [['', 'Início', '🏠'], ['ciclo', 'Meu ciclo', '🔄'], ['biblioteca', 'Biblioteca', '📚'], ['simulados', 'Simulados', '📊'], ['erros', 'Erros', '📒'], ['redacao', 'Redação', '📝']];
     var nav = it.map(function (x) { return '<a href="#/' + x[0] + '" class="' + (ativo === x[0] ? 'on' : '') + '"><span class="nav-ico" aria-hidden="true">' + x[2] + '</span> <span class="txt">' + x[1] + '</span></a>'; }).join('');
-    nav += '<a href="#/enviar" class="zap"><span class="nav-ico" aria-hidden="true">💬</span> <span class="txt">Enviar</span></a>';
+    nav += '<a href="#/enviar" class="zap"><span class="nav-ico" aria-hidden="true">💬</span> <span class="txt">Ajuda</span></a>';
     var temaAtual = (window.TEMAS && typeof window.TEMAS.atual === 'function') ? window.TEMAS.atual() : { nome: 'Papel Clássico' };
     var lembOn = !!(A.S && A.S.rotina && A.S.rotina.ativo && A.lembretes && A.lembretes.statusPermissao() === 'granted');
     nav += '<button type="button" class="tema-btn" id="btnTutorial" aria-label="Como usar o site" title="Como usar o site (guia rápido de 30s)">?</button>';

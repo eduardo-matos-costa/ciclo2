@@ -32,6 +32,7 @@ create table if not exists public.perfis (
   user_id uuid primary key references auth.users(id) on delete cascade,
   email text not null unique check (email = lower(btrim(email))),
   nome text not null default '',
+  whatsapp text not null default '',
   role text not null default 'aluno' check (role in ('aluno', 'mentor')),
   status_acesso text not null default 'pendente' check (status_acesso in ('pendente', 'ativo', 'pausado', 'cancelado')),
   acesso_ate timestamptz,
@@ -54,6 +55,9 @@ create table if not exists public.estados_alunos (
 
 create index if not exists idx_perfis_role_status
   on public.perfis (role, status_acesso, updated_at desc);
+
+-- Garante compatibilidade ao re-executar o schema em bancos existentes.
+alter table public.perfis add column if not exists whatsapp text not null default '';
 
 create index if not exists idx_alunos_aut_ativo
   on public.alunos_autorizados (ativo, created_at desc);

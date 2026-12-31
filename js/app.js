@@ -750,44 +750,29 @@
     });
   }
 
-  A.views.enviar = function (tipo) {
-    var s = A.S; tipo = tipo === 'plano' ? 'plano' : 'progresso';
-    function texto() { return tipo === 'plano' ? E.textoPlano(s) : E.textoProgresso(s); }
-    A.shell('<div class="sec"><div class="olho">WhatsApp do professor · (85) 99262-1003</div><h1>Envie para o professor</h1><p class="mute">Confira o nome, escolha o que mandar e toque no botão verde. O WhatsApp abre com a mensagem pronta: é só enviar.</p></div>' +
-      '<div class="grid g2"><div class="card"><label class="olho" for="nm">Seu nome completo</label><input class="campo" id="nm" value="' + A.esc(s.perfil.nome) + '" style="margin:6px 0 4px"><p class="mute" id="avn" style="font-size:.82rem;min-height:1.2em"></p>' +
-      '<div class="opcoes" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="opcao' + (tipo === 'progresso' ? ' sel' : '') + '" data-t="progresso"><span class="emo">📈</span>Meu progresso<small>missões, acertos e erros</small></button><button class="opcao' + (tipo === 'plano' ? ' sel' : '') + '" data-t="plano"><span class="emo">🗺️</span>Meu plano<small>prioridades e ciclo</small></button></div>' +
-      '<div class="acoes"><button class="btn zap" style="flex:1" id="env">💬 Abrir WhatsApp do professor</button><button class="btn sec2" id="copiarMsg">📋 Copiar mensagem</button></div><p class="mute" style="font-size:.82rem;margin-top:10px">Seus dados ficam só neste aparelho e vão apenas para o professor do Promover ENEM. Se o WhatsApp não abrir o link longo no celular, toque em <b>Copiar mensagem</b> e cole na conversa.</p></div>' +
-      '<div class="card"><h3>Mensagem que será enviada</h3><pre class="msg" id="prev"></pre></div></div>' +
-      '<div class="card sec"><div class="olho">Segurança dos seus dados</div><h2>Backup em arquivo (.json)</h2>' +
-      '<p class="mute">Como o seu progresso fica salvo neste navegador, faça um backup de vez em quando ou quando for trocar de celular/computador.</p>' +
-      '<div class="acoes"><button class="btn" id="expBkp">⬇ Exportar backup (.json)</button><label class="btn sec2" for="impBkpFile" style="cursor:pointer">⬆ Restaurar backup</label><input type="file" id="impBkpFile" accept=".json,application/json" style="display:none"></div></div>', '');
-    var prev = document.getElementById('prev'), nm = document.getElementById('nm');
-    prev.textContent = texto();
-    nm.addEventListener('input', function () {
-      var ok = nm.value.trim().split(/\s+/).length >= 2;
-      document.getElementById('avn').textContent = ok ? '' : 'Escreva o nome completo.';
-      if (ok) { s.perfil.nome = nm.value.trim().replace(/\s+/g, ' '); A.salvar(); prev.textContent = texto(); }
-    });
-    A.app().onclick = function (e) {
-      var b = e.target.closest('[data-t]'); if (b) { tipo = b.getAttribute('data-t'); Array.prototype.forEach.call(A.app().querySelectorAll('[data-t]'), function (x) { x.classList.toggle('sel', x === b); }); prev.textContent = texto(); }
+  A.views.enviar = function () {
+    var s = A.S;
+    var emNuvem = !!(window.CLOUD && window.CLOUD.ativo && !(window.CLOUD.modoVisitante && window.CLOUD.modoVisitante()));
+    A.shell('<div class="sec"><div class="olho">Suporte · WhatsApp do professor · (85) 99262-1003</div><h1>Ajuda e backup</h1><p class="mute">' +
+      (emNuvem
+        ? 'Seu ciclo, missões, simulados, redações e erros já sincronizam <b>automaticamente</b> com o painel do professor — você não precisa mais enviar seu plano ou progresso.'
+        : 'Use este canal para tirar dúvidas, pedir ajuda ou enviar sua redação. Logo abaixo você também pode baixar um backup.') +
+      '</p></div>' +
+      '<div class="grid g2">' +
+      '<div class="card"><div class="olho">Falar com o professor</div><h3>Tirar dúvida ou pedir ajuda</h3>' +
+      '<label class="olho" for="ajMsg" style="display:block;margin-top:10px">Escreva sua dúvida (opcional)</label>' +
+      '<textarea class="campo" id="ajMsg" rows="4" placeholder="Ex.: Professor, fiquei em dúvida na questão 3 de Logaritmos…" style="margin-top:6px"></textarea>' +
+      '<div class="acoes"><button class="btn zap" style="flex:1" id="envAjuda">💬 Chamar no WhatsApp</button><a class="btn sec2" href="#/redacao">📝 Enviar redação</a></div></div>' +
+      '<div class="card"><div class="olho">Segurança dos seus dados</div><h3>Backup em arquivo (.json)</h3>' +
+      '<p class="mute">' + (emNuvem ? 'Seus dados já ficam salvos na nuvem. Se quiser uma cópia extra neste aparelho, exporte abaixo.' : 'Como o seu progresso fica salvo neste navegador, faça um backup de vez em quando ou quando for trocar de celular/computador.') + '</p>' +
+      '<div class="acoes"><button class="btn" id="expBkp">⬇ Exportar backup (.json)</button><label class="btn sec2" for="impBkpFile" style="cursor:pointer">⬆ Restaurar backup</label><input type="file" id="impBkpFile" accept=".json,application/json" style="display:none"></div></div>' +
+      '</div>', 'enviar');
+    document.getElementById('envAjuda').onclick = function () {
+      var nome = (s.perfil && s.perfil.nome) || 'Aluno';
+      var duv = (document.getElementById('ajMsg').value || '').trim();
+      var txt = 'Olá, professor! Sou ' + nome + ' (Promover ENEM) e preciso de ajuda.' + (duv ? '\n\n' + duv : '');
+      window.open(E.whatsapp(txt), '_blank', 'noopener,noreferrer');
     };
-    document.getElementById('env').onclick = function () {
-      if (nm.value.trim().split(/\s+/).length < 2) { nm.focus(); return A.toast('Escreva o seu nome completo primeiro.'); }
-      s.envios[tipo] = E.hoje(); A.salvar();
-      window.open(E.whatsapp(texto()), '_blank', 'noopener,noreferrer');
-    };
-    document.getElementById('copiarMsg').onclick = function () {
-      var t = texto();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(t).then(function () { A.toast('✓ Mensagem copiada! Cole no WhatsApp.'); }).catch(function () { copiarFallback(t); });
-      } else copiarFallback(t);
-    };
-    function copiarFallback(t) {
-      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); A.toast('✓ Mensagem copiada! Cole no WhatsApp.'); } catch (e) { A.toast('Selecione e copie o texto ao lado.'); }
-      document.body.removeChild(ta);
-    }
     document.getElementById('expBkp').onclick = function () {
       E.exportarBackup(A.S);
       A.toast('✓ Backup baixado (.json)');

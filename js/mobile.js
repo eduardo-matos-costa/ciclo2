@@ -92,7 +92,7 @@
       var bk = document.createElement('a');
       bk.className = 'topo-acao';
       bk.href = '#/enviar';
-      bk.setAttribute('aria-label', backup ? 'Faz tempo que você não faz backup. Abrir backup e envio' : 'Backup e envio ao professor');
+      bk.setAttribute('aria-label', backup ? 'Faz tempo que você não faz backup. Abrir ajuda e backup' : 'Ajuda e backup');
       bk.innerHTML = svg('backup') + (backup ? '<i></i>' : '');
       acoes.appendChild(sino);
       acoes.appendChild(bk);
@@ -116,7 +116,7 @@
       opLink('#/redacao', '📝', 'Redação', 'Temas oficiais, metas, C1 a C5 e checklist') +
       opLink('#/dominio', '🎯', 'Mapa de domínio', 'Marque dificuldade, médio ou domino por assunto') +
       op('conquistas', '🏅', 'Conquistas e cards', conqDesb + ' de ' + (conqLista.length || 8) + ' desbloqueadas · gere cards pros Stories') +
-      opLink('#/enviar', '💬', 'Enviar ao professor', 'Progresso, plano e backup do seu progresso') +
+      opLink('#/enviar', '💬', 'Ajuda e backup', 'Tirar dúvida no WhatsApp e backup (.json)') +
       '<div class="m2-grupo">Ajustes</div>' +
       (cloudAtivo ? op('conta', window.CLOUD.iconeSync ? window.CLOUD.iconeSync() : '☁️', 'Minha conta e nuvem', A.esc(cloudDesc)) : '') +
       op('som', somOn ? '🔊' : '🔇', 'Micro-sons de estudo', somOn ? 'Ativados · toque para silenciar' : 'Silenciados · toque para ativar') +

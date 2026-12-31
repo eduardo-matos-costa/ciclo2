@@ -129,8 +129,9 @@
     setTimeout(function () { clearInterval(t); cb(); }, 2000);
   }
   function ofertaPlano() {
+    if (window.CLOUD && window.CLOUD.ativo) return;
     if (!A.S || !A.S.perfil || A.S.envios.plano) return;
-    var m = A.modal('<div class="olho">Ciclo pronto</div><h2>Mande o seu plano para o professor</h2><p>Assim ele acompanha o seu ciclo desde o começo. O WhatsApp abre com a mensagem pronta e você só toca em enviar.</p><div class="acoes"><a class="btn zap" href="#/enviar/plano" data-x>💬 Ver e enviar o plano</a><button class="btn sec2" data-x>Agora não</button></div>');
+    var m = A.modal('<div class="olho">Ciclo pronto</div><h2>Fale com o professor se precisar</h2><p>Seu ciclo já está pronto para começar. Use <b>Ajuda</b> se tiver qualquer dúvida ou quiser enviar sua redação.</p><div class="acoes"><a class="btn zap" href="#/enviar" data-x>💬 Abrir Ajuda</a><button class="btn sec2" data-x>Começar agora</button></div>');
     Array.prototype.forEach.call(m.querySelectorAll('[data-x]'), function (b) { b.addEventListener('click', A.fecharModal); });
   }
   A.ofertaPlano = ofertaPlano;

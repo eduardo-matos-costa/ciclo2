@@ -80,7 +80,6 @@
 
     var temHorario = !!(g.horarioToc || (s.rotina && s.rotina.ativo));
     var temMissao = !!(g.abriuMissao || (s.missoes && Object.keys(s.missoes).length > 0));
-    var temEnvio = !!(s.envios && (s.envios.plano || s.envios.progresso));
 
     var itens = [
       {
@@ -102,13 +101,6 @@
         nota: 'Teoria direta, dicas e questões reais do ENEM.',
         tipo: 'link',
         href: proxHref || '#/ciclo'
-      },
-      {
-        feito: temEnvio,
-        titulo: 'Enviar seu plano ao professor',
-        nota: 'O WhatsApp abre com a mensagem pronta: é só tocar em enviar.',
-        tipo: 'link',
-        href: '#/enviar/plano'
       }
     ];
 
@@ -189,8 +181,8 @@
       },
       {
         olho: 'Passo 5 de 5 · Tudo pronto!',
-        titulo: 'Ative seus horários e avise o professor',
-        texto: 'No sininho 🔔 você escolhe dias e horários de estudo e redação. Quando fechar uma volta, mande seu progresso pelo WhatsApp em 💬 Enviar.',
+        titulo: 'Ative seus horários e tire dúvidas quando precisar',
+        texto: 'No sininho 🔔 você escolhe dias e horários de estudo e redação. Seu progresso já sincroniza automaticamente com o professor — use 💬 Ajuda se quiser tirar dúvidas ou pedir suporte.',
         alvoFn: function () {
           return isMobile()
             ? (document.querySelector('.topo-acoes') || document.querySelector('.lemb-resumo'))

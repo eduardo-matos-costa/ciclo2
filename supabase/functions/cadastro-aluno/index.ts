@@ -23,6 +23,13 @@ function emailValido(e: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 }
 
+function normalizarWhats(raw: unknown): string {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 13) return '';
+  if (digits.length === 10 || digits.length === 11) return '55' + digits;
+  return digits;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json(405, { ok: false, error: 'Método não permitido.' });
@@ -43,9 +50,13 @@ Deno.serve(async (req: Request) => {
   const nome = String(payload.nome || '').trim().replace(/\s+/g, ' ').slice(0, 120);
   const email = String(payload.email || '').trim().toLowerCase();
   const senha = String(payload.senha || '');
+  const whatsapp = normalizarWhats(payload.whatsapp);
 
   if (nome.length < 3 || nome.split(' ').length < 2) {
     return json(400, { ok: false, error: 'Informe seu nome completo (nome e sobrenome).' });
+  }
+  if (!whatsapp) {
+    return json(400, { ok: false, error: 'Informe um número de WhatsApp válido com DDD.' });
   }
   if (!emailValido(email)) {
     return json(400, { ok: false, error: 'Informe um e-mail válido.' });
@@ -70,7 +81,7 @@ Deno.serve(async (req: Request) => {
     email,
     password: senha,
     email_confirm: true,
-    user_metadata: { nome }
+    user_metadata: { nome, whatsapp }
   });
 
   if (createErr || !created?.user) {
@@ -98,6 +109,7 @@ Deno.serve(async (req: Request) => {
     user_id: userId,
     email,
     nome,
+    whatsapp,
     role: 'aluno',
     status_acesso: statusAcesso,
     acesso_ate: acessoAte,
@@ -132,6 +144,7 @@ Deno.serve(async (req: Request) => {
     acesso_ate: acessoAte,
     origem_acesso: origemAcesso,
     nome,
-    email
+    email,
+    whatsapp
   });
 });

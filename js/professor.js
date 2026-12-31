@@ -42,6 +42,19 @@
   }
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmtWhats(raw) {
+    var d = String(raw || '').replace(/\D/g, '');
+    if (!d) return '';
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+    if (d.length === 11) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    if (d.length === 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return raw;
+  }
+  function linkWhats(raw, msg) {
+    var d = String(raw || '').replace(/\D/g, '');
+    if (d.length === 10 || d.length === 11) d = '55' + d;
+    return 'https://wa.me/' + d + (msg ? '?text=' + encodeURIComponent(msg) : '');
+  }
   function chaveNome(nome) { return String(nome || '').normalize('NFD').replace(ACENTOS, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'aluno'; }
   function limparCharts() { chartsProf.forEach(function (c) { try { c.destroy(); } catch (e) {} }); chartsProf = []; }
 
@@ -297,12 +310,13 @@
   function exportarCSVNuvem() {
     var lista = (cloudData.perfis || []).slice();
     if (!lista.length) return avisarProf('Nada para exportar', 'Ainda não há alunos cadastrados na nuvem.');
-    var linhas = [['Aluno', 'E-mail', 'Status', 'Validade', 'Meta', 'Ultimo estudo', 'Assuntos feitos', 'Total assuntos', 'Por fora', 'Ultimo simulado', 'Ultima redacao', 'Erros vencidos', 'Origem'].join(';')];
+    var linhas = [['Aluno', 'E-mail', 'WhatsApp', 'Status', 'Validade', 'Meta', 'Ultimo estudo', 'Assuntos feitos', 'Total assuntos', 'Por fora', 'Ultimo simulado', 'Ultima redacao', 'Erros vencidos', 'Origem'].join(';')];
     lista.forEach(function (al) {
       var r = al.resumo || {};
       linhas.push([
         '"' + String(al.nome || '').replace(/"/g, '""') + '"',
         '"' + String(al.email || '').replace(/"/g, '""') + '"',
+        '"' + String(fmtWhats(al.whatsapp) || '').replace(/"/g, '""') + '"',
         statusEfetivo(al),
         al.acesso_ate ? fmtDataCurta(al.acesso_ate) : 'Sem validade',
         r.meta || 780,
@@ -457,8 +471,9 @@
     root.innerHTML = '<div class="sec"><div style="margin-bottom:8px"><button class="linkbtn" id="voltarCart">' + rotuloVoltar + '</button></div>' +
       '<div class="olho">' + olhoTxt + '</div>' +
       '<h1>' + esc(s.perfil.nome || meta.nomePerfil || 'Aluno') + '</h1>' +
-      (meta.emailPerfil ? '<p class="mute" style="margin:-6px 0 8px">' + esc(meta.emailPerfil) + '</p>' : '') +
-      selo + ' <span class="tag inc">🎯 Meta ' + esc(E.metaNota(s)) + '+</span></div>' +
+      (meta.emailPerfil ? '<p class="mute" style="margin:-6px 0 8px">' + esc(meta.emailPerfil) + (meta.whatsPerfil ? ' · <a href="' + esc(linkWhats(meta.whatsPerfil)) + '" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--verde)">📱 ' + esc(fmtWhats(meta.whatsPerfil)) + '</a>' : '') + '</p>' : '') +
+      selo + ' <span class="tag inc">🎯 Meta ' + esc(E.metaNota(s)) + '+</span>' +
+      (meta.whatsPerfil ? ' <a class="btn zap peq" style="margin-left:4px" href="' + esc(linkWhats(meta.whatsPerfil, 'Olá, ' + (s.perfil.nome || meta.nomePerfil || '').split(' ')[0] + '! Vi seu progresso aqui no Promover ENEM.')) + '" target="_blank" rel="noopener noreferrer">💬 Chamar no WhatsApp</a>' : '') + '</div>' +
       '<div class="kpis"><div class="card kpi"><b>' + esc(st.feitas) + ' / ' + esc(st.total) + '</b><span>assuntos concluídos' + (st.externas ? ' · ' + esc(st.externas) + ' por fora' : '') + '</span></div><div class="card kpi"><b>' + esc(er) + '</b><span>erros no caderno (' + esc(ed) + ' vencidos)</span></div><div class="card kpi"><b>' + esc(E.br(est.fim)) + '</b><span>fim estimado · ' + esc(est.semanas) + ' semanas</span></div></div>' +
       alertasHtml + secGraf +
       '<div class="grid g2 sec"><div class="card"><h3>Perfil</h3><p>🎯 Meta: <b>' + esc(E.metaNota(s)) + '+ pontos</b><br>🌎 ' + (s.perfil.lingua === 'esp' ? 'Espanhol' : 'Inglês') + '<br>🗓️ ' + esc(s.perfil.dias) + ' dias por semana<br>⏱ ' + esc(E.TEMPO[s.perfil.tempo] || '—') + '<br>📄 ENEM anterior: ' + enem + '<br>📝 Redações enviadas: ' + esc(s.redacao.enviadas) + '</p>' +
@@ -653,7 +668,7 @@
     });
   }
 
-  function renderModalSenhaTemp(res) {
+  function renderModalSenhaTemp(res, whatsapp) {
     var msg = 'Olá, ' + (res.nome || '') + '! Sua senha temporária na plataforma Promover ENEM é:\n\n' + res.senha_temporaria + '\n\nE-mail: ' + res.email + '\nAo entrar, o site vai pedir para você criar uma nova senha pessoal.';
     var m = abrirModalProf(
       '<div class="olho">Senha temporária gerada</div>' +
@@ -662,7 +677,7 @@
       '<div class="prof-modal-pass" id="tmpPassVal">' + esc(res.senha_temporaria) + '</div>' +
       '<div class="acoes">' +
         '<button type="button" class="btn" id="tmpCopy">📋 Copiar senha</button>' +
-        '<a class="btn zap" href="https://wa.me/?text=' + esc(encodeURIComponent(msg)) + '" target="_blank" rel="noopener noreferrer">💬 Enviar no WhatsApp</a>' +
+        '<a class="btn zap" href="' + esc(whatsapp ? linkWhats(whatsapp, msg) : ('https://wa.me/?text=' + encodeURIComponent(msg))) + '" target="_blank" rel="noopener noreferrer">💬 Enviar no WhatsApp</a>' +
         '<button type="button" class="btn sec2" id="tmpClose">Fechar</button>' +
       '</div>'
     );
@@ -772,6 +787,7 @@
         ts: row.updated_at ? Date.parse(row.updated_at) : Date.now(),
         nomePerfil: al.nome,
         emailPerfil: al.email,
+        whatsPerfil: al.whatsapp || '',
         statusAcesso: al.status_acesso,
         acessoAte: al.acesso_ate
       });
@@ -790,7 +806,8 @@
   function renderPainelNuvem(aba) {
     limparCharts();
     profGrafState = null;
-    if (aba) abaAtual = aba;
+    if (aba && aba !== 'codigo') abaAtual = aba;
+    if (abaAtual === 'codigo') abaAtual = 'turma';
     if (btnSairProf) btnSairProf.style.display = '';
 
     var perfis = cloudData.perfis || [];
@@ -810,12 +827,12 @@
         '<button type="button" role="tab" aria-selected="' + (abaAtual === 'turma') + '" class="prof-tab' + (abaAtual === 'turma' ? ' on' : '') + '" data-pf-tab="turma">👥 Turma (' + perfis.length + ')</button>' +
         '<button type="button" role="tab" aria-selected="' + (abaAtual === 'pendentes') + '" class="prof-tab' + (abaAtual === 'pendentes' ? ' on' : '') + '" data-pf-tab="pendentes">⏳ Aguardando confirmação' + (pendentes.length ? ' <em>' + pendentes.length + '</em>' : '') + '</button>' +
         '<button type="button" role="tab" aria-selected="' + (abaAtual === 'autorizados') + '" class="prof-tab' + (abaAtual === 'autorizados' ? ' on' : '') + '" data-pf-tab="autorizados">✅ E-mails pré-liberados (' + autorizados.length + ')</button>' +
-        '<button type="button" role="tab" aria-selected="' + (abaAtual === 'codigo') + '" class="prof-tab' + (abaAtual === 'codigo' ? ' on' : '') + '" data-pf-tab="codigo">🔎 Abrir por código</button>' +
       '</div>';
 
     var bodyHtml = '';
     if (abaAtual === 'turma') {
       var q = filtroBusca.trim().toLowerCase();
+      var qDig = q.replace(/\D/g, '');
       var filtrados = perfis.filter(function (al) {
         var st = statusEfetivo(al);
         if (filtroStatus === 'ativos' && st !== 'ativo') return false;
@@ -823,7 +840,9 @@
         if (filtroStatus === 'pausados' && st !== 'pausado' && st !== 'cancelado' && st !== 'vencido') return false;
         if (q) {
           var hay = ((al.nome || '') + ' ' + (al.email || '')).toLowerCase();
-          if (hay.indexOf(q) < 0) return false;
+          var hitTxt = hay.indexOf(q) >= 0;
+          var hitZap = qDig.length >= 4 && String(al.whatsapp || '').replace(/\D/g, '').indexOf(qDig) >= 0;
+          if (!hitTxt && !hitZap) return false;
         }
         return true;
       });
@@ -834,8 +853,11 @@
         var badgeCls = emTeste ? (st === 'ativo' ? 'pendente' : 'cancelado') : st;
         var badgeTxt = emTeste ? (st === 'ativo' ? 'Teste 3d' : 'Cancelado (3d)') : (STATUS_LBL[st] || st);
         var ultData = r.ultimoEstudo ? E.br(r.ultimoEstudo) : '—';
+        var whatsHtml = al.whatsapp
+          ? '<br><a href="' + esc(linkWhats(al.whatsapp)) + '" target="_blank" rel="noopener noreferrer" style="font-size:.78rem;font-weight:700;color:var(--verde);text-decoration:none">📱 ' + esc(fmtWhats(al.whatsapp)) + '</a>'
+          : '';
         return '<tr>' +
-          '<td><b>' + esc(al.nome || '(sem nome)') + '</b> <span class="prof-badge ' + esc(badgeCls) + '">' + esc(badgeTxt) + '</span><br><small class="mute">' + esc(al.email) + ' · Meta ' + esc(r.meta || 780) + '+</small></td>' +
+          '<td><b>' + esc(al.nome || '(sem nome)') + '</b> <span class="prof-badge ' + esc(badgeCls) + '">' + esc(badgeTxt) + '</span><br><small class="mute">' + esc(al.email) + ' · Meta ' + esc(r.meta || 780) + '+</small>' + whatsHtml + '</td>' +
           '<td>' + esc(ultData) + '</td>' +
           '<td>' + (r.total ? esc(r.feitas || 0) + '/' + esc(r.total) : '—') + (r.externas ? '<br><small class="mute">' + esc(r.externas) + ' por fora</small>' : '') + '</td>' +
           '<td>' + (r.ultSim != null ? '<b>' + esc(r.ultSim) + '</b>' : '—') + '</td>' +
@@ -844,6 +866,7 @@
           '<td><small>' + esc(fmtDataCurta(al.acesso_ate)) + '</small></td>' +
           '<td><div style="display:flex;gap:6px;flex-wrap:wrap">' +
             '<button type="button" class="btn peq" data-open-uid="' + esc(al.user_id) + '">Abrir</button>' +
+            (al.whatsapp ? '<a class="btn zap peq" href="' + esc(linkWhats(al.whatsapp)) + '" target="_blank" rel="noopener noreferrer" title="Chamar no WhatsApp">💬</a>' : '') +
             '<button type="button" class="btn sec2 peq" data-reset-uid="' + esc(al.user_id) + '" title="Gerar senha temporária">🔑 Senha</button>' +
             ((st === 'pendente' || emTeste)
               ? '<button type="button" class="btn sec2 peq" data-aprovar-uid="' + esc(al.user_id) + '" title="Confirmar acesso do aluno">✓ Confirmar</button>' +
@@ -863,7 +886,7 @@
         '<div class="card sec">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:220px">' +
-              '<input class="campo" id="pfBusca" type="search" placeholder="Buscar nome ou e-mail…" value="' + esc(filtroBusca) + '" style="max-width:280px">' +
+              '<input class="campo" id="pfBusca" type="search" placeholder="Buscar nome, e-mail ou WhatsApp…" value="' + esc(filtroBusca) + '" style="max-width:280px">' +
               '<select class="campo" id="pfFiltro" style="max-width:170px">' +
                 '<option value="todos"' + (filtroStatus === 'todos' ? ' selected' : '') + '>Todos (' + perfis.length + ')</option>' +
                 '<option value="ativos"' + (filtroStatus === 'ativos' ? ' selected' : '') + '>Ativos (' + ativosCount + ')</option>' +
@@ -890,7 +913,9 @@
             : '<span class="prof-badge cancelado">Cancelado (3d expirou)</span>')
           : '<span class="prof-badge pendente">Pendente</span>';
         return '<tr>' +
-          '<td><b>' + esc(al.nome || '(sem nome)') + '</b><br><small class="mute">' + esc(al.email) + '</small></td>' +
+          '<td><b>' + esc(al.nome || '(sem nome)') + '</b><br><small class="mute">' + esc(al.email) + '</small>' +
+          (al.whatsapp ? '<br><a href="' + esc(linkWhats(al.whatsapp)) + '" target="_blank" rel="noopener noreferrer" style="font-size:.78rem;font-weight:700;color:var(--verde);text-decoration:none">📱 ' + esc(fmtWhats(al.whatsapp)) + '</a>' : '') +
+          '</td>' +
           '<td>' + sitHtml + '</td>' +
           '<td>' + esc(fmtDataCurta(al.created_at)) + '</td>' +
           '<td><div style="display:flex;gap:8px;flex-wrap:wrap">' +
@@ -1042,7 +1067,7 @@
           'A senha atual de "' + (alR.nome || alR.email) + '" será substituída e o aluno precisará escolher uma nova senha ao entrar.',
           function () {
             C.client().invoke('mentor-alunos', { action: 'resetar_senha', user_id: alR.user_id }).then(function (res) {
-              renderModalSenhaTemp(res);
+              renderModalSenhaTemp(res, alR.whatsapp || '');
             }).catch(function (err) {
               avisarProf('Erro ao redefinir senha', (err && err.message) || 'Tente novamente.');
             });

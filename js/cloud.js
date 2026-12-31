@@ -91,6 +91,23 @@
     } catch (e) { return '—'; }
   }
 
+  function normalizarWhats(raw) {
+    var d = String(raw || '').replace(/\D/g, '');
+    if (d.length < 10 || d.length > 13) return '';
+    return (d.length === 10 || d.length === 11) ? ('55' + d) : d;
+  }
+
+  function mascararWhats(raw) {
+    var d = String(raw || '').replace(/\D/g, '');
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+    d = d.slice(0, 11);
+    if (!d.length) return '';
+    if (d.length <= 2) return '(' + d;
+    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+
   function whatsappUrl(msg) {
     if (E && typeof E.whatsapp === 'function') return E.whatsapp(msg);
     var num = (M && M.whatsapp) || '';
@@ -243,6 +260,8 @@
         '<p class="mute" style="margin:0 0 10px;font-size:.86rem">Crie seu acesso de 1ª vez e comece a estudar <b>na hora</b>! Novos cadastros têm <b>3 dias de acesso liberado</b> enquanto o professor confirma sua conta.</p>' +
         '<label class="auth-lbl" for="crNome">Nome completo</label>' +
         '<input class="campo" id="crNome" type="text" autocomplete="name" required placeholder="Ex.: Ana Beatriz Souza">' +
+        '<label class="auth-lbl" for="crWhats">WhatsApp (com DDD)</label>' +
+        '<input class="campo" id="crWhats" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(85) 99999-8888" maxlength="16">' +
         '<label class="auth-lbl" for="crEmail">E-mail</label>' +
         '<input class="campo" id="crEmail" type="email" inputmode="email" autocomplete="email" required placeholder="seuemail@exemplo.com">' +
         '<label class="auth-lbl" for="crSenha">Crie uma senha</label>' +
@@ -322,19 +341,27 @@
 
     var fCri = box.querySelector('#formCriar');
     if (fCri) {
+      var crWhatsInp = box.querySelector('#crWhats');
+      if (crWhatsInp) {
+        crWhatsInp.addEventListener('input', function () {
+          crWhatsInp.value = mascararWhats(crWhatsInp.value);
+        });
+      }
       fCri.onsubmit = function (ev) {
         ev.preventDefault();
         limparErro(box);
         var nome = box.querySelector('#crNome').value.trim().replace(/\s+/g, ' ');
+        var whatsapp = normalizarWhats(box.querySelector('#crWhats').value);
         var email = box.querySelector('#crEmail').value.trim().toLowerCase();
         var senha = box.querySelector('#crSenha').value;
         var senha2 = box.querySelector('#crSenha2').value;
         if (nome.split(' ').length < 2) return mostrarErro(box, 'Digite seu nome completo (nome e sobrenome).');
+        if (!whatsapp) return mostrarErro(box, 'Digite um número de WhatsApp válido com DDD.');
         if (senha.length < 6) return mostrarErro(box, 'A senha precisa ter pelo menos 6 caracteres.');
         if (senha !== senha2) return mostrarErro(box, 'As duas senhas não coincidem.');
         var bt = box.querySelector('#crEnviar');
         bt.disabled = true; bt.textContent = 'Criando conta…';
-        client.invoke('cadastro-aluno', { nome: nome, email: email, senha: senha }, { public: true }).then(function (res) {
+        client.invoke('cadastro-aluno', { nome: nome, email: email, senha: senha, whatsapp: whatsapp }, { public: true }).then(function (res) {
           if (!res || !res.ok) throw new Error((res && res.error) || 'Não foi possível criar a conta.');
           return client.signInWithPassword(email, senha).then(function (sess) {
             sessaoAtual = sess;
@@ -803,12 +830,20 @@
       '<h2>' + esc(perfilAtual.nome || perfilAtual.email) + '</h2>' +
       '<div class="alerta-item ' + (statusSync === 'offline' || statusSync === 'error' ? 'warn' : 'ok') + '">' +
         '<b>' + iconeSync() + ' ' + esc(textoSync()) + '</b><br>' +
-        '<span class="mute" style="font-size:.82rem">E-mail: ' + esc(perfilAtual.email) + '<br>Acesso: ' + ((perfilAtual.origem_acesso === 'teste_3d' && acessoValido(perfilAtual)) ? '<b>Liberado por 3 dias</b> (até ' + esc(fmtDataCurta(perfilAtual.acesso_ate)) + ' · aguardando confirmação do professor)' : '<b>' + esc(perfilAtual.status_acesso) + '</b> (' + esc(fmtDataCurta(perfilAtual.acesso_ate)) + ')') + '</span>' +
+        '<span class="mute" style="font-size:.82rem">E-mail: ' + esc(perfilAtual.email) + '<br>WhatsApp: ' + (perfilAtual.whatsapp ? esc(mascararWhats(perfilAtual.whatsapp)) : '<i>não informado</i>') + '<br>Acesso: ' + ((perfilAtual.origem_acesso === 'teste_3d' && acessoValido(perfilAtual)) ? '<b>Liberado por 3 dias</b> (até ' + esc(fmtDataCurta(perfilAtual.acesso_ate)) + ' · aguardando confirmação do professor)' : '<b>' + esc(perfilAtual.status_acesso) + '</b> (' + esc(fmtDataCurta(perfilAtual.acesso_ate)) + ')') + '</span>' +
       '</div>' +
       '<div class="acoes">' +
         '<button type="button" class="btn" id="ctSync">🔄 Sincronizar agora</button>' +
         '<a class="btn sec2" href="#/enviar" id="ctBkp">💾 Backup (.json)</a>' +
       '</div>' +
+      '<details class="peg" style="margin-top:14px"><summary>📱 ' + (perfilAtual.whatsapp ? 'Atualizar meu WhatsApp' : 'Adicionar meu WhatsApp') + '</summary><div>' +
+        '<form id="ctFormWhats">' +
+          '<label class="auth-lbl" for="ctWhats" style="margin-top:0">WhatsApp (com DDD)</label>' +
+          '<input class="campo" id="ctWhats" type="tel" inputmode="tel" maxlength="16" required placeholder="(85) 99999-8888" value="' + esc(mascararWhats(perfilAtual.whatsapp || '')) + '">' +
+          '<p id="ctWhatsMsg" style="font-size:.84rem;margin:8px 0 0"></p>' +
+          '<div class="acoes"><button type="submit" class="btn peq" id="ctSalvarW">Salvar WhatsApp</button></div>' +
+        '</form>' +
+      '</div></details>' +
       '<details class="peg" style="margin-top:14px"><summary>🔑 Alterar minha senha</summary><div>' +
         '<form id="ctFormSenha">' +
           '<label class="auth-lbl" for="ctS1" style="margin-top:0">Nova senha</label>' +
@@ -846,6 +881,34 @@
         onConfirmar: sair
       });
     };
+    var ctWInp = box.querySelector('#ctWhats');
+    if (ctWInp) ctWInp.addEventListener('input', function () { ctWInp.value = mascararWhats(ctWInp.value); });
+    var ctFW = box.querySelector('#ctFormWhats');
+    if (ctFW) {
+      ctFW.onsubmit = function (ev) {
+        ev.preventDefault();
+        var msgW = box.querySelector('#ctWhatsMsg');
+        var normW = normalizarWhats(ctWInp.value);
+        if (!normW) { msgW.style.color = 'var(--vermelho)'; msgW.textContent = 'Informe um WhatsApp válido com DDD.'; return; }
+        var btW = box.querySelector('#ctSalvarW');
+        btW.disabled = true; btW.textContent = 'Salvando…';
+        client.rest('/perfis?user_id=eq.' + encodeURIComponent(perfilAtual.user_id), {
+          method: 'PATCH',
+          headers: { Prefer: 'return=minimal' },
+          body: { whatsapp: normW }
+        }).then(function () {
+          perfilAtual.whatsapp = normW;
+          salvarJson(chavePerfil(perfilAtual.user_id), perfilAtual);
+          msgW.style.color = 'var(--verde)';
+          msgW.textContent = '✓ WhatsApp salvo: ' + mascararWhats(normW);
+        }).catch(function (err) {
+          msgW.style.color = 'var(--vermelho)';
+          msgW.textContent = (err && err.message) || 'Erro ao salvar WhatsApp.';
+        }).finally(function () {
+          btW.disabled = false; btW.textContent = 'Salvar WhatsApp';
+        });
+      };
+    }
     box.querySelector('#ctFormSenha').onsubmit = function (ev) {
       ev.preventDefault();
       var s1 = box.querySelector('#ctS1').value;

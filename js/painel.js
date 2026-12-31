@@ -130,7 +130,8 @@
     if (ritmo && ritmo.atrasado) {
       avisosHtml += '<div class="alerta-item warn"><b>⚠ Ritmo de estudo:</b> no ritmo atual o conteúdo termina <b>' + ritmo.semanas + ' semana(s) após</b> a data estimada do ENEM (' + E.br(ritmo.dataEnem) + '). Considere +1 bloco/dia em <a href="#/perfil"><b>Refazer questionário</b></a> ou priorize assuntos Base TRI.</div>';
     }
-    if (E.precisaBackup(s)) {
+    var emNuvem = !!(window.CLOUD && window.CLOUD.ativo && !(window.CLOUD.modoVisitante && window.CLOUD.modoVisitante()));
+    if (!emNuvem && E.precisaBackup(s)) {
       avisosHtml += '<div class="alerta-item"><b>💾 Lembrete de segurança:</b> faz tempo desde o seu último backup. <a href="#/enviar"><b>Salve um backup (.json)</b></a> para não perder seu progresso.</div>';
     }
     var lembResumo = A.lembretes ? A.lembretes.resumoCurto(s) : null;
@@ -167,7 +168,7 @@
       '<div class="card kpi"><b>' + E.br(est.fim) + '</b><span>fim estimado do conteúdo · ' + est.semanas + ' semanas</span></div></div>' +
       cardRitmo +
       '<div class="grid g2 sec"><div class="card"><h3>Progresso por área</h3><p class="mute" style="font-size:.82rem;margin-top:-6px">assuntos concluídos · acertos na 1ª tentativa (só onde você fez as questões)</p>' + areas + '</div>' +
-      '<div class="card"><h3>Mantenha o professor por dentro</h3><p class="mute">Mande o seu plano quando montar ou mudar o ciclo, e o progresso quando terminar uma volta.</p><div class="acoes"><a class="btn zap" href="#/enviar/progresso">💬 Enviar progresso</a><a class="btn sec2" href="#/enviar/plano">Enviar plano</a>' + (!A.ambiente().standalone ? '<button type="button" class="btn sec2" data-a="instalar">📲 Instalar no celular</button>' : '') + '<button type="button" class="btn sec2" data-a="tour">❓ Como usar</button></div></div></div>', '');
+      '<div class="card"><h3>Precisa de ajuda?</h3><p class="mute">Seu ciclo e progresso já vão automaticamente para o painel do professor. Use o WhatsApp para tirar dúvidas, pedir ajuda ou enviar sua redação.</p><div class="acoes"><a class="btn zap" href="#/enviar">💬 Pedir ajuda</a><a class="btn sec2" href="#/redacao">📝 Enviar redação</a>' + (!A.ambiente().standalone ? '<button type="button" class="btn sec2" data-a="instalar">📲 Instalar no celular</button>' : '') + '<button type="button" class="btn sec2" data-a="tour">❓ Como usar</button></div></div></div>', '');
     A.app().onclick = function (e) {
       var tour = e.target.closest('[data-a=tour]'); if (tour) return A.tutorial && A.tutorial.iniciarTour();
       var conq = e.target.closest('[data-a=conquistas]'); if (conq) return A.motivacao && A.motivacao.abrirModalConquistas(s);

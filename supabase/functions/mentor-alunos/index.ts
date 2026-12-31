@@ -96,7 +96,7 @@ Deno.serve(async (req: Request) => {
       const [pRes, aRes] = await Promise.all([
         admin
           .from('perfis')
-          .select('user_id, email, nome, role, status_acesso, acesso_ate, precisa_trocar_senha, origem_acesso, resumo, created_at, updated_at')
+          .select('user_id, email, nome, whatsapp, role, status_acesso, acesso_ate, precisa_trocar_senha, origem_acesso, resumo, created_at, updated_at')
           .eq('role', 'aluno')
           .order('updated_at', { ascending: false }),
         admin
