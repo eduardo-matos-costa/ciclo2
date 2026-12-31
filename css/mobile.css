@@ -100,7 +100,7 @@ html[data-mode="dark"] .m2-flash{animation-name:m2flashD}
   .topo-acao svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .topo-acao i{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--amarelo);border:1.5px solid var(--tinta)}
   .topo-acao i.on-verde{background:var(--verde)}
-  .topo-fogo{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 10px;border:2px solid var(--tinta);border-radius:12px;background:var(--branco);color:var(--tinta);font-weight:800;font-size:.86rem;white-space:nowrap}
+  .topo-fogo{display:inline-flex;align-items:center;gap:5px;height:44px;padding:0 9px;border:2px solid var(--tinta);border-radius:12px;background:var(--branco);color:var(--tinta);font-weight:800;font-size:.82rem;white-space:nowrap}
   .topo-fogo.on{background:var(--amarelo);color:var(--destaque-tinta)}
   html[data-theme="allblack"] .topo-fogo{background:#0A0A0D;color:#FFFFFF;border-color:#FFFFFF}
   html[data-theme="allblack"] .topo-fogo.on{background:#FFE600;color:#000000;border-color:#FFFFFF}
@@ -190,5 +190,12 @@ html[data-mode="dark"] .m2-flash{animation-name:m2flashD}
   .dom-mat-bts{width:100%}
   .dom-mat-bts .btn.peq{flex:1 1 auto;min-height:36px}
   .area-linha.diag-linha{grid-template-columns:86px minmax(0,1fr) 92px;gap:8px}
+}
+@media (max-width:380px){
+  .marca b{font-size:1.02rem}
+  .topo-acoes{gap:5px}
+  .topo-acao{width:40px;height:40px}
+  .topo-fogo{height:40px;padding:0 7px;gap:4px;font-size:.78rem}
+  .topo-fogo .fogo-med{font-size:.72rem}
 }
 @keyframes m2sobe{from{transform:translateY(100%)}to{transform:none}}

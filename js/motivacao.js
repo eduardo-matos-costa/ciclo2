@@ -364,11 +364,18 @@
         '</div>';
     }).join('');
 
+    var devidosRev = (typeof E.stats === 'function') ? E.stats(s).devidos : 0;
+    var statusHoje = c.estudouHoje ? '<b style="color:var(--verde)">✓ Hoje</b>' : '<span>⚡ Falta estudar hoje</span>';
+    var btRevRap = (!c.estudouHoje && devidosRev > 0)
+      ? '<div class="acoes" style="margin:0 0 10px"><button type="button" class="btn peq" id="conqRevRap">⚡ Revisão rápida (2 min)</button></div>'
+      : '';
+
     var box = A.modal(
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">' +
       '<div><div class="olho">Conquistas reais · sem XP vazio</div><h2 style="margin-bottom:4px">' + desb + ' de ' + lista.length + ' desbloqueadas</h2></div>' +
       '<button type="button" class="btn peq sec2" id="conqSom">' + (on ? '🔊 Sons ligados' : '🔇 Sons silenciados') + '</button></div>' +
-      '<p class="mute" style="margin-top:0">Ofensiva atual: <b>🔥 ' + c.sequencia + ' dia(s)</b> (melhor: ' + Math.max(c.sequencia, mot.melhorSeq || 0) + ') · Erros vencidos: <b>' + (mot.errosVencidos || 0) + '</b> · Revanches: <b>' + (mot.revanches || 0) + '</b></p>' +
+      '<p class="mute" style="margin-top:0">Ofensiva: <b>🔥 ' + c.sequencia + ' dia(s)</b> (melhor: ' + Math.max(c.sequencia, mot.melhorSeq || 0) + ') · 🛡️ ' + c.escudosSemana + ' folga(s)/sem · ' + statusHoje + '<br>Erros vencidos: <b>' + (mot.errosVencidos || 0) + '</b> · Revanches: <b>' + (mot.revanches || 0) + '</b></p>' +
+      btRevRap +
       '<div class="conq-grid">' + grid + '</div>' +
       '<div class="acoes" style="justify-content:space-between;margin-top:16px">' +
       '<button type="button" class="btn" id="conqCardGeral">📸 Gerar card do meu progresso</button>' +
@@ -376,6 +383,8 @@
     );
 
     box.querySelector('#conqFechar').onclick = A.fecharModal;
+    var btRev = box.querySelector('#conqRevRap');
+    if (btRev) btRev.onclick = function () { A.fecharModal(); A.go('/erros?rapida=1'); };
     box.querySelector('#conqCardGeral').onclick = function () { abrirCardProgresso(s); };
     box.querySelector('#conqSom').onclick = function () {
       var ativo = toggleSom();

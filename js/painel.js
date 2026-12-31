@@ -100,27 +100,6 @@
     var diasEnem = E.diasParaEnem();
     var ritmo = E.alertaRitmo(s);
     var constancia = E.constanciaSemana(s);
-    var mot = s.motivacao || { errosVencidos: 0, revanches: 0, melhorSeq: 0, conquistas: [] };
-    var listaConq = (typeof E.conquistas === 'function') ? E.conquistas(s) : [];
-    var desbConq = listaConq.filter(function (x) { return x.ok; }).length;
-    var totConq = listaConq.length || 8;
-    var txtSeq = constancia.sequencia >= 1
-      ? ('🔥 <b>' + constancia.sequencia + (constancia.sequencia === 1 ? ' dia' : ' dias') + '</b>')
-      : '🔥 <b>Comece hoje</b>';
-    var shieldTitle = 'Escudo ativo: até ' + constancia.escudosSemana + ' folga(s)/sem não quebra sua ofensiva';
-    var metaBits = '<span class="mot-bar-meta" title="' + shieldTitle + '">· 🛡️ ' + constancia.escudosSemana + '/sem</span>';
-    if (constancia.estudouHoje) metaBits += '<span class="mot-bar-ok">· ✓ Hoje</span>';
-    if (mot.errosVencidos > 0) metaBits += '<span class="mot-bar-ok desk-only">· ⚔️ ' + mot.errosVencidos + ' venc.</span>';
-    var acaoRapidaHtml = (!constancia.estudouHoje && st.devidos > 0)
-      ? '<a class="mot-chip pri" href="#/erros?rapida=1">▶ Rev. 2 min</a>'
-      : '';
-    var motStripHtml = '<div class="mot-bar">' +
-      '<div class="mot-bar-info"><span class="mot-bar-seq">' + txtSeq + '</span>' + metaBits + '</div>' +
-      '<div class="mot-bar-acoes">' +
-      acaoRapidaHtml +
-      '<button type="button" class="mot-chip" data-a="conquistas" title="Ver conquistas, sons e cards">🏅 ' + desbConq + '/' + totConq + '</button>' +
-      ((st.feitas >= 1 || constancia.sequencia >= 2) ? '<button type="button" class="mot-chip desk-only" data-a="card-progresso">📸 Card</button>' : '') +
-      '</div></div>';
     var simsOrd = (s.simulados || []).slice().sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); });
     var ultSim = simsOrd.length ? simsOrd[simsOrd.length - 1] : null;
     var redsOrd = (s.redacao && s.redacao.historico ? s.redacao.historico : []).slice().sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); });
@@ -158,7 +137,6 @@
     var proxHref = prox ? (prox === 'rev' ? '#/erros' : prox === 'red-livre' ? '#/redacao' : '#/missao/' + prox) : '#/ciclo';
     var guiaHtml = A.tutorial ? A.tutorial.htmlPrimeirosPassos(s, proxHref, prox) : '';
     A.shell(
-      motStripHtml +
       '<section class="hero"><div><div class="olho">ENEM ' + M.enem.ano + (diasEnem ? ' · faltam ~' + diasEnem + ' dias' : '') + ' · Meta ' + meta + '+</div><h1>Olá, ' + A.esc(primeiro) + '! <span class="marca-texto">Volta ' + v.n + '</span> do seu ciclo.</h1>' +
       '<p class="mute" style="margin-top:-4px">O site organiza a ordem do que estudar e cuida da sua revisão. A teoria você pode aprender onde preferir (livro, aula, cursinho): é só registrar aqui o que concluiu.</p>' + cardProx + '</div>' + A.roda(s) + '</section>' +
       guiaHtml +
@@ -171,8 +149,6 @@
       '<div class="card"><h3>Precisa de ajuda?</h3><p class="mute">Seu ciclo e progresso já vão automaticamente para o painel do professor. Use o WhatsApp para tirar dúvidas, pedir ajuda ou enviar sua redação.</p><div class="acoes"><a class="btn zap" href="#/enviar">💬 Pedir ajuda</a><a class="btn sec2" href="#/redacao">📝 Enviar redação</a>' + (!A.ambiente().standalone ? '<button type="button" class="btn sec2" data-a="instalar">📲 Instalar no celular</button>' : '') + '<button type="button" class="btn sec2" data-a="tour">❓ Como usar</button></div></div></div>', '');
     A.app().onclick = function (e) {
       var tour = e.target.closest('[data-a=tour]'); if (tour) return A.tutorial && A.tutorial.iniciarTour();
-      var conq = e.target.closest('[data-a=conquistas]'); if (conq) return A.motivacao && A.motivacao.abrirModalConquistas(s);
-      var cprog = e.target.closest('[data-a=card-progresso]'); if (cprog) return A.motivacao && A.motivacao.abrirCardProgresso(s);
       var dg = e.target.closest('[data-a=dispensar-guia]');
       if (dg && A.tutorial) {
         A.tutorial.dispensarCard();

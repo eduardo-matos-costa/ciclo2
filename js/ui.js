@@ -182,7 +182,10 @@
     nav += '<button type="button" class="tema-btn" id="btnTutorial" aria-label="Como usar o site" title="Como usar o site (guia rápido de 30s)">?</button>';
     if (A.S && A.S.perfil && typeof E.constanciaSemana === 'function') {
       var constNav = E.constanciaSemana(A.S);
-      nav += '<button type="button" class="nav-fogo' + (constNav.estudouHoje ? ' on' : '') + '" id="btnFogo" aria-label="Ofensiva: ' + constNav.sequencia + ' dia(s). Abrir conquistas" title="Ofensiva protegida (' + constNav.escudosRestantes + ' folga(s)/sem) · Clique para ver Conquistas">🔥 ' + constNav.sequencia + '</button>';
+      var conqNav = (typeof E.conquistas === 'function') ? E.conquistas(A.S) : [];
+      var desbNav = conqNav.filter(function (c) { return c.ok; }).length;
+      var totNav = conqNav.length || 8;
+      nav += '<button type="button" class="nav-fogo' + (constNav.estudouHoje ? ' on' : '') + '" id="btnFogo" aria-label="Ofensiva: ' + constNav.sequencia + ' dia(s), ' + desbNav + ' de ' + totNav + ' conquistas" title="Ofensiva: ' + constNav.sequencia + ' dia(s) · 🛡️ ' + constNav.escudosSemana + ' folga(s)/sem · ' + (constNav.estudouHoje ? '✓ Estudou hoje' : 'Ainda não estudou hoje') + ' · Clique para abrir Conquistas"><span>🔥 ' + constNav.sequencia + '</span><span class="fogo-sep" aria-hidden="true"></span><span class="fogo-med">🏅 ' + desbNav + '/' + totNav + '</span></button>';
     }
     var somOn = !(A.motivacao && A.motivacao.somAtivo && !A.motivacao.somAtivo());
     nav += '<button type="button" class="tema-btn" id="btnSom" aria-label="' + (somOn ? 'Silenciar micro-sons de estudo' : 'Ativar micro-sons de estudo') + '" title="' + (somOn ? 'Micro-sons ativados (clique para silenciar)' : 'Micro-sons silenciados (clique para ativar)') + '">' + (somOn ? '🔊' : '🔇') + '</button>';

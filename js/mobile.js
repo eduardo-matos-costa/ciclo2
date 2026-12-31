@@ -73,12 +73,15 @@
       var acoes = document.createElement('div');
       acoes.className = 'topo-acoes';
       var constMob = (typeof E.constanciaSemana === 'function') ? E.constanciaSemana(A.S) : { sequencia: 0, estudouHoje: false };
+      var conqMob = (typeof E.conquistas === 'function') ? E.conquistas(A.S) : [];
+      var desbMob = conqMob.filter(function (c) { return c.ok; }).length;
+      var totMob = conqMob.length || 8;
       var fogoMob = document.createElement('button');
       fogoMob.type = 'button';
       fogoMob.className = 'topo-fogo' + (constMob.estudouHoje ? ' on' : '');
       fogoMob.id = 'btnFogoMob';
-      fogoMob.setAttribute('aria-label', 'Ofensiva: ' + constMob.sequencia + ' dia(s). Abrir conquistas');
-      fogoMob.innerHTML = '🔥 ' + constMob.sequencia;
+      fogoMob.setAttribute('aria-label', 'Ofensiva: ' + constMob.sequencia + ' dia(s), ' + desbMob + ' de ' + totMob + ' conquistas. Abrir conquistas');
+      fogoMob.innerHTML = '<span>🔥 ' + constMob.sequencia + '</span><span class="fogo-sep" aria-hidden="true"></span><span class="fogo-med">🏅 ' + desbMob + '/' + totMob + '</span>';
       fogoMob.onclick = function () { if (A.motivacao && A.motivacao.abrirModalConquistas) A.motivacao.abrirModalConquistas(A.S); };
       acoes.appendChild(fogoMob);
       var lembOn = !!(A.S.rotina && A.S.rotina.ativo && A.lembretes && A.lembretes.statusPermissao() === 'granted');

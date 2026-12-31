@@ -2,7 +2,7 @@
 
 > **Documento vivo de rastreabilidade completa** entre requisitos, código-fonte, banco de dados (Supabase), segurança, acervo pedagógico (90 missões / 784 questões), decisões arquiteturais e histórico Git em produção.
 >
-> **Última atualização:** 31/12/2026 · **Versão de assets (`?v=`):** `20261231cloud13` · **`MAPA.versao`:** `2026-12-29promover2` · **Tag local preservada:** `v1.0-local` (`88afdd0`)
+> **Última atualização:** 31/12/2026 · **Versão de assets (`?v=`):** `20261231cloud14` · **`MAPA.versao`:** `2026-12-29promover2` · **Tag local preservada:** `v1.0-local` (`88afdd0`)
 
 ---
 
@@ -24,7 +24,8 @@
 | 12 | `4b2923a` | `main` | `20261231cloud10` | **Dopamina saudável:** `js/motivacao.js` (micro-sons Web Audio 0 KB, conquistas reais e card PNG `4:5` pros Stories/WhatsApp), ofensiva com escudo de descanso (`🛡️`), faixa `.mot-strip` no topo, pílula `🔥 X` fixa no cabeçalho, ação rápida 2–5 min, Modo Revanche (`4/4` vencido), Combo de Foco (`≥ 10 s`) e feedback universal em `A.questao()` + `testePulo()` | Histórico `main` |
 | 13 | `a4e4d39` | `main` | `20261231cloud11` | **Polimento visual mobile:** barra `.mot-bar` compacta em 1 linha (`~48px`), sem botão duplicado quando não há revisão vencida, e escudo limitado a `1–2` folgas/sem | Histórico `main` |
 | 14 | `7303228` | `main` (`origin/main`) | `20261231cloud12` | **WhatsApp no cadastro + limpeza do legado:** coluna `perfis.whatsapp` (migration Supabase + `cadastro-aluno` v3 + `mentor-alunos` v3), máscara `(DD) 9XXXX-XXXX` no cadastro e edição em `Minha conta`, WhatsApp clicável/buscável/CSV no `/professor`, remoção da aba `Abrir por código` na nuvem e troca de `Enviar plano/progresso` por **`Ajuda e backup`** (mantendo dúvidas no WhatsApp, Redação e backup `.json`) | Substituído por #15 |
-| 15 | *(este commit)* | `main` (`origin/main`) | `20261231cloud13` | **Correção `testePulo` ("Provar com 2 questões"):** ao errar o teste de pulo, assuntos marcados como `Domino (1)` são rebaixados imediatamente para `Médio (2)` (com recálculo da volta e salvamento); todas as 4 telas (`js/mobile.js`, `js/painel.js`, `js/missao.js`, `js/dominio.js`) deixam de oferecer o teste quando o assunto já está em `s.ciclo.adiantados` | **Produção atual** |
+| 15 | `bf5286e` | `main` (`origin/main`) | `20261231cloud13` | **Correção `testePulo` ("Provar com 2 questões"):** ao errar o teste de pulo, assuntos marcados como `Domino (1)` são rebaixados imediatamente para `Médio (2)` (com recálculo da volta e salvamento); todas as 4 telas (`js/mobile.js`, `js/painel.js`, `js/missao.js`, `js/dominio.js`) deixam de oferecer o teste quando o assunto já está em `s.ciclo.adiantados` | Substituído por #16 |
+| 16 | *(este commit)* | `main` (`origin/main`) | `20261231cloud14` | **Topo minimalista de ofensiva + conquistas:** remoção da barra redundante `.mot-bar` da tela inicial; unificação do contador de medalhas (`🔥 X \| 🏅 Y/8`) no botão de ofensiva do topo (desktop e mobile) e exibição do escudo/status de hoje/revisão rápida dentro do modal de Conquistas | **Produção atual** |
 
 **URLs de produção (Cloudflare Pages Free — R$ 0/mês):**
 - App do aluno: `https://promover-enem.pages.dev`
@@ -62,7 +63,7 @@
 | ID | Requisito | Como é garantido | Verificação |
 |---|---|---|---|
 | `RNF-01` | Zero-build (sem bundler/transpiler) | HTML/CSS/JS vanilla + `Chart.js` vendorizado em `js/vendor/` | Roda direto em qualquer servidor estático / Cloudflare Pages (`Framework: None`) |
-| `RNF-02` | Operação offline-first / PWA | `sw.js` (`cache-first` para `?v=` e `/img/`, `network-first` + `no-cache` para HTML) | `validar.js` checa `CORE` e `?v=` unificado (`20261231cloud13`) |
+| `RNF-02` | Operação offline-first / PWA | `sw.js` (`cache-first` para `?v=` e `/img/`, `network-first` + `no-cache` para HTML) | `validar.js` checa `CORE` e `?v=` unificado (`20261231cloud14`) |
 | `RNF-03` | Atualização sem cache preso (redirects 308 Cloudflare) | `sw.js` redirect-safe + `updateViaCache: 'none'` + reload em `controllerchange` | Commit `e8f10ea` verificado em produção |
 | `RNF-04` | Custo operacional **R$ 0/mês** | Cloudflare Pages Free (uso comercial permitido) + Supabase Free (`sa-east-1`) | Sem add-ons, sem cartão, sem plano pago |
 | `RNF-05` | Baixo consumo de banda / egress Supabase | `baixarVersaoRemota()` + `perfis.resumo` jsonb leve + debounce 4s + `E.hashConteudo` | Commit `d332d27` (~95% redução em reaberturas) |
