@@ -104,28 +104,22 @@
     var listaConq = (typeof E.conquistas === 'function') ? E.conquistas(s) : [];
     var desbConq = listaConq.filter(function (x) { return x.ok; }).length;
     var totConq = listaConq.length || 8;
-    var txtSeq = constancia.sequencia >= 2
-      ? ('🔥 <b>' + constancia.sequencia + ' dias seguidos</b>')
-      : (constancia.sequencia === 1 ? '🔥 <b>1 dia no ritmo</b>' : '⚡ <b>Comece sua ofensiva hoje</b>');
-    var escudoTxt = '🛡️ Escudo: ' + constancia.escudosRestantes + ' folga' + (constancia.escudosRestantes === 1 ? '' : 's') + '/sem';
-    var acaoRapidaHtml = '';
-    if (constancia.estudouHoje) {
-      acaoRapidaHtml = '<span class="tag ok">✓ Meta de hoje garantida</span>';
-    } else if (st.devidos > 0) {
-      acaoRapidaHtml = '<a class="btn peq" href="#/erros?rapida=1">⚡ Revisão rápida (2 min)</a>';
-    } else if (prox && prox !== 'rev' && prox !== 'red-livre') {
-      acaoRapidaHtml = '<a class="btn peq" href="#/missao/' + prox + '">⚡ Começar hoje (5 min)</a>';
-    }
-    var motStripHtml = '<div class="card mot-strip mot-topo">' +
-      '<div class="mot-stat">' +
-      '<span class="mot-seq">' + txtSeq + '</span>' +
-      '<span class="tag" title="Até ' + constancia.escudosSemana + ' dia(s) de folga por semana não quebram sua ofensiva">' + escudoTxt + '</span>' +
-      (mot.errosVencidos > 0 ? '<span class="tag ok">⚔️ ' + mot.errosVencidos + (mot.errosVencidos === 1 ? ' erro vencido' : ' erros vencidos') + '</span>' : '') +
-      '</div>' +
-      '<div class="mot-acoes">' +
+    var txtSeq = constancia.sequencia >= 1
+      ? ('🔥 <b>' + constancia.sequencia + (constancia.sequencia === 1 ? ' dia' : ' dias') + '</b>')
+      : '🔥 <b>Comece hoje</b>';
+    var shieldTitle = 'Escudo ativo: até ' + constancia.escudosSemana + ' folga(s)/sem não quebra sua ofensiva';
+    var metaBits = '<span class="mot-bar-meta" title="' + shieldTitle + '">· 🛡️ ' + constancia.escudosSemana + '/sem</span>';
+    if (constancia.estudouHoje) metaBits += '<span class="mot-bar-ok">· ✓ Hoje</span>';
+    if (mot.errosVencidos > 0) metaBits += '<span class="mot-bar-ok desk-only">· ⚔️ ' + mot.errosVencidos + ' venc.</span>';
+    var acaoRapidaHtml = (!constancia.estudouHoje && st.devidos > 0)
+      ? '<a class="mot-chip pri" href="#/erros?rapida=1">▶ Rev. 2 min</a>'
+      : '';
+    var motStripHtml = '<div class="mot-bar">' +
+      '<div class="mot-bar-info"><span class="mot-bar-seq">' + txtSeq + '</span>' + metaBits + '</div>' +
+      '<div class="mot-bar-acoes">' +
       acaoRapidaHtml +
-      '<button type="button" class="btn peq sec2" data-a="conquistas">🏅 Conquistas (' + desbConq + '/' + totConq + ')</button>' +
-      ((st.feitas >= 1 || constancia.sequencia >= 2) ? '<button type="button" class="btn peq sec2" data-a="card-progresso">📸 Card</button>' : '') +
+      '<button type="button" class="mot-chip" data-a="conquistas" title="Ver conquistas, sons e cards">🏅 ' + desbConq + '/' + totConq + '</button>' +
+      ((st.feitas >= 1 || constancia.sequencia >= 2) ? '<button type="button" class="mot-chip desk-only" data-a="card-progresso">📸 Card</button>' : '') +
       '</div></div>';
     var simsOrd = (s.simulados || []).slice().sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); });
     var ultSim = simsOrd.length ? simsOrd[simsOrd.length - 1] : null;

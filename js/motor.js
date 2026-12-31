@@ -113,7 +113,7 @@
     }
     var estudouHoje = !!set[hojeIso];
     var metaDias = Math.max(1, Math.min(7, +((s.perfil && s.perfil.dias) || 5)));
-    var escudosSemana = Math.max(1, 7 - metaDias);
+    var escudosSemana = Math.min(2, Math.max(1, 7 - metaDias));
     var seq = 0, cur = estudouHoje ? hojeIso : E.somarDias(hojeIso, -1);
     var falhasSeguidas = 0, escudosUsadosJanela = 0, escudosUsadosTotal = 0, diasJanela = 0;
     for (var g = 0; g < 90; g++) {

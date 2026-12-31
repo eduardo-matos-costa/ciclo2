@@ -2,7 +2,7 @@
 
 > **Documento vivo de rastreabilidade completa** entre requisitos, código-fonte, banco de dados (Supabase), segurança, acervo pedagógico (90 missões / 784 questões), decisões arquiteturais e histórico Git em produção.
 >
-> **Última atualização:** 31/12/2026 · **Versão de assets (`?v=`):** `20261231cloud10` · **`MAPA.versao`:** `2026-12-29promover2` · **Tag local preservada:** `v1.0-local` (`88afdd0`)
+> **Última atualização:** 31/12/2026 · **Versão de assets (`?v=`):** `20261231cloud11` · **`MAPA.versao`:** `2026-12-29promover2` · **Tag local preservada:** `v1.0-local` (`88afdd0`)
 
 ---
 
@@ -21,7 +21,8 @@
 | 9 | `de32fbd` | `main` | `20261229cloud6` | Liberação automática por **3 dias** no cadastro (`origem_acesso = 'teste_3d'`, `acesso_ate = now() + 72h`) com cancelamento automático se o mentor não confirmar | Histórico `main` |
 | 10 | `e8f10ea` | `main` | `20261229cloud7` | Correção de cache PWA/SW (install redirect-safe para 308 da Cloudflare, `no-cache` em navegações, `updateViaCache: 'none'`, auto-reload em `controllerchange`), UX de confirmação do mentor e expiração em sessão | Histórico `main` |
 | 11 | `0c36884` | `main` | `20261229cloud8` | Adição de todas as **139 questões oficiais do ENEM** faltantes da apostila (`Fis` 6, `Qui` 3, `Fil` 30, `Soc` 36, `Bio` 36, `Ing` 13, `Esp` 15) + **19 imagens `.webp`** recortadas do PDF (`totalRes: 224`, `totalPrat: 560`, `totalImg: 63`) | Histórico `main` |
-| 12 | *(este commit)* | `main` (`origin/main`) | `20261231cloud10` | **Dopamina saudável:** `js/motivacao.js` (micro-sons Web Audio 0 KB, conquistas reais e card PNG `4:5` pros Stories/WhatsApp), ofensiva com escudo de descanso (`🛡️`), faixa `.mot-strip` no topo, pílula `🔥 X` fixa no cabeçalho, ação rápida 2–5 min, Modo Revanche (`4/4` vencido), Combo de Foco (`≥ 10 s`) e feedback universal em `A.questao()` + `testePulo()` | **Produção atual** |
+| 12 | `4b2923a` | `main` | `20261231cloud10` | **Dopamina saudável:** `js/motivacao.js` (micro-sons Web Audio 0 KB, conquistas reais e card PNG `4:5` pros Stories/WhatsApp), ofensiva com escudo de descanso (`🛡️`), faixa `.mot-strip` no topo, pílula `🔥 X` fixa no cabeçalho, ação rápida 2–5 min, Modo Revanche (`4/4` vencido), Combo de Foco (`≥ 10 s`) e feedback universal em `A.questao()` + `testePulo()` | Histórico `main` |
+| 13 | *(este commit)* | `main` (`origin/main`) | `20261231cloud11` | **Polimento visual mobile:** barra `.mot-bar` compacta em 1 linha (`~48px`), sem botão duplicado quando não há revisão vencida, e escudo limitado a `1–2` folgas/sem | **Produção atual** |
 
 **URLs de produção (Cloudflare Pages Free — R$ 0/mês):**
 - App do aluno: `https://promover-enem.pages.dev`
@@ -58,7 +59,7 @@
 | ID | Requisito | Como é garantido | Verificação |
 |---|---|---|---|
 | `RNF-01` | Zero-build (sem bundler/transpiler) | HTML/CSS/JS vanilla + `Chart.js` vendorizado em `js/vendor/` | Roda direto em qualquer servidor estático / Cloudflare Pages (`Framework: None`) |
-| `RNF-02` | Operação offline-first / PWA | `sw.js` (`cache-first` para `?v=` e `/img/`, `network-first` + `no-cache` para HTML) | `validar.js` checa `CORE` e `?v=` unificado (`20261231cloud10`) |
+| `RNF-02` | Operação offline-first / PWA | `sw.js` (`cache-first` para `?v=` e `/img/`, `network-first` + `no-cache` para HTML) | `validar.js` checa `CORE` e `?v=` unificado (`20261231cloud11`) |
 | `RNF-03` | Atualização sem cache preso (redirects 308 Cloudflare) | `sw.js` redirect-safe + `updateViaCache: 'none'` + reload em `controllerchange` | Commit `e8f10ea` verificado em produção |
 | `RNF-04` | Custo operacional **R$ 0/mês** | Cloudflare Pages Free (uso comercial permitido) + Supabase Free (`sa-east-1`) | Sem add-ons, sem cartão, sem plano pago |
 | `RNF-05` | Baixo consumo de banda / egress Supabase | `baixarVersaoRemota()` + `perfis.resumo` jsonb leve + debounce 4s + `E.hashConteudo` | Commit `d332d27` (~95% redução em reaberturas) |

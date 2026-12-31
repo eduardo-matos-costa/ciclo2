@@ -698,6 +698,15 @@ html[data-theme="allblack"] .prof-badge.vencido{border-color:#FF5A5F}
 }
 
 /* ===== Dopamina saudável: ofensiva, revanche, conquistas e cards ===== */
+.mot-bar{margin:12px 0 14px;padding:8px 12px;border:2px solid var(--tinta);border-left:6px solid var(--amarelo);border-radius:14px;background:var(--branco);box-shadow:3px 3px 0 var(--tinta);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+.mot-bar-info{display:flex;align-items:center;gap:6px;min-width:0;font-size:.86rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mot-bar-seq{font-size:.88rem;color:var(--tinta)}
+.mot-bar-meta{font-size:.78rem;color:var(--tinta2);font-weight:700}
+.mot-bar-ok{font-size:.78rem;color:var(--verde);font-weight:800}
+.mot-bar-acoes{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.mot-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 10px;border:1.5px solid var(--tinta);border-radius:10px;background:var(--papel);color:var(--tinta);font-size:.78rem;font-weight:800;line-height:1;white-space:nowrap;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.mot-chip:hover{transform:translateY(-1px);box-shadow:2px 2px 0 var(--tinta)}
+.mot-chip.pri{background:var(--amarelo);color:var(--destaque-tinta)}
 .mot-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;border-left:8px solid var(--amarelo)}
 .mot-strip.mot-topo{margin:0 0 14px}
 .nav-fogo{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 11px;border:2px solid var(--tinta);border-radius:999px;background:var(--branco);color:var(--tinta);font-weight:800;font-size:.84rem;white-space:nowrap;transition:transform .12s,box-shadow .12s}
@@ -731,6 +740,10 @@ html[data-theme="allblack"] .prof-badge.vencido{border-color:#FF5A5F}
 @media(prefers-reduced-motion:reduce){.mot-pill,.revanche-banner,.volta-banner,.combo-live,.placar i.ok{animation:none}.mot-float{display:none}}
 html[data-mode="dark"] .conq-card.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
 html[data-mode="dark"] .conq-ico{background:var(--papel)}
+html[data-theme="allblack"] .mot-bar{border-color:#FFFFFF;border-left-color:#FFE600;background:#0A0A0D}
+html[data-theme="allblack"] .mot-bar-ok{color:#4ADE80}
+html[data-theme="allblack"] .mot-chip{border-color:#FFFFFF;background:#121216;color:#FFFFFF}
+html[data-theme="allblack"] .mot-chip.pri{background:#FFE600;color:#000000;border-color:#FFFFFF}
 html[data-theme="allblack"] .mot-strip{border-color:#FFFFFF;border-left-color:#FFE600}
 html[data-theme="allblack"] .nav-fogo{border-color:#FFFFFF;color:#FFFFFF;background:#0A0A0D}
 html[data-theme="allblack"] .nav-fogo.on{background:#FFE600;color:#000000;border-color:#FFFFFF}
@@ -742,6 +755,12 @@ html[data-theme="allblack"] .volta-banner{border-color:#FFE600}
 html[data-theme="allblack"] .conq-card{border-color:#FFFFFF}
 html[data-theme="allblack"] .conq-card.ok{border-color:#4ADE80}
 @media(max-width:760px){
+  .mot-bar{margin:10px 0 12px;padding:8px 10px;gap:6px}
+  .mot-bar-info{font-size:.82rem;gap:5px}
+  .mot-bar-seq{font-size:.83rem}
+  .mot-bar-meta{font-size:.74rem}
+  .mot-chip{height:30px;padding:0 9px;font-size:.74rem}
+  .desk-only{display:none!important}
   .mot-strip{flex-direction:column;align-items:stretch}
   .mot-strip.mot-topo{padding:12px 13px;gap:9px;margin:0 0 12px}
   .mot-acoes .btn{flex:1;justify-content:center}

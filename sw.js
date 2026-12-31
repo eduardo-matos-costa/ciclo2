@@ -1,5 +1,5 @@
 /* Service Worker leve: cache-first para assets versionados (?v=) e imagens; network-first para HTML/raiz */
-var CACHE = 'promover-enem-20261231cloud10';
+var CACHE = 'promover-enem-20261231cloud11';
 var CORE = [
   './',
   './index.html',
@@ -9,28 +9,28 @@ var CORE = [
   './img/icon-192.png',
   './img/icon-512.png',
   './img/apple-touch-icon.png',
-  './css/style.css?v=20261231cloud10',
-  './css/mobile.css?v=20261231cloud10',
-  './js/mapa.js?v=20261231cloud10',
-  './js/motor.js?v=20261231cloud10',
-  './js/vendor/chart.umd.min.js?v=20261231cloud10',
-  './js/temas.js?v=20261231cloud10',
-  './js/config-cloud.js?v=20261231cloud10',
-  './js/supabase-lite.js?v=20261231cloud10',
-  './js/cloud.js?v=20261231cloud10',
-  './js/ui.js?v=20261231cloud10',
-  './js/motivacao.js?v=20261231cloud10',
-  './js/temas-redacao.js?v=20261231cloud10',
-  './js/lembretes.js?v=20261231cloud10',
-  './js/tutorial.js?v=20261231cloud10',
-  './js/onboarding.js?v=20261231cloud10',
-  './js/painel.js?v=20261231cloud10',
-  './js/missao.js?v=20261231cloud10',
-  './js/simulados.js?v=20261231cloud10',
-  './js/dominio.js?v=20261231cloud10',
-  './js/mobile.js?v=20261231cloud10',
-  './js/app.js?v=20261231cloud10',
-  './js/professor.js?v=20261231cloud10'
+  './css/style.css?v=20261231cloud11',
+  './css/mobile.css?v=20261231cloud11',
+  './js/mapa.js?v=20261231cloud11',
+  './js/motor.js?v=20261231cloud11',
+  './js/vendor/chart.umd.min.js?v=20261231cloud11',
+  './js/temas.js?v=20261231cloud11',
+  './js/config-cloud.js?v=20261231cloud11',
+  './js/supabase-lite.js?v=20261231cloud11',
+  './js/cloud.js?v=20261231cloud11',
+  './js/ui.js?v=20261231cloud11',
+  './js/motivacao.js?v=20261231cloud11',
+  './js/temas-redacao.js?v=20261231cloud11',
+  './js/lembretes.js?v=20261231cloud11',
+  './js/tutorial.js?v=20261231cloud11',
+  './js/onboarding.js?v=20261231cloud11',
+  './js/painel.js?v=20261231cloud11',
+  './js/missao.js?v=20261231cloud11',
+  './js/simulados.js?v=20261231cloud11',
+  './js/dominio.js?v=20261231cloud11',
+  './js/mobile.js?v=20261231cloud11',
+  './js/app.js?v=20261231cloud11',
+  './js/professor.js?v=20261231cloud11'
 ];
 
 self.addEventListener('install', function (ev) {
