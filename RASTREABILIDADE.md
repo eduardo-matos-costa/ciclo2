@@ -2,7 +2,7 @@
 
 > **Documento vivo de rastreabilidade completa** entre requisitos, código-fonte, banco de dados (Supabase), segurança, acervo pedagógico (90 missões / 784 questões), decisões arquiteturais e histórico Git em produção.
 >
-> **Última atualização:** 31/12/2026 · **Versão de assets (`?v=`):** `20261231cloud14` · **`MAPA.versao`:** `2026-12-29promover2` · **Tag local preservada:** `v1.0-local` (`88afdd0`)
+> **Última atualização:** 31/12/2026 · **Versão de assets (`?v=`):** `20261231cloud15` · **`MAPA.versao`:** `2026-12-29promover2` · **Tag local preservada:** `v1.0-local` (`88afdd0`)
 
 ---
 
@@ -25,7 +25,8 @@
 | 13 | `a4e4d39` | `main` | `20261231cloud11` | **Polimento visual mobile:** barra `.mot-bar` compacta em 1 linha (`~48px`), sem botão duplicado quando não há revisão vencida, e escudo limitado a `1–2` folgas/sem | Histórico `main` |
 | 14 | `7303228` | `main` (`origin/main`) | `20261231cloud12` | **WhatsApp no cadastro + limpeza do legado:** coluna `perfis.whatsapp` (migration Supabase + `cadastro-aluno` v3 + `mentor-alunos` v3), máscara `(DD) 9XXXX-XXXX` no cadastro e edição em `Minha conta`, WhatsApp clicável/buscável/CSV no `/professor`, remoção da aba `Abrir por código` na nuvem e troca de `Enviar plano/progresso` por **`Ajuda e backup`** (mantendo dúvidas no WhatsApp, Redação e backup `.json`) | Substituído por #15 |
 | 15 | `bf5286e` | `main` (`origin/main`) | `20261231cloud13` | **Correção `testePulo` ("Provar com 2 questões"):** ao errar o teste de pulo, assuntos marcados como `Domino (1)` são rebaixados imediatamente para `Médio (2)` (com recálculo da volta e salvamento); todas as 4 telas (`js/mobile.js`, `js/painel.js`, `js/missao.js`, `js/dominio.js`) deixam de oferecer o teste quando o assunto já está em `s.ciclo.adiantados` | Substituído por #16 |
-| 16 | *(este commit)* | `main` (`origin/main`) | `20261231cloud14` | **Topo minimalista de ofensiva + conquistas:** remoção da barra redundante `.mot-bar` da tela inicial; unificação do contador de medalhas (`🔥 X \| 🏅 Y/8`) no botão de ofensiva do topo (desktop e mobile) e exibição do escudo/status de hoje/revisão rápida dentro do modal de Conquistas | **Produção atual** |
+| 16 | `fc29d57` | `main` (`origin/main`) | `20261231cloud14` | **Topo minimalista de ofensiva + conquistas:** remoção da barra redundante `.mot-bar` da tela inicial; unificação do contador de medalhas (`🔥 X \| 🏅 Y/8`) no botão de ofensiva do topo (desktop e mobile) e exibição do escudo/status de hoje/revisão rápida dentro do modal de Conquistas | Substituído por #17 |
+| 17 | *(este commit)* | `main` (`origin/main`) | `20261231cloud15` | **Teste automático ampliado de 3 para 7 dias:** `cadastro-aluno` cria novas contas com `origem_acesso = 'teste_7d'` (`+168h`), `mentor-alunos` trata `teste_3d` e `teste_7d`, e `js/cloud.js`/`js/professor.js` exibem 7 dias com retrocompatibilidade para contas antigas `teste_3d` | **Produção atual** |
 
 **URLs de produção (Cloudflare Pages Free — R$ 0/mês):**
 - App do aluno: `https://promover-enem.pages.dev`
@@ -51,7 +52,7 @@
 | `RF-10` | Redação C1–C5 + 13 propostas oficiais ENEM 2020–2026 com leitor zoom e sorteio | `js/app.js` (`A.views.redacao`), `js/temas-redacao.js`, `img/redacao/` | `redacao` (`historico`, `temasFeitos`, `temaEscolhido`) | `validar.js` (13 folhas/thumbs e zero campos opinativos) | `0093286` / `8c6ce69` |
 | `RF-11` | Rotina semanal, notificações Web/PWA e exportação de agenda `.ics` | `js/lembretes.js`, `sw.js` (`notificationclick`) | `rotina` | `validar.js` (`CORE` inclui `js/lembretes.js`) | `47dc654` |
 | `RF-12` | 7 predefinições de temas (3 claros + 4 escuros, incluindo All Black Alto Contraste) | `js/temas.js`, `css/style.css` (`data-theme` / `data-mode`) | `promover_tema` | Inspeção visual claro + All Black | `88afdd0` |
-| `RF-13` | Cadastro de 1º acesso sem SMTP (pré-liberado ou teste automático de 3 dias) | `js/cloud.js`, `supabase/functions/cadastro-aluno/index.ts` | `auth.users`, `public.perfis`, `public.alunos_autorizados` | E2E live + teste de expiração 72h | `bd54da6` / `de32fbd` |
+| `RF-13` | Cadastro de 1º acesso sem SMTP (pré-liberado ou teste automático de 7 dias) | `js/cloud.js`, `supabase/functions/cadastro-aluno/index.ts` | `auth.users`, `public.perfis`, `public.alunos_autorizados` | E2E live + teste de expiração 168h (`teste_7d`, compatível com `teste_3d`) | `bd54da6` / `de32fbd` / `20261231cloud15` |
 | `RF-14` | Sincronização local-first otimista entre aparelhos com economia de egress | `js/cloud.js` (`baixarVersaoRemota`, `agendarSync`), `js/motor.js` (`E.hashConteudo`), `supabase/schema.sql` (`salvar_estado_aluno`) | `public.estados_alunos`, `promover_sync_u_<uid>` | Testado E2E live + conflito otimista | `bd54da6` / `d332d27` |
 | `RF-15` | Painel do Mentor autenticado na nuvem (4 abas, confirmação definitiva, reset senha, CSV, backup JSON) + fallback legado `#c=...` | `professor.html`, `js/professor.js`, `supabase/functions/mentor-alunos/index.ts` | `public.perfis`, `public.alunos_autorizados`, `public.estados_alunos` | Testado live em `/professor` (Adryan confirmado `acesso_ate = NULL`) | `bd54da6` / `e8f10ea` |
 | `RF-16` | Marca **Promover ENEM** + prévia Open Graph / Twitter Card no WhatsApp | `index.html`, `professor.html`, `manifest.json`, `js/*.js` | Metadados estáticos | Confirmado em produção (`200 OK`) | `d4c9d37` / `96eb621` |
@@ -63,7 +64,7 @@
 | ID | Requisito | Como é garantido | Verificação |
 |---|---|---|---|
 | `RNF-01` | Zero-build (sem bundler/transpiler) | HTML/CSS/JS vanilla + `Chart.js` vendorizado em `js/vendor/` | Roda direto em qualquer servidor estático / Cloudflare Pages (`Framework: None`) |
-| `RNF-02` | Operação offline-first / PWA | `sw.js` (`cache-first` para `?v=` e `/img/`, `network-first` + `no-cache` para HTML) | `validar.js` checa `CORE` e `?v=` unificado (`20261231cloud14`) |
+| `RNF-02` | Operação offline-first / PWA | `sw.js` (`cache-first` para `?v=` e `/img/`, `network-first` + `no-cache` para HTML) | `validar.js` checa `CORE` e `?v=` unificado (`20261231cloud15`) |
 | `RNF-03` | Atualização sem cache preso (redirects 308 Cloudflare) | `sw.js` redirect-safe + `updateViaCache: 'none'` + reload em `controllerchange` | Commit `e8f10ea` verificado em produção |
 | `RNF-04` | Custo operacional **R$ 0/mês** | Cloudflare Pages Free (uso comercial permitido) + Supabase Free (`sa-east-1`) | Sem add-ons, sem cartão, sem plano pago |
 | `RNF-05` | Baixo consumo de banda / egress Supabase | `baixarVersaoRemota()` + `perfis.resumo` jsonb leve + debounce 4s + `E.hashConteudo` | Commit `d332d27` (~95% redução em reaberturas) |
@@ -83,7 +84,7 @@
 | `SEC-02` | Ausência de segredos no front-end | `js/config-cloud.js` contém apenas `url` e `anonKey` públicas; `service_role` só existe no ambiente server-side das Edge Functions | Proteção contra vazamento de credenciais privilegiadas |
 | `SEC-03` | Funções RLS `SECURITY DEFINER` | `public.is_mentor()` e `public.aluno_tem_acesso(uid)` em `supabase/schema.sql` | Evita recursão de políticas RLS e isola cada aluno aos próprios dados |
 | `SEC-04` | Proteção contra escalação de privilégio | Trigger `public.proteger_colunas_perfil()` em `supabase/schema.sql` | Bloqueia alterações diretas pelo aluno em `role`, `status_acesso`, `acesso_ate`, `origem_acesso`, `gateway_id`, `email`, `user_id` |
-| `SEC-05` | Fluxo de 3 dias automáticos + expiração | `cadastro-aluno`: cria `origem_acesso = 'teste_3d'`, `acesso_ate = now() + 72h` (ou `pre_liberado` se na lista); `aluno_tem_acesso()` bloqueia após `acesso_ate`; `mentor-alunos` marca expirados como `'cancelado'`; `js/cloud.js` encerra sessão expirada em tempo real | Todo aluno novo testa por 3 dias sem travar; quem não for confirmado perde acesso em 72h mantendo progresso salvo |
+| `SEC-05` | Fluxo de 7 dias automáticos + expiração | `cadastro-aluno`: cria `origem_acesso = 'teste_7d'`, `acesso_ate = now() + 168h` (ou `pre_liberado` se na lista); `aluno_tem_acesso()` bloqueia após `acesso_ate`; `mentor-alunos` marca expirados (`teste_3d` e `teste_7d`) como `'cancelado'`; `js/cloud.js` encerra sessão expirada em tempo real | Todo aluno novo testa por 7 dias sem travar; quem não for confirmado perde acesso em 168h mantendo progresso salvo |
 | `SEC-06` | Confirmação definitiva pelo mentor | Ação `aprovar_aluno` em `mentor-alunos` define `status_acesso = 'ativo'` e `acesso_ate = NULL` | Aluno confirmado nunca perde validade (ex.: `filhodedeus1505@gmail.com`) |
 | `SEC-07` | Edge Function administrativa protegida | `mentor-alunos` deployed com **Verify JWT = ON** + validação dupla `role = 'mentor'` e `status_acesso = 'ativo'` | Impede qualquer aluno de listar ou alterar outros perfis |
 | `SEC-08` | Isolamento local por conta + backup | Chaves `promover_enem_u_<uid>` separadas de `promover_enem_v1`; sem mistura entre logins no mesmo navegador | Segurança de dados em aparelhos compartilhados |
@@ -173,7 +174,7 @@
 | Postgres | `public.perfis` | `js/cloud.js`, Edge Functions, `salvar_estado_aluno` | `role`, `status_acesso`, `acesso_ate`, `origem_acesso`, `resumo` jsonb |
 | Postgres | `public.estados_alunos` | `js/cloud.js`, `salvar_estado_aluno`, `mentor-alunos` | `estado_json` jsonb, `versao`, `conteudo_hash`, `updated_at` |
 | RPC Postgres | `public.salvar_estado_aluno(p_estado, p_hash, p_versao_esperada, p_resumo, p_nome)` | `js/cloud.js` | Lock otimista `FOR UPDATE` + atualização atômica de `perfis.resumo` |
-| Edge Function | `cadastro-aluno` (`Verify JWT = OFF`) | Tela de cadastro em `js/cloud.js` | Cria usuário sem SMTP (`pre_liberado` ou `teste_3d` com +72h) |
+| Edge Function | `cadastro-aluno` (`Verify JWT = OFF`) | Tela de cadastro em `js/cloud.js` | Cria usuário sem SMTP (`pre_liberado` ou `teste_7d` com +168h) |
 | Edge Function | `mentor-alunos` (`Verify JWT = ON`) | `js/professor.js` | 8 ações: `listar_painel`, `autorizar_emails`, `remover_autorizacao`, `aprovar_aluno`, `recusar_aluno`, `atualizar_acesso`, `resetar_senha`, `exportar_turma` |
 | WhatsApp / Fallback | Payload v3 (`#c=<b64>.<hash>`) | `js/motor.js`, `js/app.js`, `js/professor.js` | ~2.284 chars com carga cheia (87 missões), hash djb2 |
 | Service Worker | `sw.js` (`CACHE = promover-enem-20261229cloud8`) | `index.html`, `professor.html` | `cache-first` para `?v=` e `/img/`; `network-first` + `no-cache` para HTML; redirect-safe |
@@ -188,7 +189,7 @@
 | `ADR-02` | **Modo dual (local / nuvem) via `js/config-cloud.js`** | Preserva operação 100% offline/local quando `url`/`anonKey` estão vazios | Exige testar ambos os modos em alterações de login/sync |
 | `ADR-03` | **Local-first com lock otimista e `E.hashConteudo` estável** | Tolera quedas de rede e evita reenvios inúteis causados por `s.atualizado` ou reordenação de chaves `jsonb` | Possível modal de conflito quando o mesmo aluno edita em 2 aparelhos simultâneos |
 | `ADR-04` | **Check leve de versão (`baixarVersaoRemota()`) antes do download de `estado_json`** | Reduz drasticamente o egress do Supabase Free em sessões recorrentes (~95%) | 1 requisição REST extra leve (poucos bytes) ao abrir o app |
-| `ADR-05` | **Cadastro público via Edge Function sem SMTP + teste de 3 dias** | Remove dependência de serviço SMTP pago e permite onboarding imediato sem travar novos alunos | Requer manter `Allow new users to sign up = OFF` no painel Supabase e revisar fila a cada 3 dias |
+| `ADR-05` | **Cadastro público via Edge Function sem SMTP + teste de 7 dias** | Remove dependência de serviço SMTP pago e permite onboarding imediato sem travar novos alunos | Requer manter `Allow new users to sign up = OFF` no painel Supabase e revisar fila a cada 7 dias |
 | `ADR-06` | **Alternativas `A–E` fixas + inserção append-only em `praticar`** | Mantém coerência com comentários/resoluções e preserva índices `s.erros["mid:qIdx"]` já salvos pelos alunos | Missões que receberam questões da apostila ficam mais longas (10–11 questões de prática em Bio/Fil/Soc) |
 | `ADR-07` | **Figuras reais `.webp` recortadas do PDF em vez de descrição textual** | Fiel à prova oficial do ENEM e exigido por `scripts/validar.js` | Pequeno aumento no tamanho estático total (compensado por banda ilimitada da Cloudflare Pages Free e lazy loading) |
 | `ADR-08` | **Custo fixo R$ 0 (Cloudflare Pages Free + Supabase Free)** | Viabiliza uso comercial inicial sem mensalidade fixa | Supabase Free pausa após 7 dias sem uso e não tem backup automático (mitigado pelo backup semanal `.json` no painel do mentor) |

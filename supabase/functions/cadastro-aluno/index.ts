@@ -2,7 +2,7 @@
 // Deploy com: supabase functions deploy cadastro-aluno --no-verify-jwt
 // Permite que o aluno crie a própria conta na tela de login sem depender do SMTP limitado do plano Free.
 // - Se o e-mail estiver em public.alunos_autorizados (ativo = true): nasce 'ativo' confirmado (pre_liberado).
-// - Caso contrário: nasce 'ativo' automaticamente por 3 dias (origem 'teste_3d') e expira/cancela após 72h se o mentor não confirmar.
+// - Caso contrário: nasce 'ativo' automaticamente por 7 dias (origem 'teste_7d') e expira/cancela após 168h se o mentor não confirmar.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
@@ -95,15 +95,17 @@ Deno.serve(async (req: Request) => {
     return json(400, { ok: false, error: createErr?.message || 'Não foi possível criar a conta.' });
   }
 
+  const DIAS_TESTE = 7;
+
   const userId = created.user.id;
   const preLiberado = !!aut;
   const statusAcesso = 'ativo';
   const acessoAte = preLiberado
     ? (aut.acesso_ate || null)
-    : new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString();
+    : new Date(Date.now() + DIAS_TESTE * 24 * 60 * 60 * 1000).toISOString();
   const origemAcesso = preLiberado
     ? (aut.origem === 'mentor' ? 'pre_liberado' : String(aut.origem || 'pre_liberado'))
-    : 'teste_3d';
+    : 'teste_7d';
 
   const { error: perfilErr } = await admin.from('perfis').insert({
     user_id: userId,

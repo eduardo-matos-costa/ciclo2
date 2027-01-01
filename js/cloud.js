@@ -97,6 +97,9 @@
     return (d.length === 10 || d.length === 11) ? ('55' + d) : d;
   }
 
+  function ehOrigemTeste(o) { return o === 'teste_7d' || o === 'teste_3d'; }
+  function diasOrigemTeste(o) { return o === 'teste_3d' ? 3 : 7; }
+
   function mascararWhats(raw) {
     var d = String(raw || '').replace(/\D/g, '');
     if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
@@ -257,7 +260,7 @@
 
     var formCriar =
       '<form id="formCriar" autocomplete="on">' +
-        '<p class="mute" style="margin:0 0 10px;font-size:.86rem">Crie seu acesso de 1ª vez e comece a estudar <b>na hora</b>! Novos cadastros têm <b>3 dias de acesso liberado</b> enquanto o professor confirma sua conta.</p>' +
+        '<p class="mute" style="margin:0 0 10px;font-size:.86rem">Crie seu acesso de 1ª vez e comece a estudar <b>na hora</b>! Novos cadastros têm <b>7 dias de acesso liberado</b> enquanto o professor confirma sua conta.</p>' +
         '<label class="auth-lbl" for="crNome">Nome completo</label>' +
         '<input class="campo" id="crNome" type="text" autocomplete="name" required placeholder="Ex.: Ana Beatriz Souza">' +
         '<label class="auth-lbl" for="crWhats">WhatsApp (com DDD)</label>' +
@@ -442,15 +445,16 @@
   }
 
   function renderTelaBloqueado(perfil) {
-    var expirouTeste = perfil.origem_acesso === 'teste_3d' && (perfil.status_acesso === 'cancelado' || (perfil.status_acesso === 'ativo' && perfil.acesso_ate));
+    var expirouTeste = ehOrigemTeste(perfil.origem_acesso) && (perfil.status_acesso === 'cancelado' || (perfil.status_acesso === 'ativo' && perfil.acesso_ate));
+    var diasT = diasOrigemTeste(perfil.origem_acesso);
     var vencido = perfil.status_acesso === 'ativo' && perfil.acesso_ate;
     var msg = expirouTeste
-      ? 'Olá, professor! Meus 3 dias de acesso no Promover ENEM expiraram e gostaria de confirmar minha conta.\nNome: ' + (perfil.nome || '') + '\nE-mail: ' + (perfil.email || '')
+      ? 'Olá, professor! Meus ' + diasT + ' dias de acesso no Promover ENEM expiraram e gostaria de confirmar minha conta.\nNome: ' + (perfil.nome || '') + '\nE-mail: ' + (perfil.email || '')
       : 'Olá, professor! Meu acesso na plataforma Promover ENEM aparece como ' + (vencido ? 'vencido' : perfil.status_acesso) + '.\nNome: ' + (perfil.nome || '') + '\nE-mail: ' + (perfil.email || '');
     var olho = expirouTeste ? 'Acesso inicial encerrado' : (vencido ? 'Assinatura vencida' : 'Acesso pausado');
-    var titulo = expirouTeste ? 'Seus 3 dias de acesso foram cancelados' : 'Seu acesso está temporariamente pausado';
+    var titulo = expirouTeste ? 'Seus ' + diasT + ' dias de acesso foram cancelados' : 'Seu acesso está temporariamente pausado';
     var texto = expirouTeste
-      ? 'Seu acesso automático de 3 dias expirou porque ainda não foi confirmado pelo professor. Não se preocupe: <b>todo o seu progresso, simulados e redações continuam salvos</b>. Fale com o professor para confirmar sua conta e voltar exatamente de onde parou.'
+      ? 'Seu acesso automático de ' + diasT + ' dias expirou porque ainda não foi confirmado pelo professor. Não se preocupe: <b>todo o seu progresso, simulados e redações continuam salvos</b>. Fale com o professor para confirmar sua conta e voltar exatamente de onde parou.'
       : 'Não se preocupe: <b>todo o seu progresso, simulados e redações continuam salvos</b>. Fale com o professor para reativar seu acesso e voltar exatamente de onde parou.';
     renderCascaAuth(
       '<div class="olho">' + olho + '</div>' +
@@ -830,7 +834,7 @@
       '<h2>' + esc(perfilAtual.nome || perfilAtual.email) + '</h2>' +
       '<div class="alerta-item ' + (statusSync === 'offline' || statusSync === 'error' ? 'warn' : 'ok') + '">' +
         '<b>' + iconeSync() + ' ' + esc(textoSync()) + '</b><br>' +
-        '<span class="mute" style="font-size:.82rem">E-mail: ' + esc(perfilAtual.email) + '<br>WhatsApp: ' + (perfilAtual.whatsapp ? esc(mascararWhats(perfilAtual.whatsapp)) : '<i>não informado</i>') + '<br>Acesso: ' + ((perfilAtual.origem_acesso === 'teste_3d' && acessoValido(perfilAtual)) ? '<b>Liberado por 3 dias</b> (até ' + esc(fmtDataCurta(perfilAtual.acesso_ate)) + ' · aguardando confirmação do professor)' : '<b>' + esc(perfilAtual.status_acesso) + '</b> (' + esc(fmtDataCurta(perfilAtual.acesso_ate)) + ')') + '</span>' +
+        '<span class="mute" style="font-size:.82rem">E-mail: ' + esc(perfilAtual.email) + '<br>WhatsApp: ' + (perfilAtual.whatsapp ? esc(mascararWhats(perfilAtual.whatsapp)) : '<i>não informado</i>') + '<br>Acesso: ' + ((ehOrigemTeste(perfilAtual.origem_acesso) && acessoValido(perfilAtual)) ? '<b>Liberado por ' + diasOrigemTeste(perfilAtual.origem_acesso) + ' dias</b> (até ' + esc(fmtDataCurta(perfilAtual.acesso_ate)) + ' · aguardando confirmação do professor)' : '<b>' + esc(perfilAtual.status_acesso) + '</b> (' + esc(fmtDataCurta(perfilAtual.acesso_ate)) + ')') + '</span>' +
       '</div>' +
       '<div class="acoes">' +
         '<button type="button" class="btn" id="ctSync">🔄 Sincronizar agora</button>' +

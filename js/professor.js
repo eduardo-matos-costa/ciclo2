@@ -58,8 +58,16 @@
   function chaveNome(nome) { return String(nome || '').normalize('NFD').replace(ACENTOS, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'aluno'; }
   function limparCharts() { chartsProf.forEach(function (c) { try { c.destroy(); } catch (e) {} }); chartsProf = []; }
 
+  function ehTesteAuto(p) {
+    return !!(p && (p.origem_acesso === 'teste_7d' || p.origem_acesso === 'teste_3d'));
+  }
+
+  function siglaTeste(p) {
+    return p && p.origem_acesso === 'teste_3d' ? '3d' : '7d';
+  }
+
   function aguardaConfirmacao(p) {
-    return !!(p && (p.status_acesso === 'pendente' || p.origem_acesso === 'teste_3d'));
+    return !!(p && (p.status_acesso === 'pendente' || ehTesteAuto(p)));
   }
 
   function statusEfetivo(p) {
@@ -67,7 +75,7 @@
     if (p.status_acesso === 'ativo' && p.acesso_ate) {
       var ts = Date.parse(p.acesso_ate);
       if (isFinite(ts) && ts < Date.now()) {
-        return p.origem_acesso === 'teste_3d' ? 'cancelado' : 'vencido';
+        return ehTesteAuto(p) ? 'cancelado' : 'vencido';
       }
     }
     return p.status_acesso || 'pendente';
@@ -741,7 +749,7 @@
     var m = abrirModalProf(
       '<div class="olho">Confirmar aluno</div>' +
       '<h2>' + esc(al.nome || al.email) + '</h2>' +
-      '<p class="mute" style="margin-top:0">Confirmar remove o limite automático de 3 dias para <code>' + esc(al.email) + '</code>. Deixe a validade em branco para acesso definitivo (sem validade).</p>' +
+      '<p class="mute" style="margin-top:0">Confirmar remove o limite automático de ' + (al.origem_acesso === 'teste_3d' ? '3' : '7') + ' dias para <code>' + esc(al.email) + '</code>. Deixe a validade em branco para acesso definitivo (sem validade).</p>' +
       '<form id="formAprovar">' +
         '<label class="auth-lbl" for="apAte">Válido até (opcional — deixe em branco para sem validade)</label>' +
         '<input class="campo" type="date" id="apAte">' +
@@ -836,7 +844,7 @@
       var filtrados = perfis.filter(function (al) {
         var st = statusEfetivo(al);
         if (filtroStatus === 'ativos' && st !== 'ativo') return false;
-        if (filtroStatus === 'teste3d' && !aguardaConfirmacao(al)) return false;
+        if (filtroStatus === 'aguardando' && !aguardaConfirmacao(al)) return false;
         if (filtroStatus === 'pausados' && st !== 'pausado' && st !== 'cancelado' && st !== 'vencido') return false;
         if (q) {
           var hay = ((al.nome || '') + ' ' + (al.email || '')).toLowerCase();
@@ -849,9 +857,10 @@
       var rowsTurma = filtrados.map(function (al) {
         var r = al.resumo || {};
         var st = statusEfetivo(al);
-        var emTeste = al.origem_acesso === 'teste_3d';
+        var emTeste = ehTesteAuto(al);
+        var sgT = siglaTeste(al);
         var badgeCls = emTeste ? (st === 'ativo' ? 'pendente' : 'cancelado') : st;
-        var badgeTxt = emTeste ? (st === 'ativo' ? 'Teste 3d' : 'Cancelado (3d)') : (STATUS_LBL[st] || st);
+        var badgeTxt = emTeste ? (st === 'ativo' ? 'Teste ' + sgT : 'Cancelado (' + sgT + ')') : (STATUS_LBL[st] || st);
         var ultData = r.ultimoEstudo ? E.br(r.ultimoEstudo) : '—';
         var whatsHtml = al.whatsapp
           ? '<br><a href="' + esc(linkWhats(al.whatsapp)) + '" target="_blank" rel="noopener noreferrer" style="font-size:.78rem;font-weight:700;color:var(--verde);text-decoration:none">📱 ' + esc(fmtWhats(al.whatsapp)) + '</a>'
@@ -890,7 +899,7 @@
               '<select class="campo" id="pfFiltro" style="max-width:170px">' +
                 '<option value="todos"' + (filtroStatus === 'todos' ? ' selected' : '') + '>Todos (' + perfis.length + ')</option>' +
                 '<option value="ativos"' + (filtroStatus === 'ativos' ? ' selected' : '') + '>Ativos (' + ativosCount + ')</option>' +
-                '<option value="teste3d"' + (filtroStatus === 'teste3d' ? ' selected' : '') + '>Aguardando confirmação (' + pendentes.length + ')</option>' +
+                '<option value="aguardando"' + (filtroStatus === 'aguardando' ? ' selected' : '') + '>Aguardando confirmação (' + pendentes.length + ')</option>' +
                 '<option value="pausados"' + (filtroStatus === 'pausados' ? ' selected' : '') + '>Pausados / vencidos</option>' +
               '</select>' +
             '</div>' +
@@ -907,10 +916,11 @@
     } else if (abaAtual === 'pendentes') {
       var rowsPend = pendentes.map(function (al) {
         var st = statusEfetivo(al);
-        var sitHtml = al.origem_acesso === 'teste_3d'
+        var sgP = siglaTeste(al);
+        var sitHtml = ehTesteAuto(al)
           ? (st === 'ativo'
-            ? '<span class="prof-badge pendente">Teste 3d · até ' + esc(fmtDataCurta(al.acesso_ate)) + '</span>'
-            : '<span class="prof-badge cancelado">Cancelado (3d expirou)</span>')
+            ? '<span class="prof-badge pendente">Teste ' + sgP + ' · até ' + esc(fmtDataCurta(al.acesso_ate)) + '</span>'
+            : '<span class="prof-badge cancelado">Cancelado (' + sgP + ' expirou)</span>')
           : '<span class="prof-badge pendente">Pendente</span>';
         return '<tr>' +
           '<td><b>' + esc(al.nome || '(sem nome)') + '</b><br><small class="mute">' + esc(al.email) + '</small>' +
@@ -930,7 +940,7 @@
             '<div><div class="olho">Confirmação de contas</div><h2 style="margin-bottom:4px">Contas aguardando confirmação (' + pendentes.length + ')</h2></div>' +
             '<button type="button" class="btn peq sec2" id="pfReload">🔄 Atualizar</button>' +
           '</div>' +
-          '<p class="mute" style="margin-top:0">Novos alunos entram automaticamente com 3 dias de acesso. Confirme para liberar definitivamente — caso contrário, o acesso é cancelado automaticamente após 3 dias.</p>' +
+          '<p class="mute" style="margin-top:0">Novos alunos entram automaticamente com 7 dias de acesso. Confirme para liberar definitivamente — caso contrário, o acesso é cancelado automaticamente após 7 dias.</p>' +
           (pendentes.length
             ? '<div class="tab-scroll"><table class="tab"><tr><th>Aluno</th><th>Situação</th><th>Cadastro</th><th>Decisão</th></tr>' + rowsPend + '</table></div>'
             : '<div class="alerta-item ok">Nenhuma conta aguardando confirmação no momento.</div>') +

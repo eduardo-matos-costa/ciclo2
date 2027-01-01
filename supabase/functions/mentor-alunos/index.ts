@@ -4,6 +4,8 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
+const ORIGENS_TESTE = ['teste_3d', 'teste_7d'];
+
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -84,13 +86,13 @@ Deno.serve(async (req: Request) => {
 
   try {
     if (action === 'listar_painel') {
-      // Cancela automaticamente contas de teste de 3 dias que expiraram sem confirmação do mentor.
+      // Cancela automaticamente contas de teste (3d legado ou 7d) que expiraram sem confirmação do mentor.
       await admin
         .from('perfis')
         .update({ status_acesso: 'cancelado' })
         .eq('role', 'aluno')
         .eq('status_acesso', 'ativo')
-        .eq('origem_acesso', 'teste_3d')
+        .in('origem_acesso', ORIGENS_TESTE)
         .lt('acesso_ate', new Date().toISOString());
 
       const [pRes, aRes] = await Promise.all([
@@ -130,12 +132,12 @@ Deno.serve(async (req: Request) => {
       const { error: upErr } = await admin.from('alunos_autorizados').upsert(rows, { onConflict: 'email' });
       if (upErr) return json(500, { ok: false, error: upErr.message });
 
-      // Confirma automaticamente quem estava pendente ou em teste automático de 3 dias.
+      // Confirma automaticamente quem estava pendente ou em teste automático (3d legado ou 7d).
       const { data: pendentes } = await admin
         .from('perfis')
         .select('user_id, email')
         .eq('role', 'aluno')
-        .or('status_acesso.eq.pendente,origem_acesso.eq.teste_3d')
+        .or('status_acesso.eq.pendente,origem_acesso.in.(teste_3d,teste_7d)')
         .in('email', validos);
 
       let aprovadosAuto = 0;
@@ -199,7 +201,7 @@ Deno.serve(async (req: Request) => {
         .select('user_id, role, status_acesso, origem_acesso')
         .eq('user_id', userId)
         .maybeSingle();
-      if (!alvo || alvo.role !== 'aluno' || (alvo.status_acesso !== 'pendente' && alvo.origem_acesso !== 'teste_3d')) {
+      if (!alvo || alvo.role !== 'aluno' || (alvo.status_acesso !== 'pendente' && !ORIGENS_TESTE.includes(alvo.origem_acesso))) {
         return json(400, { ok: false, error: 'Só é possível recusar contas pendentes ou ainda não confirmadas.' });
       }
       const { error } = await admin.auth.admin.deleteUser(userId);
@@ -224,7 +226,7 @@ Deno.serve(async (req: Request) => {
           .eq('user_id', userId)
           .eq('role', 'aluno')
           .maybeSingle();
-        if (atual && atual.origem_acesso === 'teste_3d') {
+        if (atual && ORIGENS_TESTE.includes(atual.origem_acesso)) {
           upd.origem_acesso = 'aprovado_mentor';
         }
       }
