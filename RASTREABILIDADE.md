@@ -2,7 +2,7 @@
 
 > **Documento vivo de rastreabilidade completa** entre requisitos, código-fonte, banco de dados (Supabase), segurança, acervo pedagógico (90 missões / 784 questões), decisões arquiteturais e histórico Git em produção.
 >
-> **Última atualização:** 31/12/2026 · **Versão de assets (`?v=`):** `20261231cloud15` · **`MAPA.versao`:** `2026-12-29promover2` · **Tag local preservada:** `v1.0-local` (`88afdd0`)
+> **Última atualização:** 31/12/2026 · **Versão de assets (`?v=`):** `20261231cloud16` · **`MAPA.versao`:** `2026-12-29promover2` · **Tag local preservada:** `v1.0-local` (`88afdd0`)
 
 ---
 
@@ -26,7 +26,8 @@
 | 14 | `7303228` | `main` (`origin/main`) | `20261231cloud12` | **WhatsApp no cadastro + limpeza do legado:** coluna `perfis.whatsapp` (migration Supabase + `cadastro-aluno` v3 + `mentor-alunos` v3), máscara `(DD) 9XXXX-XXXX` no cadastro e edição em `Minha conta`, WhatsApp clicável/buscável/CSV no `/professor`, remoção da aba `Abrir por código` na nuvem e troca de `Enviar plano/progresso` por **`Ajuda e backup`** (mantendo dúvidas no WhatsApp, Redação e backup `.json`) | Substituído por #15 |
 | 15 | `bf5286e` | `main` (`origin/main`) | `20261231cloud13` | **Correção `testePulo` ("Provar com 2 questões"):** ao errar o teste de pulo, assuntos marcados como `Domino (1)` são rebaixados imediatamente para `Médio (2)` (com recálculo da volta e salvamento); todas as 4 telas (`js/mobile.js`, `js/painel.js`, `js/missao.js`, `js/dominio.js`) deixam de oferecer o teste quando o assunto já está em `s.ciclo.adiantados` | Substituído por #16 |
 | 16 | `fc29d57` | `main` (`origin/main`) | `20261231cloud14` | **Topo minimalista de ofensiva + conquistas:** remoção da barra redundante `.mot-bar` da tela inicial; unificação do contador de medalhas (`🔥 X \| 🏅 Y/8`) no botão de ofensiva do topo (desktop e mobile) e exibição do escudo/status de hoje/revisão rápida dentro do modal de Conquistas | Substituído por #17 |
-| 17 | *(este commit)* | `main` (`origin/main`) | `20261231cloud15` | **Teste automático ampliado de 3 para 7 dias:** `cadastro-aluno` cria novas contas com `origem_acesso = 'teste_7d'` (`+168h`), `mentor-alunos` trata `teste_3d` e `teste_7d`, e `js/cloud.js`/`js/professor.js` exibem 7 dias com retrocompatibilidade para contas antigas `teste_3d` | **Produção atual** |
+| 17 | `7da6ccd` | `main` (`origin/main`) | `20261231cloud15` | **Teste automático ampliado de 3 para 7 dias:** `cadastro-aluno` cria novas contas com `origem_acesso = 'teste_7d'` (`+168h`), `mentor-alunos` trata `teste_3d` e `teste_7d`, e `js/cloud.js`/`js/professor.js` exibem 7 dias com retrocompatibilidade para contas antigas `teste_3d` | Substituído por #18 |
+| 18 | *(este commit)* | `main` (`origin/main`) | `20261231cloud16` | **Ícones oficiais C1 (aluno e professor) + `manifest-professor.json`:** frente Promover ENEM passa a usar a opção **C1 ("Anel fino do ciclo")** — fundo claro `#FBF7EF` no aluno e escuro `#1D2A44` com selo `✓` no professor — com instalação PWA independente (`Promover Prof`) | **Produção atual** |
 
 **URLs de produção (Cloudflare Pages Free — R$ 0/mês):**
 - App do aluno: `https://promover-enem.pages.dev`
@@ -64,7 +65,7 @@
 | ID | Requisito | Como é garantido | Verificação |
 |---|---|---|---|
 | `RNF-01` | Zero-build (sem bundler/transpiler) | HTML/CSS/JS vanilla + `Chart.js` vendorizado em `js/vendor/` | Roda direto em qualquer servidor estático / Cloudflare Pages (`Framework: None`) |
-| `RNF-02` | Operação offline-first / PWA | `sw.js` (`cache-first` para `?v=` e `/img/`, `network-first` + `no-cache` para HTML) | `validar.js` checa `CORE` e `?v=` unificado (`20261231cloud15`) |
+| `RNF-02` | Operação offline-first / PWA | `sw.js` (`cache-first` para `?v=` e `/img/`, `network-first` + `no-cache` para HTML) | `validar.js` checa `CORE` e `?v=` unificado (`20261231cloud16`) |
 | `RNF-03` | Atualização sem cache preso (redirects 308 Cloudflare) | `sw.js` redirect-safe + `updateViaCache: 'none'` + reload em `controllerchange` | Commit `e8f10ea` verificado em produção |
 | `RNF-04` | Custo operacional **R$ 0/mês** | Cloudflare Pages Free (uso comercial permitido) + Supabase Free (`sa-east-1`) | Sem add-ons, sem cartão, sem plano pago |
 | `RNF-05` | Baixo consumo de banda / egress Supabase | `baixarVersaoRemota()` + `perfis.resumo` jsonb leve + debounce 4s + `E.hashConteudo` | Commit `d332d27` (~95% redução em reaberturas) |
@@ -204,6 +205,6 @@ Nenhum item abaixo bloqueia a produção atual (`0c36884`); são apenas decisõe
 2. **Branch `feat/supabase-login` já mergeada — Concluído:** branch remota e local removidas após confirmação do dono do projeto (histórico integral preservado em `main` e tag `v1.0-local` intacta em `88afdd0`).
 3. **Domínio próprio (opcional) — Em definição:** hoje em `https://promover-enem.pages.dev`; plataforma/domínio a ser decidido posteriormente.
 4. **Checkout de pagamento futuro — Em definição:** gateway hospedado (Asaas, Mercado Pago Checkout Pro, Stripe Checkout, Kiwify ou Hotmart) será escolhido posteriormente antes da futura Edge Function `webhook-pagamento`.
-5. **Logo oficial em imagem (`og:image`) — Em definição:** se uma nova logo rasterizada (`png`/`webp`) for definida, adicionar `og:image` em `index.html` e `professor.html` e atualizar ícones PWA (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`).
+5. **Logo oficial em imagem (`og:image`) — Concluído:** aplicados ícones oficiais **C1 ("Anel fino do ciclo")** da frente Promover ENEM (aluno e professor, com `manifest-professor.json` próprio e `og:image` versionados em `?v=20261231cloud16`). Marca-mãe **Promover** definida como **Direção A ("P marca-texto")** para futuras frentes.
 6. **Observabilidade de backup semanal — Em definição:** no Supabase Free não há backup automático; o dono do projeto avalia executar pessoalmente todo **sábado** o **"Backup completo da turma (.json)"** no painel `/professor`.
 7. **Limpeza/verificação de `data` do ENEM 2027:** atualizar `MAPA.enem.data` em `js/mapa.js` assim que o edital oficial do INEP confirmar a data exata.
